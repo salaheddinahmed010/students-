@@ -60,6 +60,9 @@ section.block{padding:56px 0;border-bottom:1px solid var(--divider)}
 @keyframes nowblink{0%,100%{opacity:1}50%{opacity:.1}}
 @media(prefers-reduced-motion:reduce){.now-tag{animation:none}}
 @media(prefers-reduced-motion:reduce){.post.featured{animation:none;box-shadow:0 0 0 3px rgba(20,147,67,.25)}}
+/* تلميحات عائمة لأزرار التثبيت والإشعارات */
+.action-hint{position:absolute;z-index:90;inset-block-start:-58px;inset-inline-start:50%;transform:translateX(50%);width:max-content;max-width:190px;pointer-events:none;animation:hintFloat 2.2s ease-in-out infinite}.action-hint .hint-bubble{display:block;background:linear-gradient(145deg,#fff,#e9eef7);color:#172033;border:1px solid #d8e0ed;border-radius:13px;padding:8px 12px;font:700 12px "Cairo",sans-serif;box-shadow:0 8px 18px #0003,inset 0 1px #fff;white-space:nowrap}.action-hint .hint-arrow{display:block;text-align:center;font-size:22px;line-height:1;color:#e5484d;text-shadow:0 2px 5px #0003;transform:none}@keyframes hintFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}@media(prefers-reduced-motion:reduce){.action-hint{animation:none}}
+
 .wa{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--surface)}
 .wa h3{font-size:22px}
 .empty{border:1px dashed #cfcfcf;border-radius:var(--radius);padding:44px 24px;text-align:center;color:var(--muted)}
@@ -360,7 +363,7 @@ function react(c,kind){
   const other=kind==="likes"?"dislikes":"likes",mine=c[kind]&&c[kind][user.uid];
   update(ref(rtdb),{[base+"/"+c.id+"/"+kind+"/"+user.uid]:mine?null:true,[base+"/"+c.id+"/"+other+"/"+user.uid]:null}).catch(()=>alert("تعذّر الحفظ."));
 }
-function node(c,replies){
+function node(c,all){
   const w=el("div","comment"),b=el("div","bubble"),n=el("div","nm");
   n.append(avOf(c.photo||(user&&c.uid===user.uid?user.photoURL:""),c.name),el("span","",c.name));
   w.dataset.cid=c.id;cur.add(c.id);els.set(c.id,w);
@@ -370,12 +373,12 @@ function node(c,replies){
   const bl=el("button",c.likes&&c.likes[user.uid]?"on":"","👍 "+L),bd=el("button",c.dislikes&&c.dislikes[user.uid]?"on":"","👎 "+D);
   bl.onclick=()=>react(c,"likes");bd.onclick=()=>react(c,"dislikes");act.append(bl,bd);
   const box=el("div","composer hidden"),ta=el("textarea");ta.placeholder="اكتب ردك…";
-  const ok=el("button","btn btn-dark btn-sm","إرسال");ok.onclick=async()=>{await postComment(ta.value,c.parentId||c.id);ta.value="";box.classList.add("hidden")};
-  box.append(ta,ok);
-  if(!c.parentId){const r=el("button","","رد");r.onclick=()=>{box.classList.toggle("hidden");ta.focus()};act.append(r)}
-  if(c.uid===user.uid){const x=el("button","","حذف");x.onclick=()=>{if(confirm("حذف هذا التعليق؟"))remove(ref(rtdb,base+"/"+c.id)).catch(()=>alert("لا يمكنك حذف هذا التعليق."))};act.append(x)}
+  const ok=el("button","btn btn-dark btn-sm","إرسال");ok.onclick=async()=>{if(!ta.value.trim())return;await postComment(ta.value,c.id);ta.value="";box.classList.add("hidden")};box.append(ta,ok);
+  const r=el("button","","رد على "+(c.parentId?"الرد":"التعليق"));r.onclick=()=>{box.classList.toggle("hidden");ta.focus()};act.append(r);
+  if(c.uid===user.uid){const x=el("button","","حذف");x.onclick=()=>{if(confirm("حذف هذا التعليق؟"))remove(ref(rtdb,base+"/"+c.id)).catch(()=>alert("تعذّر حذف التعليق."))};act.append(x)}
   w.append(act,box);
-  if(replies&&replies.length){const r=el("div","replies");replies.forEach(x=>r.append(node(x)));w.append(r)}
+  const children=all.filter(x=>x.parentId===c.id).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  if(children.length){const rbox=el("div","replies");children.forEach(x=>rbox.append(node(x,all)));w.append(rbox)}
   return w;
 }
 const SHARDS=[[0,0,100,0,100,100,0,100]];
@@ -408,7 +411,7 @@ function renderForum(s){
   const top=all.filter(c=>!c.parentId).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   const prev=shown;cur=new Set();els=new Map();dropN=0;
   const frag=document.createDocumentFragment();
-  top.forEach(c=>frag.append(node(c,all.filter(r=>r.parentId===c.id).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)))));
+  top.forEach(c=>frag.append(node(c,all)));
   const gone=[];
   if(prev.size&&!REDUCED)list.querySelectorAll("[data-cid]").forEach(e=>{
     if(e.closest(".ghost")||cur.has(e.dataset.cid))return;
@@ -443,35 +446,31 @@ document.addEventListener("visibilitychange",()=>{
 });
 list.addEventListener("focusout",()=>setTimeout(()=>{if(pending&&!list.contains(document.activeElement)){renderForum(pending);pending=null}},150));
 
-/* ===== رسالة "الآن" المنبثقة في الرئيسية ===== */
+/* ===== نافذة «الآن» مرتبطة بوقت المحاضرة الفعلي ===== */
 const nowPop=$("now-pop");
 const SCHED={
-0:[[9,11,"المنطق","محمد شحاتة"],[11,13,"تاريخ السنة","أحمد العياط"],[13,15,"نظم إسلامية","مصطفى عبد الكريم"]],
-1:[[9,11,"أصول الدعوة","ماهر عطية"],[11,13,"نظم إسلامية","فؤاد وهبة"],[13,15,"تفسير تحليلي","أحمد الشرقاوي"]],
-2:[[9,11,"الصرف","محمد شكري"],[11,13,"النحو","عبد الله عطية"],[13,15,"علوم القرآن","هاني جمال"]],
-3:[[9,11,"الفقه","رضا إسماعيل"],[11,13,"المنطق","محمد كيلاني"],[13,15,"القرآن الكريم","إبراهيم عيسى"]],
-4:[[9,11,"حديث تحليلي","محمد عبد القادر"],[11,12,"تفسير تحليلي","حافظ آمين"],[12,13,"التوحيد","مصطفى طاهر"],[13,15,"علوم القرآن","محمد عبد القني"],[15,16,"التوحيد","مصطفى"]]
+ 0:[[9,11,"المنطق","محمد شحاتة"],[11,13,"تاريخ السنة","أحمد العياط"],[13,15,"نظم إسلامية","مصطفى عبد الكريم"]],
+ 1:[[9,11,"أصول الدعوة","ماهر عطية"],[11,13,"نظم إسلامية","فؤاد وهبة"],[13,15,"تفسير تحليلي","أحمد الشرقاوي"]],
+ 2:[[9,11,"الصرف","محمد شكري"],[11,13,"النحو","عبد الله عطية"],[13,15,"علوم القرآن","هاني جمال"]],
+ 3:[[9,11,"الفقه","رضا إسماعيل"],[11,13,"المنطق","محمد كيلاني"],[13,15,"القرآن الكريم","إبراهيم عيسى"]],
+ 4:[[9,11,"حديث تحليلي","محمد عبد القادر"],[11,12,"تفسير تحليلي","حافظ آمين"],[12,13,"التوحيد","مصطفى طاهر"],[13,15,"علوم القرآن","محمد عبد القني"],[15,16,"التوحيد","مصطفى"]]
 };
 const DAYI={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
-const hFmt=h=>(h%12||12)+":00 "+(h<12?"صباحًا":"مساءً");
+const cairoParts=()=>Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+let activeLectureKey="";
 function nowRender(){
-  const f=(o)=>new Intl.DateTimeFormat("en-US",Object.assign({timeZone:"Africa/Cairo"},o)).format(new Date());
-  const h=+f({hour:"numeric",hour12:false})%24,day=DAYI[f({weekday:"short"})];
-  const L=SCHED[day]||[],tag=$("now-tag"),txt=$("now-txt");
-  if(!L.length)return false;
-  if(L.length&&h<L[L.length-1][1]){
-    const l=L.find(x=>h>=x[0]&&h<x[1])||L.find(x=>h<x[0])||L[0];
-    tag.textContent="الآن ... NOW";txt.className="";
-    txt.replaceChildren("محاضرة "+l[2]+" للدكتور / "+l[3],document.createElement("br"),"حسب جدول المحاضرات");
-  }else{
-    tag.textContent="محاضرات اليوم";txt.className="now-list";txt.replaceChildren();
-    L.forEach(l=>txt.append(el("b",null,"محاضرة "+l[2]+" للدكتور / "+l[3]),el("span",null,"الساعة "+hFmt(l[0])+" - "+hFmt(l[1]))));
-  }
-  return true;
+  const p=cairoParts(),day=DAYI[p.weekday],mins=Number(p.hour)*60+Number(p.minute),dateKey=p.year+p.month+p.day,L=SCHED[day]||[];
+  const idx=L.findIndex(x=>mins>=x[0]*60&&mins<x[1]*60);
+  if(idx<0){nowPop.hidden=true;activeLectureKey="";return}
+  const key=dateKey+"-"+day+"-"+idx;activeLectureKey=key;
+  let dismissed=false;try{dismissed=localStorage.getItem("nowDismissed:"+key)==="1"}catch(e){}
+  if(dismissed){nowPop.hidden=true;return}
+  const l=L[idx];$("now-tag").textContent="الآن ... NOW";$("now-txt").className="";
+  $("now-txt").replaceChildren("محاضرة "+l[2]+" للدكتور / "+l[3],document.createElement("br"),"المحاضرة مستمرة حتى "+(l[1]%12||12)+":00 "+(l[1]<12?"صباحًا":"مساءً"));nowPop.hidden=false;
 }
-nowRender();setInterval(nowRender,30000);
-$("now-x").onclick=$("now-ok").onclick=()=>nowPop.hidden=true;
-nowPop.addEventListener("click",e=>{if(e.target===nowPop)nowPop.hidden=true});
+nowRender();setInterval(nowRender,15000);
+function closeNow(){if(activeLectureKey){try{localStorage.setItem("nowDismissed:"+activeLectureKey,"1")}catch(e){}}nowPop.hidden=true}
+$("now-x").onclick=$("now-ok").onclick=closeNow;nowPop.addEventListener("click",e=>{if(e.target===nowPop)closeNow()});
 /* ============ حارس الدخول (guard.js) ============ */
 onAuthStateChanged(auth,u=>{
   const root=document.documentElement;
@@ -576,10 +575,12 @@ btn.setAttribute("aria-label", "تفعيل الإشعارات");
 btn.title = "تفعيل الإشعارات";
 btn.innerHTML = '<span>🔔</span><i class="pdot" style="position:absolute;top:7px;inset-inline-end:7px;width:10px;height:10px;border-radius:50%;background:#e5484d;border:2px solid #fff"></i>';
 if (menuBtn) { menuBtn.style.marginInlineStart = "0"; menuBtn.parentNode.insertBefore(btn, document.getElementById("installBtn") || menuBtn); }
+function addActionHint(target,label){if(!target||target.querySelector(".action-hint"))return;const h=document.createElement("span");h.className="action-hint";h.innerHTML='<span class="hint-bubble">'+label+'</span><span class="hint-arrow">⬇</span>';target.appendChild(h)}
+addActionHint(btn,"فعّل الإشعارات");
 
 const HINT_IOS = "الإشعارات على الآيفون بتشتغل بس لو ثبّتّ الموقع: من زر المشاركة اختار «إضافة إلى الشاشة الرئيسية» وافتحه من الأيقونة (iOS 16.4 أو أحدث).";
 
-function setOn(){ btn.dataset.on = "1"; btn.style.borderColor = "var(--green)"; btn.title = "الإشعارات مفعّلة"; const d = btn.querySelector(".pdot"); if (d) d.style.display = "none"; }
+function setOn(){ btn.dataset.on = "1"; btn.style.borderColor = "var(--green)"; btn.title = "الإشعارات مفعّلة"; const d = btn.querySelector(".pdot"); if (d) d.style.display = "none"; const h=btn.querySelector(".action-hint");if(h)h.remove(); }
 function setOff(){ delete btn.dataset.on; btn.style.borderColor = ""; btn.title = "تفعيل الإشعارات"; const d = btn.querySelector(".pdot"); if (d) d.style.display = ""; }
 
 let messaging = null;
@@ -655,12 +656,13 @@ async function enable(){
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   var b=document.createElement("button");
   b.type="button";b.id="installBtn";b.className="icon-btn";
-  b.style.cssText="margin-inline-start:0;display:none";
+  b.style.cssText="margin-inline-start:0;display:none;position:relative";
   b.setAttribute("aria-label","تثبيت التطبيق");b.title="تثبيت التطبيق";b.textContent="📲";
   menu.parentNode.insertBefore(b,menu);
+   var hint=document.createElement("span");hint.className="action-hint";hint.innerHTML='<span class="hint-bubble">ثبت التطبيق الآن</span><span class="hint-arrow">⬇</span>';b.appendChild(hint);
   function show(){b.style.display=""}
   function hide(){b.style.display="none";window.__ip=null}
-  if(window.__ip||ios)show();
+  show();
   addEventListener("ip-ready",show);
   addEventListener("appinstalled",hide);
   matchMedia("(display-mode: standalone)").addEventListener&&matchMedia("(display-mode: standalone)").addEventListener("change",function(e){if(e.matches)hide()});
