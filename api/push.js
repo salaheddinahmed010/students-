@@ -170,6 +170,29 @@ function same(a, b) {
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 
+
+// ====== تحديث قواعد Firestore تلقائياً لمواد الألعاب الجديدة (بدون تدخل يدوي) ======
+// بيقرا القواعد الحالية، ولو لقى أسماء المواد القديمة (مثل 'tarikh') بيضيف جنبها المواد الجديدة، وبيرفع النسخة الجديدة.
+// آمن: بيضيف أسماء المواد فقط ولا يغيّر أي شيء آخر، ولو القواعد اتحدثت قبل كده بيرجع changed:false.
+const NEW_SUBJECTS = ["osol", "nahw", "nuzum"];
+async function patchRules(ad) {
+  const sr = ad.securityRules();
+  const rs = await sr.getFirestoreRuleset();
+  const files = rs.source || [];
+  if (!files.length) return { ok: false, error: "no rules source" };
+  const missing = NEW_SUBJECTS.filter((k) => !files.some((f) => new RegExp("([\\'\"])" + k + "\\1").test(f.content)));
+  if (!missing.length) return { ok: true, changed: false };
+  let hits = 0;
+  const patched = files.map((f) => ({
+    name: f.name,
+    content: f.content.replace(/(['"])tarikh\1/g, (m, q) => { hits++; return m + ", " + missing.map((k) => q + k + q).join(", "); }),
+  }));
+  if (!hits) return { ok: false, error: "tarikh not found in rules; rules need manual edit" };
+  const main = patched.find((f) => /\.rules$/.test(f.name)) || patched[0];
+  await sr.releaseFirestoreRulesetFromSource(main.content);
+  return { ok: true, changed: true, added: missing, places: hits };
+}
+
 module.exports = async (req, res) => {
   // تشغيل تلقائي (Vercel Cron أو أي خدمة جدولة): /api/push?a=cron
   if (req.method === "GET" && req.query && req.query.a === "cron") {
@@ -248,6 +271,18 @@ module.exports = async (req, res) => {
       if (!title) return res.status(400).json({ error: "title required" });
       const info = await broadcast({ title, body: String(b.body || "").trim().slice(0, 200), url: safeUrl(b.url) });
       return res.json({ ok: true, ...info });
+    }
+
+    // تحديث قواعد Firestore تلقائياً للمواد الجديدة (يستدعيه games.html بعد تسجيل الدخول)
+    if (a === "rules") {
+      const m = (req.headers.authorization || "").match(/^Bearer (.+)$/);
+      if (!m) return res.status(401).json({ error: "no token" });
+      const ad = init();
+      await ad.auth().verifyIdToken(m[1]);
+      const now = Date.now();
+      const lk = await ad.database().ref("push_meta/rulesPatch").transaction((v) => (v && now - v < 30000 ? undefined : now));
+      if (!lk.committed) return res.json({ ok: true, skipped: true });
+      return res.json(await patchRules(ad));
     }
 
     res.status(400).json({ error: "unknown action" });
