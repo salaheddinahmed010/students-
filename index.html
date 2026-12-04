@@ -203,6 +203,11 @@ box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 6px 0 #000,0 10px 16px rgba(0,0
 .hc-empty{padding:26px 16px 12px;text-align:center;color:var(--muted)}
 @keyframes hcUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hc-p{animation:none}}
+.av{width:1.3em;height:1.3em;border-radius:50%;object-fit:cover;flex:none;vertical-align:middle;background:var(--divider,#ddd);display:inline-flex;align-items:center;justify-content:center;font:700 .6em var(--body,sans-serif);color:var(--muted,#555)}
+.hc-p .av{width:44px;height:44px;font-size:18px;display:flex;margin:0 auto 4px;border:2px solid var(--c)}.hc-p1 .av{width:54px;height:54px}
+.hc-nm{display:flex;align-items:center;gap:8px}.hc-nm .av{width:30px;height:30px;font-size:14px}
+#hello{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#hello .av{width:44px;height:44px;font-size:20px}
+.comment .bubble .nm .av{width:30px;height:30px;font-size:14px}
 </style></head>
 <body data-mode="home">
 
@@ -341,10 +346,12 @@ $("google").onclick=async()=>{
 const list=$("list"),base="forum/comments";
 let user=null,me="",pending=null,unsubForum=null,shown=new Set(),cur=null,els=null,dropN=0;
 const REDUCED=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const pu=s=>/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(s||"")?s:"";
+function avOf(photo,name){const p=pu(photo);if(p){const i=el("img","av");i.src=p;i.alt="";i.referrerPolicy="no-referrer";i.loading="lazy";i.onerror=()=>i.replaceWith(avOf("",name));return i}return el("span","av",(String(name||"ط").trim().charAt(0))||"ط")}
 const ago=t=>t?new Date(t).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}):"";
 function postComment(text,parentId){
   text=text.trim();if(!text||!user)return;
-  const d={uid:user.uid,name:me.slice(0,60),text:text.slice(0,1000),createdAt:serverTimestamp()};
+  const d={uid:user.uid,name:me.slice(0,60),photo:pu(user.photoURL),text:text.slice(0,1000),createdAt:serverTimestamp()};
   if(parentId)d.parentId=parentId;
   return push(ref(rtdb,base),d).then(()=>{if(window.__notifyComment)window.__notifyComment(text)}).catch(()=>alert("تعذّر الإرسال. تأكد من تفعيل القواعد والاتصال."));
 }
@@ -354,7 +361,8 @@ function react(c,kind){
   update(ref(rtdb),{[base+"/"+c.id+"/"+kind+"/"+user.uid]:mine?null:true,[base+"/"+c.id+"/"+other+"/"+user.uid]:null}).catch(()=>alert("تعذّر الحفظ."));
 }
 function node(c,replies){
-  const w=el("div","comment"),b=el("div","bubble"),n=el("div","nm",c.name);
+  const w=el("div","comment"),b=el("div","bubble"),n=el("div","nm");
+  n.append(avOf(c.photo||(user&&c.uid===user.uid?user.photoURL:""),c.name),el("span","",c.name));
   w.dataset.cid=c.id;cur.add(c.id);els.set(c.id,w);
   if(!REDUCED&&!shown.has(c.id)&&!(c.parentId&&!shown.has(c.parentId))){w.classList.add("c-drop");w.style.setProperty("--d",Math.min(dropN++*.1,1)+"s")}
   n.append(el("span","tm",ago(c.createdAt)));b.append(n,el("p","",c.text));w.append(b);
@@ -470,7 +478,8 @@ onAuthStateChanged(auth,u=>{
   if(u){
     user=u;
     me=u.displayName||("طالب"+(u.phoneNumber?" …"+u.phoneNumber.slice(-3):""));
-    $("hello").textContent=u.displayName?("أهلًا، "+u.displayName):"أهلًا بطلاب الفرقة الأولى";
+    const hl=$("hello");hl.textContent="";
+    if(u.displayName){hl.append(avOf(u.photoURL,u.displayName),el("span","","أهلًا، "+u.displayName))}else hl.textContent="أهلًا بطلاب الفرقة الأولى";
     root.dataset.auth="in";
     route();
   }else{
@@ -671,12 +680,14 @@ import {getApps} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.j
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,query,orderBy,limit,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=getApps()[0],el=document.getElementById("home-lb"),E=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),total:+x.total||0}});
+const pu=s=>/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(s||"")?s:"";
+const avh=(photo,name,E)=>{const p=pu(photo);return p?`<img class="av" src="${E(p)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:`<span class="av" aria-hidden="true">${E(String(name||"ط").trim().charAt(0)||"ط")}</span>`};
+const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),photo:x.photo||(d.id===uid?(getAuth(app).currentUser||{}).photoURL:""),total:+x.total||0}});
 const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى ${R.length||20} طالباً في مجموع النقاط</p></div>`;
 if(!R.length)return`<div class="hc">${head}<p class="hc-empty">لا توجد نتائج بعد — كن أول المتصدرين!</p></div>`;
 const you=x=>x.id===uid?" (أنت)":"";
-const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}<div class="hc-pn">${E(x.name)}${you(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
-const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${E(x.name)}${you(x)}</span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
+const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}${avh(x.photo,x.name,E)}<div class="hc-pn">${E(x.name)}${you(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
+const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span>${E(x.name)}${you(x)}</span></span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
 const k=R.findIndex(x=>x.id===uid);let me="";
 if(k===0)me=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].total}</b> نقطة — حافظ على مركزك!</div>`;
 else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;

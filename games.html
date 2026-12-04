@@ -64,6 +64,11 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 .hc-empty{padding:26px 16px 12px;text-align:center;color:var(--muted)}
 @keyframes hcUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hc-p{animation:none}}
+.av{width:1.3em;height:1.3em;border-radius:50%;object-fit:cover;flex:none;vertical-align:middle;background:var(--divider,#ddd);display:inline-flex;align-items:center;justify-content:center;font:700 .6em var(--body,sans-serif);color:var(--muted,#555)}
+.hc-p .av{width:44px;height:44px;font-size:18px;display:flex;margin:0 auto 4px;border:2px solid var(--c)}.hc-p1 .av{width:54px;height:54px}
+.hc-nm{display:flex;align-items:center;gap:8px}.hc-nm .av{width:30px;height:30px;font-size:14px}
+#hello{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#hello .av{width:44px;height:44px;font-size:20px}
+.comment .bubble .nm .av{width:30px;height:30px;font-size:14px}
 </style>
 </head>
 <body>
@@ -79,7 +84,7 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 import Q from "./questions.js";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signOut,GoogleAuthProvider,signInWithPopup,signInWithRedirect} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,writeBatch,increment,serverTimestamp,collection,query,orderBy,limit,getDocs,where,getCountFromServer} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,writeBatch,increment,serverTimestamp,collection,query,orderBy,limit,getDocs,where,getCountFromServer} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyAbQMsUQNz3CKY7NLI_HaHoR6EgaePRQe8",authDomain:"students-e21f2.firebaseapp.com",databaseURL:"https://students-e21f2-default-rtdb.firebaseio.com",projectId:"students-e21f2",storageBucket:"students-e21f2.firebasestorage.app",messagingSenderId:"713037100201",appId:"1:713037100201:web:51a395f3ef400a9ff2a5b8"});
 const auth=getAuth(app),db=getFirestore(app);auth.languageCode="ar";
 const SUBJ={fiqh:"الفقه",hadith:"علوم الحديث",quran:"القرآن والتفسير",logic:"المنطق",tarikh:"تاريخ السنة",osol:"أصول الدعوة",nahw:"النحو والصرف",nuzum:"نظم إسلامية"};
@@ -87,12 +92,14 @@ const ROUND=15,SECS=25,V=document.getElementById("v"),$=id=>document.getElementB
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n|0;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),total:+x.total||0}});
+const pu=s=>/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(s||"")?s:"";
+const avh=(photo,name,E)=>{const p=pu(photo);return p?`<img class="av" src="${E(p)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:`<span class="av" aria-hidden="true">${E(String(name||"ط").trim().charAt(0)||"ط")}</span>`};
+const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),photo:x.photo||(d.id===uid?(u&&u.photoURL):""),total:+x.total||0}});
 const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى ${R.length||20} طالباً في مجموع النقاط</p></div>`;
 if(!R.length)return`<div class="hc">${head}<p class="hc-empty">لا توجد نتائج بعد — كن أول المتصدرين!</p></div>`;
 const you=x=>x.id===uid?" (أنت)":"";
-const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}<div class="hc-pn">${E(x.name)}${you(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
-const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${E(x.name)}${you(x)}</span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
+const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}${avh(x.photo,x.name,E)}<div class="hc-pn">${E(x.name)}${you(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
+const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span>${E(x.name)}${you(x)}</span></span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
 const k=R.findIndex(x=>x.id===uid);let me="";
 if(k===0)me=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].total}</b> نقطة — حافظ على مركزك!</div>`;
 else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;
@@ -121,7 +128,7 @@ async function board(el){try{const s=await getDocs(query(collection(db,"quiz_use
 async function home(){clearInterval(tick);clearInterval(cd);
 const ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))));
 let rank="";try{const c=await getCountFromServer(query(collection(db,"quiz_users"),where("total",">",me.total)));const r=c.data().count+1;rank=r===1&&me.total>0?"🏆 أنت في المركز الأول!":"ترتيبك: "+r}catch(e){}
-V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted">أهلاً ${esc(me.name)}</p><div class="big">${me.total}</div><p class="muted">مجموع نقاطك · ${rank}</p></div>
+V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted" style="display:flex;align-items:center;gap:8px;justify-content:center">${avh(u.photoURL,me.name,esc)}<span>أهلاً ${esc(me.name)}</span></p><div class="big">${me.total}</div><p class="muted">مجموع نقاطك · ${rank}</p></div>
 <div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
 <div id="lb" style="margin-top:22px"></div>`;
 V.querySelectorAll(".g:not(.lk)").forEach(b=>b.onclick=()=>start(b.dataset.s));
@@ -143,8 +150,10 @@ setTimeout(()=>{$("br").style.width="0%";$("br").style.transitionDuration=SECS+"
 tick=setInterval(()=>{t--;const e=$("tm");if(e)e.textContent=t;if(t<=0)fin(null)},1000)};
 next()}
 onAuthStateChanged(auth,async x=>{u=x;$("lo").hidden=!x;if(!x)return login();
-try{let s=await getDoc(uref());if(!s.exists()){await setDoc(uref(),{name:(x.displayName||"طالب").slice(0,60),total:0,...Object.fromEntries(Object.keys(SUBJ).map(k=>[k,0])),updatedAt:serverTimestamp()});s=await getDoc(uref())}
-me=s.data();Object.keys(SUBJ).forEach(k=>me[k]=me[k]||0);home()}catch(e){V.innerHTML=`<div class="card"><p>تعذّر الاتصال بقاعدة البيانات. تأكد من إنشاء Firestore ونشر القواعد.</p></div>`}});
+try{let s=await getDoc(uref());if(!s.exists()){await setDoc(uref(),{name:(x.displayName||"طالب").slice(0,60),photo:pu(x.photoURL),total:0,...Object.fromEntries(Object.keys(SUBJ).map(k=>[k,0])),updatedAt:serverTimestamp()});s=await getDoc(uref())}
+me=s.data();
+if(pu(x.photoURL)&&me.photo!==x.photoURL){try{await updateDoc(uref(),{photo:x.photoURL,updatedAt:serverTimestamp()});me.photo=x.photoURL}catch(e){}}
+Object.keys(SUBJ).forEach(k=>me[k]=me[k]||0);home()}catch(e){V.innerHTML=`<div class="card"><p>تعذّر الاتصال بقاعدة البيانات. تأكد من إنشاء Firestore ونشر القواعد.</p></div>`}});
 </script>
 </body>
 </html>
