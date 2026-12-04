@@ -40,32 +40,26 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 .crown{border-color:var(--gold);background:linear-gradient(180deg,#d4a01722,transparent)}
 /* ===== بطاقة لوحة الشرف ===== */
 .hc{--hg:var(--gold,#d4a017);border:1px solid var(--divider);border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 12px 32px #0000001f;padding-bottom:14px}
-.hc-h{position:relative;padding:22px 18px 84px;text-align:center;color:#fff;background:radial-gradient(120% 150% at 50% 0%,#3d3d3d 0%,#141414 58%,#050505 100%)}
+.hc-h{position:relative;padding:20px 16px 22px;text-align:center;color:#fff;background:radial-gradient(120% 150% at 50% 0%,#3d3d3d 0%,#141414 58%,#050505 100%)}
 .hc-h::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--hg),transparent)}
-.hc-t{font-size:34px;line-height:1.2;filter:drop-shadow(0 4px 10px #d4a01766)}
-.hc-h h3{font-family:var(--display);font-size:25px;margin:2px 0}
+.hc-t{font-size:32px;line-height:1.2;filter:drop-shadow(0 4px 10px #d4a01766)}
+.hc-h h3{font-family:var(--display);font-size:24px;margin:2px 0}
 .hc-h p{font-size:13px;opacity:.72}
-.hc-pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:-64px 14px 6px;position:relative;direction:ltr}
-.hc-p{flex:1;max-width:128px;text-align:center;direction:rtl;--c:#9aa3ad;animation:hcUp .6s both}
+.hc-pod{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:6px;align-items:end;padding:18px 10px 0;direction:ltr}
+.hc-p{min-width:0;text-align:center;direction:rtl;--c:#9aa3ad;animation:hcUp .6s both}
 .hc-p1{--c:#d4a017;animation-delay:.12s}.hc-p2{--c:#9aa3ad}.hc-p3{--c:#b4693a;animation-delay:.24s}
-.hc-av{position:relative;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font:700 23px var(--display);color:#fff;background:linear-gradient(180deg,#3a3a3a,#111);border:3px solid var(--c);box-shadow:0 6px 16px #0006}
-.hc-p1 .hc-av{width:74px;height:74px;font-size:30px;box-shadow:0 0 0 4px #d4a01733,0 8px 22px #0007}
-.hc-cr{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:23px}
-.hc-pn{font-weight:700;font-size:13.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg)}
-.hc-pp{font-size:12px;color:var(--muted)}
-.hc-ped{margin-top:8px;border-radius:14px 14px 0 0;color:#fff;font:700 24px var(--display);padding-top:6px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));box-shadow:inset 0 2px 0 #ffffff55}
-.hc-p1 .hc-ped{height:82px}.hc-p2 .hc-ped{height:60px}.hc-p3 .hc-ped{height:46px}
-.hc-row{display:flex;align-items:center;gap:10px;margin:8px 14px 0;padding:10px 12px;border:1px solid var(--divider);border-radius:14px;background:var(--canvas)}
+.hc-cr{display:block;font-size:26px;line-height:1.1}
+.hc-pn{font-weight:700;font-size:13.5px;line-height:1.5;color:var(--fg);overflow-wrap:anywhere;word-break:break-word}
+.hc-pp{font-size:12px;color:var(--muted);margin-bottom:2px}
+.hc-ped{margin-top:6px;border-radius:12px 12px 0 0;color:#fff;font:700 24px var(--display);line-height:1;padding-top:8px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));box-shadow:inset 0 2px 0 #ffffff55}
+.hc-p1 .hc-ped{height:78px}.hc-p2 .hc-ped{height:58px}.hc-p3 .hc-ped{height:44px}
+.hc-row{display:flex;align-items:center;gap:10px;margin:8px 12px 0;padding:10px 12px;border:1px solid var(--divider);border-radius:14px;background:var(--canvas)}
 .hc-row.me{border:2px solid var(--fg)}
-.hc-rk{width:26px;text-align:center;font-weight:700;color:var(--muted)}
-.hc-a2{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--display);background:var(--fg);color:var(--canvas)}
-.hc-bx{flex:1;min-width:0}
-.hc-nm{font-weight:600;font-size:14.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hc-mb{height:5px;margin-top:3px;border-radius:9px;background:var(--divider);overflow:hidden}
-.hc-mb i{display:block;height:100%;border-radius:9px;background:var(--fg)}
-.hc-pt{flex:none;text-align:center;font-weight:700;line-height:1.2}
-.hc-pt small{display:block;font-size:10.5px;font-weight:400;color:var(--muted)}
-.hc-me{margin:14px 14px 0;padding:12px 14px;border-radius:16px;color:#fff;text-align:center;font-weight:600;font-size:14px;background:linear-gradient(180deg,#2f2f2f,#111);box-shadow:inset 0 2px 0 #ffffff38,0 5px 0 #000}
+.hc-rk{flex:none;min-width:22px;text-align:center;font-weight:700;color:var(--muted)}
+.hc-nm{flex:1;min-width:0;font-weight:600;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere;word-break:break-word}
+.hc-pt{flex:none;white-space:nowrap;font-weight:700}
+.hc-pt small{font-size:11px;font-weight:400;color:var(--muted)}
+.hc-me{margin:14px 12px 0;padding:12px 14px;border-radius:16px;color:#fff;text-align:center;font-weight:600;font-size:14px;background:linear-gradient(180deg,#2f2f2f,#111);box-shadow:inset 0 2px 0 #ffffff38,0 5px 0 #000}
 .hc-me b{color:#f1c84b}
 .hc-empty{padding:26px 16px 12px;text-align:center;color:var(--muted)}
 @keyframes hcUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -97,9 +91,9 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j
 const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),total:+x.total||0}});
 const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى ${R.length||20} طالباً في مجموع النقاط</p></div>`;
 if(!R.length)return`<div class="hc">${head}<p class="hc-empty">لا توجد نتائج بعد — كن أول المتصدرين!</p></div>`;
-const top=Math.max(1,R[0].total),ini=n=>E([...n.trim()][0]||"ط"),you=x=>x.id===uid?" (أنت)":"";
-const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}"><div class="hc-av">${k===1?'<span class="hc-cr">👑</span>':""}${ini(x.name)}</div><div class="hc-pn">${E(x.name)}${you(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
-const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-a2">${ini(x.name)}</span><div class="hc-bx"><div class="hc-nm">${E(x.name)}${you(x)}</div><div class="hc-mb"><i style="width:${Math.max(3,Math.round(x.total/top*100))}%"></i></div></div><div class="hc-pt">${x.total}<small>نقطة</small></div></div>`).join("");
+const you=x=>x.id===uid?" (أنت)":"";
+const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}<div class="hc-pn">${E(x.name)}${you(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
+const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${E(x.name)}${you(x)}</span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
 const k=R.findIndex(x=>x.id===uid);let me="";
 if(k===0)me=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].total}</b> نقطة — حافظ على مركزك!</div>`;
 else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;
@@ -112,6 +106,9 @@ if(fresh.length>=ROUND)chosen=shuf(fresh).slice(0,ROUND);
 else{const old=shuf(pool.filter(q=>seen.has(hid(q)))).slice(0,ROUND-fresh.length);chosen=shuf([...fresh,...old]);seen=new Set()}
 chosen.forEach(q=>seen.add(hid(q)));try{localStorage.setItem(K,JSON.stringify([...seen]))}catch(e){}
 return chosen}
+// تحديث قواعد Firestore للمواد الجديدة تلقائياً عبر السيرفر (بدون تدخل يدوي)
+async function fixRules(force){try{if(!force&&localStorage.getItem("rules_ok_v2"))return{ok:true,skipped:true}}catch(e){}
+try{const t=await u.getIdToken(),r=await fetch("/api/push?a=rules",{method:"POST",headers:{authorization:"Bearer "+t,"content-type":"application/json"},body:"{}"}),j=await r.json();if(j&&j.ok&&!j.skipped){try{localStorage.setItem("rules_ok_v2","1")}catch(e){}}return j}catch(e){return null}}
 const day=()=>+new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()).replaceAll("-","");
 const left=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,+x.value]));const s=86400-(p.hour*3600+p.minute*60+p.second);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":")};
 const toast=(t,e)=>{const x=$("toast");x.textContent=t;x.className="on"+(e?" e":"");setTimeout(()=>x.className="",1800)};
@@ -136,7 +133,7 @@ cd=setInterval(()=>{V.querySelectorAll(".cd").forEach(e=>e.textContent=left());i
 async function start(s){
 if((await getDoc(lref(s))).exists())return home();
 const D=day();
-try{await setDoc(lref(s,D),{uid:u.uid,subject:s,day:D,n:0,at:serverTimestamp()})}catch(e){toast("تعذّر بدء الجولة، تأكد من نشر القواعد",1);return home()}
+try{await setDoc(lref(s,D),{uid:u.uid,subject:s,day:D,n:0,at:serverTimestamp()})}catch(e){const r=await fixRules(true);toast(r&&r.ok&&r.changed?"تم تجهيز المادة تلقائياً، جرّب بعد دقيقة":"تعذّر بدء الجولة، حاول بعد قليل",1);return home()}
 const qs=pick(s);let i=0,ok=0;
 const next=()=>{if(i>=qs.length){clearInterval(tick);V.innerHTML=`<div class="card" style="text-align:center"><h2>انتهت الجولة</h2><div class="big">${ok} / ${qs.length}</div><p class="muted">أحسنت! عاود غداً بإذن الله</p><button class="btn" id="bk">العودة</button></div>`;$("bk").onclick=home;return}
 const [q,...ops]=qs[i],right=ops[0],opts=shuf(ops);let t=SECS,done=false;
@@ -151,7 +148,7 @@ tick=setInterval(()=>{t--;const e=$("tm");if(e)e.textContent=t;if(t<=0)fin(null)
 next()}
 onAuthStateChanged(auth,async x=>{u=x;$("lo").hidden=!x;if(!x)return login();
 try{let s=await getDoc(uref());if(!s.exists()){await setDoc(uref(),{name:(x.displayName||"طالب").slice(0,60),total:0,...Object.fromEntries(Object.keys(SUBJ).map(k=>[k,0])),updatedAt:serverTimestamp()});s=await getDoc(uref())}
-me=s.data();Object.keys(SUBJ).forEach(k=>me[k]=me[k]||0);home()}catch(e){V.innerHTML=`<div class="card"><p>تعذّر الاتصال بقاعدة البيانات. تأكد من إنشاء Firestore ونشر القواعد.</p></div>`}});
+me=s.data();Object.keys(SUBJ).forEach(k=>me[k]=me[k]||0);await fixRules();home()}catch(e){V.innerHTML=`<div class="card"><p>تعذّر الاتصال بقاعدة البيانات. تأكد من إنشاء Firestore ونشر القواعد.</p></div>`}});
 </script>
 </body>
 </html>
