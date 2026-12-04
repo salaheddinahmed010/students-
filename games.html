@@ -83,7 +83,6 @@ import {getFirestore,doc,getDoc,setDoc,writeBatch,increment,serverTimestamp,coll
 const app=initializeApp({apiKey:"AIzaSyAbQMsUQNz3CKY7NLI_HaHoR6EgaePRQe8",authDomain:"students-e21f2.firebaseapp.com",databaseURL:"https://students-e21f2-default-rtdb.firebaseio.com",projectId:"students-e21f2",storageBucket:"students-e21f2.firebasestorage.app",messagingSenderId:"713037100201",appId:"1:713037100201:web:51a395f3ef400a9ff2a5b8"});
 const auth=getAuth(app),db=getFirestore(app);auth.languageCode="ar";
 const SUBJ={fiqh:"الفقه",hadith:"علوم الحديث",quran:"القرآن والتفسير",logic:"المنطق",tarikh:"تاريخ السنة",osol:"أصول الدعوة",nahw:"النحو والصرف",nuzum:"نظم إسلامية"};
-const ICON={fiqh:"⚖️",hadith:"📜",quran:"📖",logic:"🧠",tarikh:"🕰️",osol:"📣",nahw:"✍️",nuzum:"🏛️"};
 const ROUND=15,SECS=25,V=document.getElementById("v"),$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n|0;
@@ -106,12 +105,9 @@ if(fresh.length>=ROUND)chosen=shuf(fresh).slice(0,ROUND);
 else{const old=shuf(pool.filter(q=>seen.has(hid(q)))).slice(0,ROUND-fresh.length);chosen=shuf([...fresh,...old]);seen=new Set()}
 chosen.forEach(q=>seen.add(hid(q)));try{localStorage.setItem(K,JSON.stringify([...seen]))}catch(e){}
 return chosen}
-// تحديث قواعد Firestore للمواد الجديدة تلقائياً عبر السيرفر (بدون تدخل يدوي)
-async function fixRules(force){try{if(!force&&localStorage.getItem("rules_ok_v2"))return{ok:true,skipped:true}}catch(e){}
-try{const t=await u.getIdToken(),r=await fetch("/api/push?a=rules",{method:"POST",headers:{authorization:"Bearer "+t,"content-type":"application/json"},body:"{}"}),j=await r.json();if(j&&j.ok&&!j.skipped){try{localStorage.setItem("rules_ok_v2","1")}catch(e){}}return j}catch(e){return null}}
 const day=()=>+new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()).replaceAll("-","");
 const left=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,+x.value]));const s=86400-(p.hour*3600+p.minute*60+p.second);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":")};
-const toast=(t,e)=>{const x=$("toast");x.textContent=t;x.className="on"+(e?" e":"");setTimeout(()=>x.className="",1800)};
+const toast=(t,e)=>{const x=$("toast");x.textContent=t;x.className="on"+(e?" e":"");setTimeout(()=>x.className="",e?6000:1800)};
 let u=null,me=null,tick=null,cd=null;
 const uref=()=>doc(db,"quiz_users",u.uid),lref=(s,d)=>doc(db,"quiz_locks",`${u.uid}_${s}_${d||day()}`);
 // الوضع الليلي
@@ -126,14 +122,14 @@ async function home(){clearInterval(tick);clearInterval(cd);
 const ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))));
 let rank="";try{const c=await getCountFromServer(query(collection(db,"quiz_users"),where("total",">",me.total)));const r=c.data().count+1;rank=r===1&&me.total>0?"🏆 أنت في المركز الأول!":"ترتيبك: "+r}catch(e){}
 V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted">أهلاً ${esc(me.name)}</p><div class="big">${me.total}</div><p class="muted">مجموع نقاطك · ${rank}</p></div>
-<div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${ICON[s]} ${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
+<div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
 <div id="lb" style="margin-top:22px"></div>`;
 V.querySelectorAll(".g:not(.lk)").forEach(b=>b.onclick=()=>start(b.dataset.s));
 cd=setInterval(()=>{V.querySelectorAll(".cd").forEach(e=>e.textContent=left());if(left()==="00:00:00")home()},1000);board($("lb"))}
 async function start(s){
 if((await getDoc(lref(s))).exists())return home();
 const D=day();
-try{await setDoc(lref(s,D),{uid:u.uid,subject:s,day:D,n:0,at:serverTimestamp()})}catch(e){const r=await fixRules(true);toast(r&&r.ok&&r.changed?"تم تجهيز المادة تلقائياً، جرّب بعد دقيقة":"تعذّر بدء الجولة، حاول بعد قليل",1);return home()}
+try{await setDoc(lref(s,D),{uid:u.uid,subject:s,day:D,n:0,at:serverTimestamp()})}catch(e){toast("تعذّر بدء الجولة: "+(e.code||e.message||"خطأ"),1);return home()}
 const qs=pick(s);let i=0,ok=0;
 const next=()=>{if(i>=qs.length){clearInterval(tick);V.innerHTML=`<div class="card" style="text-align:center"><h2>انتهت الجولة</h2><div class="big">${ok} / ${qs.length}</div><p class="muted">أحسنت! عاود غداً بإذن الله</p><button class="btn" id="bk">العودة</button></div>`;$("bk").onclick=home;return}
 const [q,...ops]=qs[i],right=ops[0],opts=shuf(ops);let t=SECS,done=false;
@@ -148,7 +144,7 @@ tick=setInterval(()=>{t--;const e=$("tm");if(e)e.textContent=t;if(t<=0)fin(null)
 next()}
 onAuthStateChanged(auth,async x=>{u=x;$("lo").hidden=!x;if(!x)return login();
 try{let s=await getDoc(uref());if(!s.exists()){await setDoc(uref(),{name:(x.displayName||"طالب").slice(0,60),total:0,...Object.fromEntries(Object.keys(SUBJ).map(k=>[k,0])),updatedAt:serverTimestamp()});s=await getDoc(uref())}
-me=s.data();Object.keys(SUBJ).forEach(k=>me[k]=me[k]||0);await fixRules();home()}catch(e){V.innerHTML=`<div class="card"><p>تعذّر الاتصال بقاعدة البيانات. تأكد من إنشاء Firestore ونشر القواعد.</p></div>`}});
+me=s.data();Object.keys(SUBJ).forEach(k=>me[k]=me[k]||0);home()}catch(e){V.innerHTML=`<div class="card"><p>تعذّر الاتصال بقاعدة البيانات. تأكد من إنشاء Firestore ونشر القواعد.</p></div>`}});
 </script>
 </body>
 </html>
