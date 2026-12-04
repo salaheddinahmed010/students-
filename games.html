@@ -38,6 +38,38 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 .lb li.me{border-color:var(--fg);border-width:2px;background:var(--surface)}.lb .n{width:34px;text-align:center;font-weight:700}.lb .p{margin-inline-start:auto;font-weight:700;white-space:nowrap}
 .lb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crown{border-color:var(--gold);background:linear-gradient(180deg,#d4a01722,transparent)}
+/* ===== بطاقة لوحة الشرف ===== */
+.hc{--hg:var(--gold,#d4a017);border:1px solid var(--divider);border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 12px 32px #0000001f;padding-bottom:14px}
+.hc-h{position:relative;padding:22px 18px 84px;text-align:center;color:#fff;background:radial-gradient(120% 150% at 50% 0%,#3d3d3d 0%,#141414 58%,#050505 100%)}
+.hc-h::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--hg),transparent)}
+.hc-t{font-size:34px;line-height:1.2;filter:drop-shadow(0 4px 10px #d4a01766)}
+.hc-h h3{font-family:var(--display);font-size:25px;margin:2px 0}
+.hc-h p{font-size:13px;opacity:.72}
+.hc-pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:-64px 14px 6px;position:relative;direction:ltr}
+.hc-p{flex:1;max-width:128px;text-align:center;direction:rtl;--c:#9aa3ad;animation:hcUp .6s both}
+.hc-p1{--c:#d4a017;animation-delay:.12s}.hc-p2{--c:#9aa3ad}.hc-p3{--c:#b4693a;animation-delay:.24s}
+.hc-av{position:relative;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font:700 23px var(--display);color:#fff;background:linear-gradient(180deg,#3a3a3a,#111);border:3px solid var(--c);box-shadow:0 6px 16px #0006}
+.hc-p1 .hc-av{width:74px;height:74px;font-size:30px;box-shadow:0 0 0 4px #d4a01733,0 8px 22px #0007}
+.hc-cr{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:23px}
+.hc-pn{font-weight:700;font-size:13.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg)}
+.hc-pp{font-size:12px;color:var(--muted)}
+.hc-ped{margin-top:8px;border-radius:14px 14px 0 0;color:#fff;font:700 24px var(--display);padding-top:6px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));box-shadow:inset 0 2px 0 #ffffff55}
+.hc-p1 .hc-ped{height:82px}.hc-p2 .hc-ped{height:60px}.hc-p3 .hc-ped{height:46px}
+.hc-row{display:flex;align-items:center;gap:10px;margin:8px 14px 0;padding:10px 12px;border:1px solid var(--divider);border-radius:14px;background:var(--canvas)}
+.hc-row.me{border:2px solid var(--fg)}
+.hc-rk{width:26px;text-align:center;font-weight:700;color:var(--muted)}
+.hc-a2{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--display);background:var(--fg);color:var(--canvas)}
+.hc-bx{flex:1;min-width:0}
+.hc-nm{font-weight:600;font-size:14.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-mb{height:5px;margin-top:3px;border-radius:9px;background:var(--divider);overflow:hidden}
+.hc-mb i{display:block;height:100%;border-radius:9px;background:var(--fg)}
+.hc-pt{flex:none;text-align:center;font-weight:700;line-height:1.2}
+.hc-pt small{display:block;font-size:10.5px;font-weight:400;color:var(--muted)}
+.hc-me{margin:14px 14px 0;padding:12px 14px;border-radius:16px;color:#fff;text-align:center;font-weight:600;font-size:14px;background:linear-gradient(180deg,#2f2f2f,#111);box-shadow:inset 0 2px 0 #ffffff38,0 5px 0 #000}
+.hc-me b{color:#f1c84b}
+.hc-empty{padding:26px 16px 12px;text-align:center;color:var(--muted)}
+@keyframes hcUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hc-p{animation:none}}
 </style>
 </head>
 <body>
@@ -56,11 +88,30 @@ import {getAuth,onAuthStateChanged,signOut,GoogleAuthProvider,signInWithPopup,si
 import {getFirestore,doc,getDoc,setDoc,writeBatch,increment,serverTimestamp,collection,query,orderBy,limit,getDocs,where,getCountFromServer} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyAbQMsUQNz3CKY7NLI_HaHoR6EgaePRQe8",authDomain:"students-e21f2.firebaseapp.com",databaseURL:"https://students-e21f2-default-rtdb.firebaseio.com",projectId:"students-e21f2",storageBucket:"students-e21f2.firebasestorage.app",messagingSenderId:"713037100201",appId:"1:713037100201:web:51a395f3ef400a9ff2a5b8"});
 const auth=getAuth(app),db=getFirestore(app);auth.languageCode="ar";
-const SUBJ={fiqh:"الفقه",hadith:"علوم الحديث",quran:"القرآن والتفسير",logic:"المنطق",tarikh:"تاريخ السنة"};
+const SUBJ={fiqh:"الفقه",hadith:"علوم الحديث",quran:"القرآن والتفسير",logic:"المنطق",tarikh:"تاريخ السنة",osol:"أصول الدعوة",nahw:"النحو والصرف",nuzum:"نظم إسلامية"};
+const ICON={fiqh:"⚖️",hadith:"📜",quran:"📖",logic:"🧠",tarikh:"🕰️",osol:"📣",nahw:"✍️",nuzum:"🏛️"};
 const ROUND=15,SECS=25,V=document.getElementById("v"),$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n|0;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),total:+x.total||0}});
+const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى ${R.length||20} طالباً في مجموع النقاط</p></div>`;
+if(!R.length)return`<div class="hc">${head}<p class="hc-empty">لا توجد نتائج بعد — كن أول المتصدرين!</p></div>`;
+const top=Math.max(1,R[0].total),ini=n=>E([...n.trim()][0]||"ط"),you=x=>x.id===uid?" (أنت)":"";
+const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}"><div class="hc-av">${k===1?'<span class="hc-cr">👑</span>':""}${ini(x.name)}</div><div class="hc-pn">${E(x.name)}${you(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
+const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-a2">${ini(x.name)}</span><div class="hc-bx"><div class="hc-nm">${E(x.name)}${you(x)}</div><div class="hc-mb"><i style="width:${Math.max(3,Math.round(x.total/top*100))}%"></i></div></div><div class="hc-pt">${x.total}<small>نقطة</small></div></div>`).join("");
+const k=R.findIndex(x=>x.id===uid);let me="";
+if(k===0)me=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].total}</b> نقطة — حافظ على مركزك!</div>`;
+else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;
+return`<div class="hc">${head}<div class="hc-pod">${pod}</div>${rows}${me}</div>`};
+// اختيار أسئلة عشوائية بدون تكرار: يُفضَّل ما لم يظهر للطالب بعد، ثم تبدأ دورة جديدة عند استنفاد البنك
+const hid=q=>{let h=5381;for(const c of q[0])h=((h*33)^c.charCodeAt(0))>>>0;return h};
+function pick(s){const pool=Q[s],K="seen_"+s;let seen;try{seen=new Set(JSON.parse(localStorage.getItem(K)||"[]"))}catch(e){seen=new Set()}
+let fresh=pool.filter(q=>!seen.has(hid(q))),chosen;
+if(fresh.length>=ROUND)chosen=shuf(fresh).slice(0,ROUND);
+else{const old=shuf(pool.filter(q=>seen.has(hid(q)))).slice(0,ROUND-fresh.length);chosen=shuf([...fresh,...old]);seen=new Set()}
+chosen.forEach(q=>seen.add(hid(q)));try{localStorage.setItem(K,JSON.stringify([...seen]))}catch(e){}
+return chosen}
 const day=()=>+new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()).replaceAll("-","");
 const left=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,+x.value]));const s=86400-(p.hour*3600+p.minute*60+p.second);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":")};
 const toast=(t,e)=>{const x=$("toast");x.textContent=t;x.className="on"+(e?" e":"");setTimeout(()=>x.className="",1800)};
@@ -73,20 +124,20 @@ $("th").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"li
 $("lo").onclick=()=>signOut(auth);
 function login(){V.innerHTML=`<div class="card" style="text-align:center;margin-top:30px"><h2>سجّل دخولك للعب</h2><p class="muted">الدخول بحساب Google، واسمك في لوحة الشرف يؤخذ منه.</p><button class="btn" id="gb">الدخول بحساب Google</button></div>`;
 $("gb").onclick=async()=>{const p=new GoogleAuthProvider();try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked")signInWithRedirect(auth,p);else toast("تعذّر تسجيل الدخول",1)}}}
-async function board(el){try{const s=await getDocs(query(collection(db,"quiz_users"),orderBy("total","desc"),limit(20)));let i=0;el.innerHTML=s.docs.map(d=>{const x=d.data();i++;const m=d.id===u.uid;return`<li class="${m?"me":""}"><span class="n">${["🥇","🥈","🥉"][i-1]||i}</span><span class="nm">${esc(x.name)}${m?" (أنت)":""}</span><span class="p">نقاط الطالب: ${x.total}</span></li>`}).join("")||`<li>لا توجد نتائج بعد.</li>`}catch(e){el.innerHTML=`<li>تعذّر تحميل لوحة الشرف.</li>`}}
+async function board(el){try{const s=await getDocs(query(collection(db,"quiz_users"),orderBy("total","desc"),limit(20)));el.innerHTML=hcard(s.docs,u.uid,esc)}catch(e){el.innerHTML=`<div class="hc"><p class="hc-empty">تعذّر تحميل لوحة الشرف.</p></div>`}}
 async function home(){clearInterval(tick);clearInterval(cd);
 const ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))));
 let rank="";try{const c=await getCountFromServer(query(collection(db,"quiz_users"),where("total",">",me.total)));const r=c.data().count+1;rank=r===1&&me.total>0?"🏆 أنت في المركز الأول!":"ترتيبك: "+r}catch(e){}
 V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted">أهلاً ${esc(me.name)}</p><div class="big">${me.total}</div><p class="muted">مجموع نقاطك · ${rank}</p></div>
-<div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
-<h3 style="margin:22px 0 10px">لوحة الشرف</h3><ol class="lb" id="lb"></ol>`;
+<div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${ICON[s]} ${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
+<div id="lb" style="margin-top:22px"></div>`;
 V.querySelectorAll(".g:not(.lk)").forEach(b=>b.onclick=()=>start(b.dataset.s));
 cd=setInterval(()=>{V.querySelectorAll(".cd").forEach(e=>e.textContent=left());if(left()==="00:00:00")home()},1000);board($("lb"))}
 async function start(s){
 if((await getDoc(lref(s))).exists())return home();
 const D=day();
 try{await setDoc(lref(s,D),{uid:u.uid,subject:s,day:D,n:0,at:serverTimestamp()})}catch(e){toast("تعذّر بدء الجولة، تأكد من نشر القواعد",1);return home()}
-const qs=shuf(Q[s]).slice(0,ROUND);let i=0,ok=0;
+const qs=pick(s);let i=0,ok=0;
 const next=()=>{if(i>=qs.length){clearInterval(tick);V.innerHTML=`<div class="card" style="text-align:center"><h2>انتهت الجولة</h2><div class="big">${ok} / ${qs.length}</div><p class="muted">أحسنت! عاود غداً بإذن الله</p><button class="btn" id="bk">العودة</button></div>`;$("bk").onclick=home;return}
 const [q,...ops]=qs[i],right=ops[0],opts=shuf(ops);let t=SECS,done=false;
 V.innerHTML=`<p class="muted">${SUBJ[s]} · سؤال ${i+1} من ${qs.length}</p><div class="bar"><i id="br" style="width:100%"></i></div><p class="muted" id="tm" style="text-align:end">${t}</p><div class="q">${esc(q)}</div>${opts.map(o=>`<button class="o">${esc(o)}</button>`).join("")}`;
@@ -99,8 +150,8 @@ setTimeout(()=>{$("br").style.width="0%";$("br").style.transitionDuration=SECS+"
 tick=setInterval(()=>{t--;const e=$("tm");if(e)e.textContent=t;if(t<=0)fin(null)},1000)};
 next()}
 onAuthStateChanged(auth,async x=>{u=x;$("lo").hidden=!x;if(!x)return login();
-try{let s=await getDoc(uref());if(!s.exists()){await setDoc(uref(),{name:(x.displayName||"طالب").slice(0,60),total:0,fiqh:0,hadith:0,quran:0,logic:0,tarikh:0,updatedAt:serverTimestamp()});s=await getDoc(uref())}
-me=s.data();["fiqh","hadith","quran","logic","tarikh"].forEach(k=>me[k]=me[k]||0);home()}catch(e){V.innerHTML=`<div class="card"><p>تعذّر الاتصال بقاعدة البيانات. تأكد من إنشاء Firestore ونشر القواعد.</p></div>`}});
+try{let s=await getDoc(uref());if(!s.exists()){await setDoc(uref(),{name:(x.displayName||"طالب").slice(0,60),total:0,...Object.fromEntries(Object.keys(SUBJ).map(k=>[k,0])),updatedAt:serverTimestamp()});s=await getDoc(uref())}
+me=s.data();Object.keys(SUBJ).forEach(k=>me[k]=me[k]||0);home()}catch(e){V.innerHTML=`<div class="card"><p>تعذّر الاتصال بقاعدة البيانات. تأكد من إنشاء Firestore ونشر القواعد.</p></div>`}});
 </script>
 </body>
 </html>
