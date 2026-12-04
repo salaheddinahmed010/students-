@@ -67,7 +67,11 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 .av{width:1.3em;height:1.3em;border-radius:50%;object-fit:cover;flex:none;vertical-align:middle;background:var(--divider,#ddd);display:inline-flex;align-items:center;justify-content:center;font:700 .6em var(--body,sans-serif);color:var(--muted,#555)}
 .hc-p .av{width:44px;height:44px;font-size:18px;display:flex;margin:0 auto 4px;border:2px solid var(--c)}.hc-p1 .av{width:54px;height:54px}
 .hc-nm{display:flex;align-items:center;gap:8px}.hc-nm .av{width:30px;height:30px;font-size:14px}
-#hello{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#hello .av{width:44px;height:44px;font-size:20px}
+/* بطاقة الترحيب وصورة حساب Google */
+.profile-welcome{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;min-height:66px;font-size:16px;line-height:1.5}
+.profile-welcome .av{display:block;flex:0 0 54px;width:54px;height:54px;min-width:54px;border-radius:50%;object-fit:cover;object-position:center;border:2px solid var(--gold);background:var(--divider);box-shadow:0 2px 9px #0002;font-size:20px;vertical-align:middle}
+.profile-welcome span{display:inline-flex;align-items:center;min-width:0}
+@media(max-width:380px){.profile-welcome{gap:10px;font-size:15px}.profile-welcome .av{flex-basis:48px;width:48px;height:48px;min-width:48px}}
 .comment .bubble .nm .av{width:30px;height:30px;font-size:14px}
 </style>
 </head>
@@ -128,7 +132,7 @@ async function board(el){try{const s=await getDocs(query(collection(db,"quiz_use
 async function home(){clearInterval(tick);clearInterval(cd);
 const ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))));
 let rank="";try{const c=await getCountFromServer(query(collection(db,"quiz_users"),where("total",">",me.total)));const r=c.data().count+1;rank=r===1&&me.total>0?"🏆 أنت في المركز الأول!":"ترتيبك: "+r}catch(e){}
-V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted" style="display:flex;align-items:center;gap:8px;justify-content:center">${avh(u.photoURL,me.name,esc)}<span>أهلاً ${esc(me.name)}</span></p><div class="big">${me.total}</div><p class="muted">مجموع نقاطك · ${rank}</p></div>
+V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted profile-welcome">${avh(u.photoURL,me.name,esc)}<span>أهلاً ${esc(me.name)}</span></p><div class="big">${me.total}</div><p class="muted">مجموع نقاطك · ${rank}</p></div>
 <div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
 <div id="lb" style="margin-top:22px"></div>`;
 V.querySelectorAll(".g:not(.lk)").forEach(b=>b.onclick=()=>start(b.dataset.s));
