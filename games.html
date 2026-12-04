@@ -73,6 +73,9 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 .profile-welcome span{display:inline-flex;align-items:center;min-width:0}
 @media(max-width:380px){.profile-welcome{gap:10px;font-size:15px}.profile-welcome .av{flex-basis:48px;width:48px;height:48px;min-width:48px}}
 .comment .bubble .nm .av{width:30px;height:30px;font-size:14px}
+.warn{color:#d93036;font-weight:700;font-size:14px;text-align:center;margin:0 0 14px;animation:wk 1s ease-in-out infinite}
+@keyframes wk{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.warn{animation:none}}
 </style>
 </head>
 <body>
@@ -133,6 +136,7 @@ async function home(){clearInterval(tick);clearInterval(cd);
 const ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))));
 let rank="";try{const c=await getCountFromServer(query(collection(db,"quiz_users"),where("total",">",me.total)));const r=c.data().count+1;rank=r===1&&me.total>0?"🏆 أنت في المركز الأول!":"ترتيبك: "+r}catch(e){}
 V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted profile-welcome">${avh(u.photoURL,me.name,esc)}<span>أهلاً ${esc(me.name)}</span></p><div class="big">${me.total}</div><p class="muted">مجموع نقاطك · ${rank}</p></div>
+<p class="warn">⚠️ الأسئلة بتفتح مرة واحدة كل 24 ساعة</p>
 <div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
 <div id="lb" style="margin-top:22px"></div>`;
 V.querySelectorAll(".g:not(.lk)").forEach(b=>b.onclick=()=>start(b.dataset.s));
