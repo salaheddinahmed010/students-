@@ -812,7 +812,7 @@ try{const s=await getDocs(query(collection(getFirestore(app),"quiz_users"),order
 /* مشغّل الإذاعة: لا يعمل إلا بضغطة المستخدم، ولا يعرض مدة أو شريط تقدّم */
 (function(){
 var CH={
-quran:{title:"إذاعة القرآن الكريم",dir:"sound/",files:["ااا","ببب","تتت","ثثث","ججج","ححح"]},
+quran:{title:"إذاعة القرآن الكريم",dir:"sound/",files:["ااا"]},
 wa3z:{title:"إذاعة المواعظ",dir:"audio/",files:["111","222","333","444","555","666","777","888","999","101010"]}
 };
 var box=document.getElementById("radio"),btn=document.getElementById("rPlay"),ttl=document.getElementById("rTitle");
@@ -823,13 +823,10 @@ function audio(){if(!a){a=new Audio();a.preload="none";
 a.addEventListener("ended",next);
 a.addEventListener("error",function(){if(playing)next()});}
 return a}
-/* بداية "حيّة": نبدأ من نقطة عشوائية داخل المقطع كأن البث شغّال قبل ما تدخل */
-function load(live){var el=audio();el.src=url();
-if(live){el.addEventListener("loadedmetadata",function f(){el.removeEventListener("loadedmetadata",f);
-if(isFinite(el.duration)&&el.duration>20){try{el.currentTime=Math.random()*(el.duration-10)}catch(e){}}});}
+function load(){var el=audio();el.src=url();
 var p=el.play();if(p&&p.catch)p.catch(function(){playing=false;ui()})}
-function next(){idx[mode]=(idx[mode]+1)%CH[mode].files.length;load(false)}
-function start(){idx[mode]=Math.floor(Math.random()*CH[mode].files.length);playing=true;ui();load(true)}
+function next(){idx[mode]=(idx[mode]+1)%CH[mode].files.length;load()}
+function start(){idx[mode]=Math.floor(Math.random()*CH[mode].files.length);playing=true;ui();load()}
 function stop(){playing=false;ui();if(a){a.pause();a.removeAttribute("src");a.load()}}
 btn.addEventListener("click",function(){playing?stop():start()});
 tabs.forEach(function(t){t.addEventListener("click",function(){
