@@ -59,6 +59,24 @@ section.block{padding:56px 0;border-bottom:1px solid var(--divider)}
 .now-x:hover{background:var(--surface)}
 @keyframes nowblink{0%,100%{opacity:1}50%{opacity:.1}}
 @media(prefers-reduced-motion:reduce){.now-tag{animation:none}}
+.stk-b{display:inline-flex;align-items:center;gap:3px;font:700 12.5px var(--body);color:#e5252a;margin-inline-start:6px;white-space:nowrap;vertical-align:middle}.stk-b .fl{flex:none}
+.fh{position:fixed;z-index:45;width:104px;display:none;perspective:600px;cursor:pointer;direction:rtl}
+.fh-in{position:relative;transform-style:preserve-3d;animation:fhOrbit 3.4s ease-in-out infinite}
+.fh-box{padding:9px 8px 10px;border-radius:15px;text-align:center;color:#fff;font:700 13px/1.5 var(--body);background:linear-gradient(180deg,#4a4a4a,#111);border:1px solid #ffffff30;box-shadow:0 5px 0 #000,0 14px 20px #0006,inset 0 2px 0 #ffffff45}
+.fh-ar{position:absolute;top:-9px;width:0;height:0;border:9px solid transparent;border-top:0;border-bottom-color:#4a4a4a;animation:fhPt 1s ease-in-out infinite}
+html[data-theme=dark] .fh-box{color:#111;background:linear-gradient(180deg,#fafafa,#cfcfcf);border-color:#fff;box-shadow:0 5px 0 #7d7d7d,0 14px 20px #000a,inset 0 2px 0 #fff}
+html[data-theme=dark] .fh-ar{border-bottom-color:#fafafa}
+.fh-target{animation:fhRing 1.7s ease-out infinite}
+@keyframes fhOrbit{
+0%{transform:translate3d(-7px,0,0) rotateY(-16deg) rotateX(5deg)}
+25%{transform:translate3d(0,7px,16px) rotateY(0) rotateX(-5deg)}
+50%{transform:translate3d(7px,0,0) rotateY(16deg) rotateX(5deg)}
+75%{transform:translate3d(0,-3px,-12px) rotateY(0) rotateX(4deg)}
+100%{transform:translate3d(-7px,0,0) rotateY(-16deg) rotateX(5deg)}}
+@keyframes fhPt{50%{transform:translateY(-5px)}}
+@keyframes fhRing{0%{box-shadow:0 0 0 0 rgba(229,72,77,.6)}100%{box-shadow:0 0 0 12px rgba(229,72,77,0)}}
+@media(prefers-reduced-motion:reduce){.fh-in,.fh-ar,.fh-target{animation:none}}
+
 @media(prefers-reduced-motion:reduce){.post.featured{animation:none;box-shadow:0 0 0 3px rgba(20,147,67,.25)}}
 .wa{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--surface)}
 .wa h3{font-size:22px}
@@ -250,8 +268,6 @@ box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 6px 0 #000,0 10px 16px rgba(0,0
 <!-- ===== لإضافة منشور جديد: انسخ البطاقة التالية والصقها في أول القائمة وغيّر التاريخ والعنوان ورابط جوجل درايف =====
 <article class="post card"><div class="post-date">تاريخ الإضافة: ...</div><h3 class="post-title">عنوان المنشور</h3><a class="btn btn-sm dl" href="رابط جوجل درايف" target="_blank" rel="noopener">[أيقونة PDF SVG]تحميل الآن</a></article>
 -->
-<article class="post card"><div class="post-date">تاريخ الإضافة: يوم الجمعة 4 ديسمبر 2026 6:06:16 مساءً</div><h3 class="post-title">ملخص الفقه</h3><a class="btn btn-sm dl" href="https://drive.google.com/file/d/1rAUKt0cSF1zqjjk2IynGavyva8cd3NGd/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="pdf-ic" viewBox="0 0 44 42" fill="none" stroke="#f0293e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 22V8a4 4 0 0 1 4-4h12l10 10v8"/><path d="M25 4v6a4 4 0 0 0 4 4h6"/><path d="M5 40V30h4.2a3.2 3.2 0 0 1 0 6.4H5"/><path d="M19 30h3.2a5 5 0 0 1 0 10H19z"/><path d="M34 40V30h7M34 35h5"/></svg>تحميل الآن</a></article>
-<article class="post card"><div class="post-date">تاريخ الإضافة: يوم الجمعة 4 ديسمبر 2026 6:06:16 مساءً</div><h3 class="post-title">تلخيص علوم القرآن</h3><a class="btn btn-sm dl" href="https://drive.google.com/file/d/15ax314xE6YImBKdHP-Rt1rWxMHTG20ox/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="pdf-ic" viewBox="0 0 44 42" fill="none" stroke="#f0293e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 22V8a4 4 0 0 1 4-4h12l10 10v8"/><path d="M25 4v6a4 4 0 0 0 4 4h6"/><path d="M5 40V30h4.2a3.2 3.2 0 0 1 0 6.4H5"/><path d="M19 30h3.2a5 5 0 0 1 0 10H19z"/><path d="M34 40V30h7M34 35h5"/></svg>تحميل الآن</a></article>
 <article class="post card"><div class="post-date">تاريخ الإضافة: يوم الجمعة الموافق 4 ديسمبر 2026 – 1:03:12 مساءً</div><h3 class="post-title">ملخص نحو وصرف</h3><a class="btn btn-sm dl" href="https://drive.google.com/file/d/1JE2-OsSte0JvfzNG4-er_h6XpI8OXJ64/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="pdf-ic" viewBox="0 0 44 42" fill="none" stroke="#f0293e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 22V8a4 4 0 0 1 4-4h12l10 10v8"/><path d="M25 4v6a4 4 0 0 0 4 4h6"/><path d="M5 40V30h4.2a3.2 3.2 0 0 1 0 6.4H5"/><path d="M19 30h3.2a5 5 0 0 1 0 10H19z"/><path d="M34 40V30h7M34 35h5"/></svg>تحميل الآن</a></article>
 <article class="post card"><div class="post-date">تاريخ الإضافة: يوم الجمعة الموافق 4 ديسمبر 2026 – 1:02:59 مساءً</div><h3 class="post-title">ملخص علم المنطق</h3><a class="btn btn-sm dl" href="https://drive.google.com/file/d/1_xvF3nnm9-O267m6Wwz815AOVYsQhYBu/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="pdf-ic" viewBox="0 0 44 42" fill="none" stroke="#f0293e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 22V8a4 4 0 0 1 4-4h12l10 10v8"/><path d="M25 4v6a4 4 0 0 0 4 4h6"/><path d="M5 40V30h4.2a3.2 3.2 0 0 1 0 6.4H5"/><path d="M19 30h3.2a5 5 0 0 1 0 10H19z"/><path d="M34 40V30h7M34 35h5"/></svg>تحميل الآن</a></article>
 <article class="post card"><div class="post-date">تاريخ الإضافة: يوم الجمعة الموافق 4 ديسمبر 2026 – 1:02:28 مساءً</div><h3 class="post-title">تلخيص نظم إسلامية</h3><a class="btn btn-sm dl" href="https://drive.google.com/file/d/1KBQpIxibdqackHHMr-nY_bMuyhj894G0/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="pdf-ic" viewBox="0 0 44 42" fill="none" stroke="#f0293e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 22V8a4 4 0 0 1 4-4h12l10 10v8"/><path d="M25 4v6a4 4 0 0 0 4 4h6"/><path d="M5 40V30h4.2a3.2 3.2 0 0 1 0 6.4H5"/><path d="M19 30h3.2a5 5 0 0 1 0 10H19z"/><path d="M34 40V30h7M34 35h5"/></svg>تحميل الآن</a></article>
@@ -326,7 +342,7 @@ function route(){
   scrollTo(0,0);
   if(user&&page==="forum")forumOn();else forumOff();
   if(page!=="forum")shown=new Set();
-  if(page==="home")nowPop.hidden=!nowRender();else nowPop.hidden=true
+  if(page==="home"){nowDismissed=null;nowSync()}else nowPop.hidden=true
 }
 document.addEventListener("click",e=>{const g=e.target.closest("a[data-goto]");if(!g)return;setTimeout(()=>{const t=$(g.dataset.goto);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},80)});
 addEventListener("hashchange",route);
@@ -371,10 +387,10 @@ function node(c,replies){
   const L=Object.keys(c.likes||{}).length,D=Object.keys(c.dislikes||{}).length,act=el("div","cact");
   const bl=el("button",c.likes&&c.likes[user.uid]?"on":"","👍 "+L),bd=el("button",c.dislikes&&c.dislikes[user.uid]?"on":"","👎 "+D);
   bl.onclick=()=>react(c,"likes");bd.onclick=()=>react(c,"dislikes");act.append(bl,bd);
-  const box=el("div","composer hidden"),ta=el("textarea");ta.placeholder="اكتب ردك…";
-  const ok=el("button","btn btn-dark btn-sm","إرسال");ok.onclick=async()=>{await postComment(ta.value,c.parentId||c.id);ta.value="";box.classList.add("hidden")};
+  const box=el("div","composer hidden"),ta=el("textarea");ta.placeholder=c.parentId?"اكتب ردك على "+c.name+"…":"اكتب ردك…";
+  const ok=el("button","btn btn-dark btn-sm","إرسال");ok.onclick=async()=>{const v=ta.value.trim();if(!v)return;await postComment((c.parentId?"@"+c.name+" ":"")+v,c.parentId||c.id);ta.value="";box.classList.add("hidden")};
   box.append(ta,ok);
-  if(!c.parentId){const r=el("button","","رد");r.onclick=()=>{box.classList.toggle("hidden");ta.focus()};act.append(r)}
+  {const r=el("button","","رد");r.onclick=()=>{box.classList.toggle("hidden");ta.focus()};act.append(r)}
   if(c.uid===user.uid){const x=el("button","","حذف");x.onclick=()=>{if(confirm("حذف هذا التعليق؟"))remove(ref(rtdb,base+"/"+c.id)).catch(()=>alert("لا يمكنك حذف هذا التعليق."))};act.append(x)}
   w.append(act,box);
   if(replies&&replies.length){const r=el("div","replies");replies.forEach(x=>r.append(node(x)));w.append(r)}
@@ -456,24 +472,29 @@ const SCHED={
 };
 const DAYI={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
 const hFmt=h=>(h%12||12)+":00 "+(h<12?"صباحًا":"مساءً");
+let nowKey=null,nowDismissed=null;
+/* تُرجع true فقط لو فيه محاضرة شغالة دلوقتي (بتوقيت القاهرة) */
 function nowRender(){
   const f=(o)=>new Intl.DateTimeFormat("en-US",Object.assign({timeZone:"Africa/Cairo"},o)).format(new Date());
   const h=+f({hour:"numeric",hour12:false})%24,day=DAYI[f({weekday:"short"})];
-  const L=SCHED[day]||[],tag=$("now-tag"),txt=$("now-txt");
-  if(!L.length)return false;
-  if(L.length&&h<L[L.length-1][1]){
-    const l=L.find(x=>h>=x[0]&&h<x[1])||L.find(x=>h<x[0])||L[0];
-    tag.textContent="الآن ... NOW";txt.className="";
-    txt.replaceChildren("محاضرة "+l[2]+" للدكتور / "+l[3],document.createElement("br"),"حسب جدول المحاضرات");
-  }else{
-    tag.textContent="محاضرات اليوم";txt.className="now-list";txt.replaceChildren();
-    L.forEach(l=>txt.append(el("b",null,"محاضرة "+l[2]+" للدكتور / "+l[3]),el("span",null,"الساعة "+hFmt(l[0])+" - "+hFmt(l[1]))));
-  }
+  const l=(SCHED[day]||[]).find(x=>h>=x[0]&&h<x[1]);
+  if(!l){nowKey=null;return false}
+  $("now-tag").textContent="الآن ... NOW";
+  const txt=$("now-txt");txt.className="";
+  txt.replaceChildren("محاضرة "+l[2]+" للدكتور / "+l[3],document.createElement("br"),"حسب جدول المحاضرات");
+  nowKey=day+"-"+l[0];
   return true;
 }
-nowRender();setInterval(nowRender,30000);
-$("now-x").onclick=$("now-ok").onclick=()=>nowPop.hidden=true;
-nowPop.addEventListener("click",e=>{if(e.target===nowPop)nowPop.hidden=true});
+/* تفتح مع بداية المحاضرة وتقفل مع نهايتها؛ ولو الطالب قفلها بـ ✕ ما تفتحش تاني لنفس المحاضرة */
+function nowSync(){
+  if(!nowRender()){nowPop.hidden=true;return}
+  nowPop.hidden=nowKey===nowDismissed;
+}
+const nowClose=()=>{nowDismissed=nowKey;nowPop.hidden=true};
+setInterval(()=>{if(!user||document.body.dataset.mode!=="home")return;nowSync()},15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&user&&document.body.dataset.mode==="home")nowSync()});
+$("now-x").onclick=$("now-ok").onclick=nowClose;
+nowPop.addEventListener("click",e=>{if(e.target===nowPop)nowClose()});
 /* ============ حارس الدخول (guard.js) ============ */
 onAuthStateChanged(auth,u=>{
   const root=document.documentElement;
@@ -579,10 +600,11 @@ btn.title = "تفعيل الإشعارات";
 btn.innerHTML = '<span>🔔</span><i class="pdot" style="position:absolute;top:7px;inset-inline-end:7px;width:10px;height:10px;border-radius:50%;background:#e5484d;border:2px solid #fff"></i>';
 if (menuBtn) { menuBtn.style.marginInlineStart = "0"; menuBtn.parentNode.insertBefore(btn, document.getElementById("installBtn") || menuBtn); }
 
+if(window.floatHint&&!(window.Notification&&Notification.permission!=="default"))floatHint("bell",btn,"فعّل الإشعارات الآن");
 const HINT_IOS = "الإشعارات على الآيفون بتشتغل بس لو ثبّتّ الموقع: من زر المشاركة اختار «إضافة إلى الشاشة الرئيسية» وافتحه من الأيقونة (iOS 16.4 أو أحدث).";
 
-function setOn(){ btn.dataset.on = "1"; btn.style.borderColor = "var(--green)"; btn.title = "الإشعارات مفعّلة"; const d = btn.querySelector(".pdot"); if (d) d.style.display = "none"; }
-function setOff(){ delete btn.dataset.on; btn.style.borderColor = ""; btn.title = "تفعيل الإشعارات"; const d = btn.querySelector(".pdot"); if (d) d.style.display = ""; }
+function setOn(){ window.floatHint&&floatHint("bell",null); btn.dataset.on = "1"; btn.style.borderColor = "var(--green)"; btn.title = "الإشعارات مفعّلة"; const d = btn.querySelector(".pdot"); if (d) d.style.display = "none"; }
+function setOff(){ if(window.floatHint&&!(window.Notification&&Notification.permission!=="default"))floatHint("bell",btn,"فعّل الإشعارات الآن"); delete btn.dataset.on; btn.style.borderColor = ""; btn.title = "تفعيل الإشعارات"; const d = btn.querySelector(".pdot"); if (d) d.style.display = ""; }
 
 let messaging = null;
 async function supported(){
@@ -650,6 +672,53 @@ async function enable(){
 
 </script>
 <script>
+/* رسائل عائمة ثلاثية الأبعاد تشاور على زر التثبيت وزر الجرس */
+(function(){
+  var items={},W=104,M=8;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function place(){
+    var vw=document.documentElement.clientWidth,list=[];
+    Object.keys(items).forEach(function(k){
+      var it=items[k],r=it.t.getBoundingClientRect(),vis=r.width>0&&getComputedStyle(it.t).display!=="none";
+      it.box.style.display=vis?"block":"none";
+      if(vis)list.push({it:it,r:r,c:r.left+r.width/2});
+    });
+    list.sort(function(a,b){return a.c-b.c});
+    var prevRight=0;
+    list.forEach(function(o,i){
+      var left;
+      if(list.length===1)left=o.c-W/2;
+      else if(i===0)left=o.c-W+16;
+      else left=Math.max(o.c-16,prevRight+6);
+      left=clamp(left,M,vw-M-W);
+      prevRight=left+W;
+      o.it.box.style.left=left+"px";
+      o.it.box.style.top=(o.r.bottom+12)+"px";
+      o.it.ar.style.left=(clamp(o.c-left,16,W-16)-9)+"px";
+    });
+  }
+  window.floatHint=function(id,target,text){
+    var it=items[id];
+    if(!target){
+      if(it){it.box.remove();it.t.classList.remove("fh-target");delete items[id]}
+      return;
+    }
+    if(it)return;
+    var box=document.createElement("div");
+    box.className="fh";box.setAttribute("role","button");
+    box.innerHTML='<div class="fh-in"><div class="fh-ar"></div><div class="fh-box"></div></div>';
+    box.querySelector(".fh-box").textContent=text;
+    box.onclick=function(){target.click()};
+    document.body.appendChild(box);
+    target.classList.add("fh-target");
+    items[id]={box:box,t:target,ar:box.querySelector(".fh-ar")};
+    place();
+  };
+  setInterval(place,300);
+  addEventListener("resize",place);addEventListener("scroll",place,{passive:true});
+})();
+</script>
+<script>
 /* زر تثبيت التطبيق في الهيدر بجانب زر الإشعارات */
 (function(){
   var menu=document.querySelector("header.site label.icon-btn");if(!menu)return;
@@ -660,8 +729,8 @@ async function enable(){
   b.style.cssText="margin-inline-start:0;display:none";
   b.setAttribute("aria-label","تثبيت التطبيق");b.title="تثبيت التطبيق";b.textContent="📲";
   menu.parentNode.insertBefore(b,menu);
-  function show(){b.style.display=""}
-  function hide(){b.style.display="none";window.__ip=null}
+  function show(){b.style.display="";window.floatHint&&floatHint("install",b,"ثبّت التطبيق الآن")}
+  function hide(){b.style.display="none";window.__ip=null;window.floatHint&&floatHint("install",null)}
   if(window.__ip||ios)show();
   addEventListener("ip-ready",show);
   addEventListener("appinstalled",hide);
@@ -684,12 +753,17 @@ import {getFirestore,collection,query,orderBy,limit,getDocs} from "https://www.g
 const app=getApps()[0],el=document.getElementById("home-lb"),E=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pu=s=>/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(s||"")?s:"";
 const avh=(photo,name,E)=>{const p=pu(photo);return p?`<img class="av" src="${E(p)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:`<span class="av" aria-hidden="true">${E(String(name||"ط").trim().charAt(0)||"ط")}</span>`};
-const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),photo:x.photo||(d.id===uid?(getAuth(app).currentUser||{}).photoURL:""),total:+x.total||0}});
+const FLAME=(z=15)=>`<svg class="fl" viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true"><path d="M12 2c.6 3-1.2 4.6-2.8 6.4C7.6 10.2 6 12 6 14.8 6 18.2 8.6 21 12 21s6-2.8 6-6.2c0-2.2-1-3.8-2-5-.2 1.4-.9 2.4-1.9 3 .5-3.4-.6-7.4-2.1-10.8z" fill="#e5252a"/><path d="M12 21c-1.8 0-3.1-1.4-3.1-3.2 0-1.7 1.3-2.6 2.2-3.8.5 1 1.2 1.5 1.9 1.9.7.5 1.2 1.3 1.2 1.9C14.2 19.7 13.4 21 12 21z" fill="#ff8a3d"/></svg>`;
+const BADGE=x=>`<span class="stk-b">${FLAME(15)}${x.st}</span>`;
+const cDay=()=>+new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()).replaceAll("-","");
+const dShift=(d,k)=>{const q=String(d),t=new Date(Date.UTC(+q.slice(0,4),+q.slice(4,6)-1,+q.slice(6,8))+k*864e5);return t.getUTCFullYear()*10000+(t.getUTCMonth()+1)*100+t.getUTCDate()};
+const effStreak=x=>{const T=cDay(),d=+x.streakDay||0;return d===T||d===dShift(T,-1)?(+x.streak||0):0};
+const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),photo:x.photo||(d.id===uid?(getAuth(app).currentUser||{}).photoURL:""),total:+x.total||0,st:effStreak(x)}});
 const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى ${R.length||20} طالباً في مجموع النقاط</p></div>`;
 if(!R.length)return`<div class="hc">${head}<p class="hc-empty">لا توجد نتائج بعد — كن أول المتصدرين!</p></div>`;
 const you=x=>x.id===uid?" (أنت)":"";
-const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}${avh(x.photo,x.name,E)}<div class="hc-pn">${E(x.name)}${you(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
-const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span>${E(x.name)}${you(x)}</span></span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
+const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}${avh(x.photo,x.name,E)}<div class="hc-pn">${E(x.name)}${you(x)} ${BADGE(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
+const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span>${E(x.name)}${you(x)}</span>${BADGE({st:x.st})}</span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
 const k=R.findIndex(x=>x.id===uid);let me="";
 if(k===0)me=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].total}</b> نقطة — حافظ على مركزك!</div>`;
 else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;

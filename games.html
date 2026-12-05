@@ -73,6 +73,19 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 .profile-welcome span{display:inline-flex;align-items:center;min-width:0}
 @media(max-width:380px){.profile-welcome{gap:10px;font-size:15px}.profile-welcome .av{flex-basis:48px;width:48px;height:48px;min-width:48px}}
 .comment .bubble .nm .av{width:30px;height:30px;font-size:14px}
+.stk-b{display:inline-flex;align-items:center;gap:3px;font:700 12.5px var(--body);color:#e5252a;margin-inline-start:6px;white-space:nowrap;vertical-align:middle}.stk-b .fl{flex:none}
+.stk{padding:14px 14px 12px}
+.stk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stk-n{font:700 28px/1.2 var(--display)}
+.stk-m{font-size:12.5px;color:var(--muted);text-align:end;line-height:1.6}
+.stk-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.sd{text-align:center;font-size:11px;color:var(--muted);line-height:1.4}
+.sd i{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--divider);background:var(--canvas);font-style:normal;font-weight:700;font-size:15px;color:#fff}
+.sd.ok i{background:var(--green);border-color:var(--green);box-shadow:0 0 12px #14934388}
+.sd.no i{background:var(--red);border-color:var(--red);box-shadow:0 0 12px #d9303688;animation:stkp 1.2s ease-in-out infinite}
+.sd.td{color:var(--fg);font-weight:700}
+@keyframes stkp{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.sd.no i{animation:none}}
 .warn{color:#d93036;font-weight:700;font-size:14px;text-align:center;margin:0 0 14px;animation:wk 1s ease-in-out infinite}
 @keyframes wk{50%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.warn{animation:none}}
@@ -101,12 +114,15 @@ const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n|0;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const pu=s=>/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(s||"")?s:"";
 const avh=(photo,name,E)=>{const p=pu(photo);return p?`<img class="av" src="${E(p)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:`<span class="av" aria-hidden="true">${E(String(name||"ط").trim().charAt(0)||"ط")}</span>`};
-const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),photo:x.photo||(d.id===uid?(u&&u.photoURL):""),total:+x.total||0}});
+const FLAME=(z=15)=>`<svg class="fl" viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true"><path d="M12 2c.6 3-1.2 4.6-2.8 6.4C7.6 10.2 6 12 6 14.8 6 18.2 8.6 21 12 21s6-2.8 6-6.2c0-2.2-1-3.8-2-5-.2 1.4-.9 2.4-1.9 3 .5-3.4-.6-7.4-2.1-10.8z" fill="#e5252a"/><path d="M12 21c-1.8 0-3.1-1.4-3.1-3.2 0-1.7 1.3-2.6 2.2-3.8.5 1 1.2 1.5 1.9 1.9.7.5 1.2 1.3 1.2 1.9C14.2 19.7 13.4 21 12 21z" fill="#ff8a3d"/></svg>`;
+const BADGE=x=>`<span class="stk-b">${FLAME(15)}${x.st}</span>`;
+const effStreak=(x,mine)=>{if(mine)return streakState().n;const T=day(),d=+x.streakDay||0;return d===T||d===shift(T,-1)?(+x.streak||0):0};
+const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),photo:x.photo||(d.id===uid?(u&&u.photoURL):""),total:+x.total||0,st:effStreak(x,d.id===uid)}});
 const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى ${R.length||20} طالباً في مجموع النقاط</p></div>`;
 if(!R.length)return`<div class="hc">${head}<p class="hc-empty">لا توجد نتائج بعد — كن أول المتصدرين!</p></div>`;
 const you=x=>x.id===uid?" (أنت)":"";
-const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}${avh(x.photo,x.name,E)}<div class="hc-pn">${E(x.name)}${you(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
-const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span>${E(x.name)}${you(x)}</span></span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
+const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}${avh(x.photo,x.name,E)}<div class="hc-pn">${E(x.name)}${you(x)} ${BADGE(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
+const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span>${E(x.name)}${you(x)}</span>${BADGE({st:x.st})}</span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
 const k=R.findIndex(x=>x.id===uid);let me="";
 if(k===0)me=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].total}</b> نقطة — حافظ على مركزك!</div>`;
 else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;
@@ -123,6 +139,26 @@ const day=()=>+new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format
 const left=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,+x.value]));const s=86400-(p.hour*3600+p.minute*60+p.second);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":")};
 const toast=(t,e)=>{const x=$("toast");x.textContent=t;x.className="on"+(e?" e":"");setTimeout(()=>x.className="",e?6000:1800)};
 let u=null,me=null,tick=null,cd=null;
+// ===== ستريك الأيام =====
+const dn=d=>{const s=String(d);return Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8))};
+const shift=(d,k)=>{const t=new Date(dn(d)+k*864e5);return t.getUTCFullYear()*10000+(t.getUTCMonth()+1)*100+t.getUTCDate()};
+const DN=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+const SK=()=>"streak_"+u.uid;
+function streakState(){const T=day();let n=+me.streak||0,d=+me.streakDay||0;
+try{const l=JSON.parse(localStorage.getItem(SK())||"null");if(l&&l.d>d){n=l.s;d=l.d}}catch(e){}
+if(d===T)return{n,last:d,done:true};
+if(d===shift(T,-1))return{n,last:d,done:false};
+return{n:0,last:0,done:false}}
+async function streakBump(){const T=day(),st=streakState();if(st.done)return;const n=st.n+1;me.streak=n;me.streakDay=T;
+try{localStorage.setItem(SK(),JSON.stringify({s:n,d:T}))}catch(e){}
+toast("ستريك "+n+(n===1?" يوم":" أيام"));
+try{await updateDoc(uref(),{streak:n,streakDay:T,updatedAt:serverTimestamp()})}catch(e){}}
+function streakCard(){const T=day(),st=streakState();let row="";
+for(let k=6;k>=0;k--){const d=shift(T,-k),on=st.n>0&&d<=st.last&&d>shift(st.last,-st.n),today=k===0;
+row+=`<div class="sd${on?" ok":""}${today?" td":""}${today&&!on?" no":""}"><i>${on?"✓":today?"!":""}</i>${today?"اليوم":DN[new Date(dn(d)).getUTCDay()]}</div>`}
+const msg=st.done?"تم تفعيل ستريك اليوم ✓":st.n?"ادخل أي مادة النهارده عشان الستريك ما يضيعش":"ابدأ أي مادة النهارده لتفعيل الستريك";
+return`<div class="card stk"><div class="stk-top"><span class="stk-n">${FLAME(26)} ${st.n} <small style="font:600 14px var(--body)">${st.n===1?"يوم":"أيام"} متتالية</small></span><span class="stk-m">${msg}</span></div><div class="stk-row">${row}</div></div>`}
+let warnT0=0;
 const uref=()=>doc(db,"quiz_users",u.uid),lref=(s,d)=>doc(db,"quiz_locks",`${u.uid}_${s}_${d||day()}`);
 // الوضع الليلي
 const dr=$("dr"),sc=$("sc"),tgl=o=>{dr.classList.toggle("on",o);sc.classList.toggle("on",o)};
@@ -133,25 +169,28 @@ function login(){V.innerHTML=`<div class="card" style="text-align:center;margin-
 $("gb").onclick=async()=>{const p=new GoogleAuthProvider();try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked")signInWithRedirect(auth,p);else toast("تعذّر تسجيل الدخول",1)}}}
 async function board(el){try{const s=await getDocs(query(collection(db,"quiz_users"),orderBy("total","desc"),limit(20)));el.innerHTML=hcard(s.docs,u.uid,esc)}catch(e){el.innerHTML=`<div class="hc"><p class="hc-empty">تعذّر تحميل لوحة الشرف.</p></div>`}}
 async function home(){clearInterval(tick);clearInterval(cd);
+if(!warnT0)warnT0=Date.now();const wl=60000-(Date.now()-warnT0);
 const ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))));
 let rank="";try{const c=await getCountFromServer(query(collection(db,"quiz_users"),where("total",">",me.total)));const r=c.data().count+1;rank=r===1&&me.total>0?"🏆 أنت في المركز الأول!":"ترتيبك: "+r}catch(e){}
 V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted profile-welcome">${avh(u.photoURL,me.name,esc)}<span>أهلاً ${esc(me.name)}</span></p><div class="big">${me.total}</div><p class="muted">مجموع نقاطك · ${rank}</p></div>
-<p class="warn">⚠️ الأسئلة بتفتح مرة واحدة كل 24 ساعة</p>
+${streakCard()}
+${wl>0?'<p class="warn" id="wn">⚠️ الأسئلة بتفتح مرة واحدة كل 24 ساعة</p>':""}
 <div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
 <div id="lb" style="margin-top:22px"></div>`;
 V.querySelectorAll(".g:not(.lk)").forEach(b=>b.onclick=()=>start(b.dataset.s));
-cd=setInterval(()=>{V.querySelectorAll(".cd").forEach(e=>e.textContent=left());if(left()==="00:00:00")home()},1000);board($("lb"))}
+cd=setInterval(()=>{V.querySelectorAll(".cd").forEach(e=>e.textContent=left());if(left()==="00:00:00")home()},1000);board($("lb"));if(wl>0)setTimeout(()=>{const w=$("wn");if(w)w.remove()},wl)}
 async function start(s){
 if((await getDoc(lref(s))).exists())return home();
 const D=day();
 try{await setDoc(lref(s,D),{uid:u.uid,subject:s,day:D,n:0,at:serverTimestamp()})}catch(e){toast("تعذّر بدء الجولة: "+(e.code||e.message||"خطأ"),1);return home()}
+streakBump().catch(()=>{});
 const qs=pick(s);let i=0,ok=0;
 const next=()=>{if(i>=qs.length){clearInterval(tick);V.innerHTML=`<div class="card" style="text-align:center"><h2>انتهت الجولة</h2><div class="big">${ok} / ${qs.length}</div><p class="muted">أحسنت! عاود غداً بإذن الله</p><button class="btn" id="bk">العودة</button></div>`;$("bk").onclick=home;return}
 const [q,...ops]=qs[i],right=ops[0],opts=shuf(ops);let t=SECS,done=false;
 V.innerHTML=`<p class="muted">${SUBJ[s]} · سؤال ${i+1} من ${qs.length}</p><div class="bar"><i id="br" style="width:100%"></i></div><p class="muted" id="tm" style="text-align:end">${t}</p><div class="q">${esc(q)}</div>${opts.map(o=>`<button class="o">${esc(o)}</button>`).join("")}`;
 const bs=[...V.querySelectorAll(".o")],fin=async pick=>{if(done)return;done=true;clearInterval(tick);
 const good=pick===right;bs.forEach(b=>{if(b.textContent===right)b.classList.add("ok");else if(b.textContent===pick)b.classList.add("bad")});
-if(good){ok++;try{const b=writeBatch(db);b.update(lref(s,D),{n:increment(1)});b.update(uref(),{[s]:increment(1),total:increment(1),lastDay:D,updatedAt:serverTimestamp()});await b.commit();me[s]=(me[s]||0)+1;me.total++;toast("+1 نقطة")}catch(e){toast("تعذّر حفظ النقطة: "+(e.code||""),1)}}
+if(good){ok++;try{const b=writeBatch(db);b.update(lref(s,D),{n:increment(1)});b.update(uref(),{[s]:increment(1),total:increment(1),lastDay:D,updatedAt:serverTimestamp()});await b.commit();me[s]=(me[s]||0)+1;me.total++;toast("+1 نقطة")}catch(e){toast("تعذّر حفظ النقاط"+(e.code?" ("+e.code+")":""),1)}}
 setTimeout(()=>{i++;next()},good?1000:1900)};
 bs.forEach(b=>b.onclick=()=>fin(b.textContent));
 setTimeout(()=>{$("br").style.width="0%";$("br").style.transitionDuration=SECS+"s"},30);
