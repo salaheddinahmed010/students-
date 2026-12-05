@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الألعاب التفاعلية · طلاب الفرقة الأولى</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Geist:wght@400;500;600;700&display=swap">
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>
-:root{--canvas:#fff;--surface:#f6f6f6;--fg:#111;--muted:#5c5c5c;--divider:#e2e2e2;--radius:16px;--green:#149343;--red:#d93036;--gold:#d4a017;--display:"Amiri","Cairo",serif;--body:"Geist","Cairo",system-ui,sans-serif}
-html[data-theme=dark]{--canvas:#121212;--surface:#1c1c1c;--fg:#f2f2f2;--muted:#a3a3a3;--divider:#2e2e2e}
+:root{color-scheme:light;--canvas:#fff;--surface:#f6f6f6;--fg:#111;--muted:#5c5c5c;--divider:#e2e2e2;--radius:16px;--green:#149343;--red:#d93036;--gold:#d4a017;--display:"Amiri","Cairo",serif;--body:"Geist","Cairo",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--body);background:var(--canvas);color:var(--fg);line-height:1.8;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);overflow-x:hidden}
 h1,h2,h3,.q{font-family:var(--display)}
@@ -96,7 +94,6 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 <div id="sc"></div>
 <aside id="dr"><b style="font-family:var(--display);font-size:19px">القائمة</b>
 <a class="mi" href="/">الرئيسية</a>
-<button class="mi" id="th">🌓 الوضع الليلي / النهاري</button>
 <button class="mi" id="lo" hidden>تسجيل الخروج</button></aside>
 <main id="v"><p class="muted" style="text-align:center;margin-top:60px">جارٍ التحميل…</p></main>
 <div id="toast"></div>
@@ -164,7 +161,6 @@ const uref=()=>doc(db,"quiz_users",u.uid),lref=(s,d)=>doc(db,"quiz_locks",`${u.u
 // الوضع الليلي
 const dr=$("dr"),sc=$("sc"),tgl=o=>{dr.classList.toggle("on",o);sc.classList.toggle("on",o)};
 $("mb").onclick=()=>tgl(!dr.classList.contains("on"));sc.onclick=()=>tgl(false);
-$("th").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};
 $("lo").onclick=()=>signOut(auth);
 function login(){V.innerHTML=`<div class="card" style="text-align:center;margin-top:30px"><h2>سجّل دخولك للعب</h2><p class="muted">الدخول بحساب Google، واسمك في لوحة الشرف يؤخذ منه.</p><button class="btn" id="gb">الدخول بحساب Google</button></div>`;
 $("gb").onclick=async()=>{const p=new GoogleAuthProvider();try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked")signInWithRedirect(auth,p);else toast("تعذّر تسجيل الدخول",1)}}}
