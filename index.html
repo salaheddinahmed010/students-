@@ -231,20 +231,20 @@ box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 6px 0 #000,0 10px 16px rgba(0,0
 footer.site{padding-bottom:120px}
 .radio{position:fixed;z-index:50;inset-inline:0;bottom:0;display:flex;justify-content:center;padding:0 16px calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none;transition:transform .35s cubic-bezier(.3,.8,.3,1),opacity .25s}
 .radio.away{transform:translateY(150%);opacity:0}
-.radio-card{pointer-events:auto;width:100%;max-width:640px;display:flex;align-items:center;gap:14px;padding:12px 14px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--divider);border-radius:24px;box-shadow:0 12px 32px #0000001f;direction:rtl}
+.radio-card{pointer-events:auto;width:100%;max-width:640px;display:flex;align-items:center;gap:14px;padding:12px 14px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid #111;border-radius:24px;box-shadow:0 12px 32px #00000033;direction:rtl}
 .radio.away .radio-card{pointer-events:none}
 .r-play{flex:none;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#2f2f2f 0%,#111 100%);box-shadow:0 0 0 5px #1111110f;transition:transform .12s}
 .r-play:active{transform:scale(.94)}
 .r-play svg{width:20px;height:20px;fill:currentColor}
 .r-play .i-pause{display:none}.radio.on .r-play .i-play{display:none}.radio.on .r-play .i-pause{display:block}
 .r-info{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.r-live{display:inline-flex;align-items:center;gap:7px;padding:2px 11px 2px 9px;border-radius:999px;background:#e5484d14;color:#e5484d;font:700 12px/1.7 var(--body);animation:rFade 2.6s ease-in-out infinite}
-.r-live i{width:8px;height:8px;border-radius:50%;background:#e5484d}
+.r-live{display:inline-flex;align-items:center;gap:7px;padding:2px 11px 2px 9px;border-radius:999px;background:#e5484d14;color:#e5484d;font:700 12px/1.7 var(--body)}
+.r-live i{width:8px;height:8px;border-radius:50%;background:#e5484d;animation:rFade 1.8s ease-in-out infinite}
 .r-title{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.3;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .r-switch{flex:none;display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--divider);border-radius:16px}
 .r-tab{border:0;background:none;cursor:pointer;font:600 13px/1 var(--body);color:var(--muted);padding:10px 14px;border-radius:12px;white-space:nowrap;transition:background .15s,color .15s}
 .r-tab[aria-pressed=true]{background:#111;color:#fff}
-@keyframes rFade{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes rFade{0%,100%{opacity:1}50%{opacity:.2}}
 @media(max-width:520px){
 .radio{padding:0 10px calc(10px + env(safe-area-inset-bottom,0px))}
 .radio-card{gap:10px;padding:10px 12px;border-radius:22px;flex-wrap:wrap}
@@ -253,7 +253,7 @@ footer.site{padding-bottom:120px}
 .r-switch{width:100%;order:3}
 .r-tab{flex:1;padding:9px 6px}
 }
-@media(prefers-reduced-motion:reduce){.r-live{animation:none}.radio{transition:none}}
+@media(prefers-reduced-motion:reduce){.r-live i{animation:none}.radio{transition:none}}
 </style></head>
 <body data-mode="home">
 
