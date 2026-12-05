@@ -107,9 +107,10 @@ import {getAuth,onAuthStateChanged,signOut,GoogleAuthProvider,signInWithPopup,si
 import {getFirestore,doc,getDoc,setDoc,updateDoc,writeBatch,increment,serverTimestamp,collection,query,orderBy,limit,getDocs,where,getCountFromServer} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyAbQMsUQNz3CKY7NLI_HaHoR6EgaePRQe8",authDomain:"students-e21f2.firebaseapp.com",databaseURL:"https://students-e21f2-default-rtdb.firebaseio.com",projectId:"students-e21f2",storageBucket:"students-e21f2.firebasestorage.app",messagingSenderId:"713037100201",appId:"1:713037100201:web:51a395f3ef400a9ff2a5b8"});
 const auth=getAuth(app),db=getFirestore(app);auth.languageCode="ar";
-const SUBJ={fiqh:"الفقه",hadith:"علوم الحديث",quran:"القرآن والتفسير",logic:"المنطق",tarikh:"تاريخ السنة",osol:"أصول الدعوة",nahw:"النحو والصرف",nuzum:"نظم إسلامية"};
+const SUBJ={fiqh:"الفقه",hadith:"علوم الحديث",quran:"القرآن والتفسير",logic:"المنطق",tarikh:"تاريخ السنة",osol:"أصول الدعوة",nahw:"النحو والصرف",nuzum:"نظم إسلامية",qurankarim:"القرآن الكريم",tawhid:"التوحيد"};
 const ROUND=15,SECS=25,V=document.getElementById("v"),$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nrm=s=>String(s||"").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").trim().replace(/^سور[ةه]\s+/,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,"");
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n|0;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const pu=s=>/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(s||"")?s:"";
@@ -129,10 +130,10 @@ else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>$
 return`<div class="hc">${head}<div class="hc-pod">${pod}</div>${rows}${me}</div>`};
 // اختيار أسئلة عشوائية بدون تكرار: يُفضَّل ما لم يظهر للطالب بعد، ثم تبدأ دورة جديدة عند استنفاد البنك
 const hid=q=>{let h=5381;for(const c of q[0])h=((h*33)^c.charCodeAt(0))>>>0;return h};
-function pick(s){const pool=Q[s],K="seen_"+s;let seen;try{seen=new Set(JSON.parse(localStorage.getItem(K)||"[]"))}catch(e){seen=new Set()}
+function pick(s,n=ROUND,k=s){const pool=Q[k],K="seen_"+k;let seen;try{seen=new Set(JSON.parse(localStorage.getItem(K)||"[]"))}catch(e){seen=new Set()}
 let fresh=pool.filter(q=>!seen.has(hid(q))),chosen;
-if(fresh.length>=ROUND)chosen=shuf(fresh).slice(0,ROUND);
-else{const old=shuf(pool.filter(q=>seen.has(hid(q)))).slice(0,ROUND-fresh.length);chosen=shuf([...fresh,...old]);seen=new Set()}
+if(fresh.length>=n)chosen=shuf(fresh).slice(0,n);
+else{const old=shuf(pool.filter(q=>seen.has(hid(q)))).slice(0,n-fresh.length);chosen=shuf([...fresh,...old]);seen=new Set()}
 chosen.forEach(q=>seen.add(hid(q)));try{localStorage.setItem(K,JSON.stringify([...seen]))}catch(e){}
 return chosen}
 const day=()=>+new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()).replaceAll("-","");
@@ -184,16 +185,19 @@ if((await getDoc(lref(s))).exists())return home();
 const D=day();
 try{await setDoc(lref(s,D),{uid:u.uid,subject:s,day:D,n:0,at:serverTimestamp()})}catch(e){toast("تعذّر بدء الجولة: "+(e.code||e.message||"خطأ"),1);return home()}
 streakBump().catch(()=>{});
-const qs=pick(s);let i=0,ok=0;
+const qs=s==="qurankarim"?pick(s,ROUND-1):pick(s);if(s==="qurankarim"){const e=pick(s,1,"qurankarim_essay")[0];e.e=1;qs.splice(rnd(qs.length+1),0,e)}let i=0,ok=0;
 const next=()=>{if(i>=qs.length){clearInterval(tick);V.innerHTML=`<div class="card" style="text-align:center"><h2>انتهت الجولة</h2><div class="big">${ok} / ${qs.length}</div><p class="muted">أحسنت! عاود غداً بإذن الله</p><button class="btn" id="bk">العودة</button></div>`;$("bk").onclick=home;return}
-const [q,...ops]=qs[i],right=ops[0],opts=shuf(ops);let t=SECS,done=false;
-V.innerHTML=`<p class="muted">${SUBJ[s]} · سؤال ${i+1} من ${qs.length}</p><div class="bar"><i id="br" style="width:100%"></i></div><p class="muted" id="tm" style="text-align:end">${t}</p><div class="q">${esc(q)}</div>${opts.map(o=>`<button class="o">${esc(o)}</button>`).join("")}`;
-const bs=[...V.querySelectorAll(".o")],fin=async pick=>{if(done)return;done=true;clearInterval(tick);
-const good=pick===right;bs.forEach(b=>{if(b.textContent===right)b.classList.add("ok");else if(b.textContent===pick)b.classList.add("bad")});
+const ES=!!qs[i].e,[q,...ops]=qs[i],right=ops[0],opts=ES?[]:shuf(ops);let t=ES?60:SECS,done=false;
+V.innerHTML=`<p class="muted">${SUBJ[s]} · سؤال ${i+1} من ${qs.length}${ES?" · سؤال مقالي ✍️":""}</p><div class="bar"><i id="br" style="width:100%"></i></div><p class="muted" id="tm" style="text-align:end">${t}</p><div class="q">${esc(q)}</div>${ES?`<input id="ei" class="o" type="text" dir="rtl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب إجابتك هنا" style="cursor:text"><div id="ea"></div><button class="btn" id="eb">تأكيد الإجابة</button>`:opts.map(o=>`<button class="o">${esc(o)}</button>`).join("")}`;
+const bs=[...V.querySelectorAll("button.o")],fin=async pick=>{if(done)return;done=true;clearInterval(tick);
+if(ES)pick=$("ei").value;
+const good=ES?ops.some(a=>nrm(a)===nrm(pick)):pick===right;
+if(ES){const ei=$("ei");ei.readOnly=true;ei.blur();$("eb").disabled=true;ei.classList.add(good?"ok":"bad");if(!good)$("ea").innerHTML=`<div class="o ok">الإجابة الصحيحة: ${esc(right)}</div>`}else bs.forEach(b=>{if(b.textContent===right)b.classList.add("ok");else if(b.textContent===pick)b.classList.add("bad")});
 if(good){ok++;try{const b=writeBatch(db);b.update(lref(s,D),{n:increment(1)});b.update(uref(),{[s]:increment(1),total:increment(1),lastDay:D,updatedAt:serverTimestamp()});await b.commit();me[s]=(me[s]||0)+1;me.total++;toast("+1 نقطة")}catch(e){toast("تعذّر حفظ النقاط"+(e.code?" ("+e.code+")":""),1)}}
-setTimeout(()=>{i++;next()},good?1000:1900)};
+setTimeout(()=>{i++;next()},good?1000:(ES?3500:1900))};
 bs.forEach(b=>b.onclick=()=>fin(b.textContent));
-setTimeout(()=>{$("br").style.width="0%";$("br").style.transitionDuration=SECS+"s"},30);
+if(ES){$("eb").onclick=()=>fin();$("ei").onkeydown=e=>{if(e.key==="Enter")fin()};setTimeout(()=>$("ei").focus(),60)}
+setTimeout(()=>{$("br").style.width="0%";$("br").style.transitionDuration=(ES?60:SECS)+"s"},30);
 tick=setInterval(()=>{t--;const e=$("tm");if(e)e.textContent=t;if(t<=0)fin(null)},1000)};
 next()}
 onAuthStateChanged(auth,async x=>{u=x;$("lo").hidden=!x;if(!x)return login();
