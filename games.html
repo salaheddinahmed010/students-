@@ -116,7 +116,7 @@ const FLAME=(z=15)=>`<svg class="fl" viewBox="0 0 24 24" width="${z}" height="${
 const BADGE=x=>`<span class="stk-b">${FLAME(15)}${x.st}</span>`;
 const effStreak=(x,mine)=>{if(mine)return streakState().n;const T=day(),d=+x.streakDay||0;return d===T||d===shift(T,-1)?(+x.streak||0):0};
 const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),photo:x.photo||(d.id===uid?(u&&u.photoURL):""),total:+x.total||0,st:effStreak(x,d.id===uid)}});
-const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى ${R.length||20} طالباً في مجموع النقاط</p></div>`;
+const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>ترتيب جميع الطلاب في مجموع النقاط</p></div>`;
 if(!R.length)return`<div class="hc">${head}<p class="hc-empty">لا توجد نتائج بعد — كن أول المتصدرين!</p></div>`;
 const you=x=>x.id===uid?" (أنت)":"";
 const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}${avh(x.photo,x.name,E)}<div class="hc-pn">${E(x.name)}${you(x)} ${BADGE(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
@@ -164,7 +164,7 @@ $("mb").onclick=()=>tgl(!dr.classList.contains("on"));sc.onclick=()=>tgl(false);
 $("lo").onclick=()=>signOut(auth);
 function login(){V.innerHTML=`<div class="card" style="text-align:center;margin-top:30px"><h2>سجّل دخولك للعب</h2><p class="muted">الدخول بحساب Google، واسمك في لوحة الشرف يؤخذ منه.</p><button class="btn" id="gb">الدخول بحساب Google</button></div>`;
 $("gb").onclick=async()=>{const p=new GoogleAuthProvider();try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked")signInWithRedirect(auth,p);else toast("تعذّر تسجيل الدخول",1)}}}
-async function board(el){try{const s=await getDocs(query(collection(db,"quiz_users"),orderBy("total","desc"),limit(20)));el.innerHTML=hcard(s.docs,u.uid,esc)}catch(e){el.innerHTML=`<div class="hc"><p class="hc-empty">تعذّر تحميل لوحة الشرف.</p></div>`}}
+async function board(el){try{const s=await getDocs(query(collection(db,"quiz_users"),orderBy("total","desc")));el.innerHTML=hcard(s.docs,u.uid,esc)}catch(e){el.innerHTML=`<div class="hc"><p class="hc-empty">تعذّر تحميل لوحة الشرف.</p></div>`}}
 async function home(){clearInterval(tick);clearInterval(cd);
 if(!warnT0)warnT0=Date.now();const wl=60000-(Date.now()-warnT0);
 const ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))));
