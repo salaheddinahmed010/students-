@@ -226,6 +226,34 @@ box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 6px 0 #000,0 10px 16px rgba(0,0
 .hc-nm{display:flex;align-items:center;gap:8px}.hc-nm .av{width:30px;height:30px;font-size:14px}
 #hello{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#hello .av{width:44px;height:44px;font-size:20px}
 .comment .bubble .nm .av{width:30px;height:30px;font-size:14px}
+
+/* ===== مشغّل الإذاعة السفلي ===== */
+footer.site{padding-bottom:120px}
+.radio{position:fixed;z-index:50;inset-inline:0;bottom:0;display:flex;justify-content:center;padding:0 16px calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none;transition:transform .35s cubic-bezier(.3,.8,.3,1),opacity .25s}
+.radio.away{transform:translateY(150%);opacity:0}
+.radio-card{pointer-events:auto;width:100%;max-width:640px;display:flex;align-items:center;gap:14px;padding:12px 14px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--divider);border-radius:24px;box-shadow:0 12px 32px #0000001f;direction:rtl}
+.radio.away .radio-card{pointer-events:none}
+.r-play{flex:none;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#2f2f2f 0%,#111 100%);box-shadow:0 0 0 5px #1111110f;transition:transform .12s}
+.r-play:active{transform:scale(.94)}
+.r-play svg{width:20px;height:20px;fill:currentColor}
+.r-play .i-pause{display:none}.radio.on .r-play .i-play{display:none}.radio.on .r-play .i-pause{display:block}
+.r-info{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.r-live{display:inline-flex;align-items:center;gap:7px;padding:2px 11px 2px 9px;border-radius:999px;background:#e5484d14;color:#e5484d;font:700 12px/1.7 var(--body);animation:rFade 2.6s ease-in-out infinite}
+.r-live i{width:8px;height:8px;border-radius:50%;background:#e5484d}
+.r-title{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.3;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.r-switch{flex:none;display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--divider);border-radius:16px}
+.r-tab{border:0;background:none;cursor:pointer;font:600 13px/1 var(--body);color:var(--muted);padding:10px 14px;border-radius:12px;white-space:nowrap;transition:background .15s,color .15s}
+.r-tab[aria-pressed=true]{background:#111;color:#fff}
+@keyframes rFade{0%,100%{opacity:1}50%{opacity:.45}}
+@media(max-width:520px){
+.radio{padding:0 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.radio-card{gap:10px;padding:10px 12px;border-radius:22px;flex-wrap:wrap}
+.r-play{width:46px;height:46px}
+.r-title{font-size:18px}
+.r-switch{width:100%;order:3}
+.r-tab{flex:1;padding:9px 6px}
+}
+@media(prefers-reduced-motion:reduce){.r-live{animation:none}.radio{transition:none}}
 </style></head>
 <body data-mode="home">
 
@@ -309,6 +337,14 @@ box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 6px 0 #000,0 10px 16px rgba(0,0
 </main>
 
 <footer class="site"><div class="wrap frow"><div>جميع الحقوق محفوظة © 2027<br>تم إنشاء الموقع بواسطة طالب بالكلية</div><a class="btn btn-ghost btn-sm" href="https://chat.whatsapp.com/KNwxIKW3RaRCRBfri3MIVu?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener">مجموعة واتساب</a></div></footer>
+
+<!-- ============ إذاعة البث المباشر (سفلية) ============ -->
+<div class="radio away" id="radio" role="region" aria-label="الإذاعة">
+<div class="radio-card">
+<button class="r-play" id="rPlay" type="button" aria-label="تشغيل البث"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></button>
+<div class="r-info"><span class="r-live"><i></i>بث مباشر</span><div class="r-title" id="rTitle">إذاعة القرآن الكريم</div></div>
+<div class="r-switch" role="group" aria-label="تبديل الإذاعة"><button class="r-tab" type="button" data-m="quran" aria-pressed="true">القرآن الكريم</button><button class="r-tab" type="button" data-m="wa3z" aria-pressed="false">المواعظ</button></div>
+</div></div>
 </div>
 
 <script>
@@ -770,5 +806,40 @@ else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>$
 return`<div class="hc">${head}<div class="hc-pod">${pod}</div>${rows}${me}</div>`};
 if(app&&el)onAuthStateChanged(getAuth(app),async u=>{if(!u){el.innerHTML=`<div class="hc"><div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى الطلاب نقاطاً</p></div><p class="hc-empty">سجّل دخولك من <a href="/games.html" style="color:var(--fg);font-weight:700">صفحة الألعاب</a> لتشاهد لوحة الشرف.</p></div>`;return}
 try{const s=await getDocs(query(collection(getFirestore(app),"quiz_users"),orderBy("total","desc")));el.innerHTML=hcard(s.docs,u.uid,E)}catch(e){el.innerHTML=`<div class="hc"><p class="hc-empty">تعذّر تحميل لوحة الشرف.</p></div>`}});
+</script>
+
+<script>
+/* مشغّل الإذاعة: لا يعمل إلا بضغطة المستخدم، ولا يعرض مدة أو شريط تقدّم */
+(function(){
+var CH={
+quran:{title:"إذاعة القرآن الكريم",dir:"sound/",files:["ااا","ببب","تتت","ثثث","ججج","ححح"]},
+wa3z:{title:"إذاعة المواعظ",dir:"audio/",files:["111","222","333","444","555","666","777","888","999","101010"]}
+};
+var box=document.getElementById("radio"),btn=document.getElementById("rPlay"),ttl=document.getElementById("rTitle");
+var tabs=box.querySelectorAll(".r-tab"),mode="quran",idx={quran:0,wa3z:0},a=null,playing=false;
+function url(){var c=CH[mode];return c.dir+encodeURIComponent(c.files[idx[mode]])+".m4a"}
+function ui(){box.classList.toggle("on",playing);btn.setAttribute("aria-label",playing?"إيقاف البث":"تشغيل البث")}
+function audio(){if(!a){a=new Audio();a.preload="none";
+a.addEventListener("ended",next);
+a.addEventListener("error",function(){if(playing)next()});}
+return a}
+/* بداية "حيّة": نبدأ من نقطة عشوائية داخل المقطع كأن البث شغّال قبل ما تدخل */
+function load(live){var el=audio();el.src=url();
+if(live){el.addEventListener("loadedmetadata",function f(){el.removeEventListener("loadedmetadata",f);
+if(isFinite(el.duration)&&el.duration>20){try{el.currentTime=Math.random()*(el.duration-10)}catch(e){}}});}
+var p=el.play();if(p&&p.catch)p.catch(function(){playing=false;ui()})}
+function next(){idx[mode]=(idx[mode]+1)%CH[mode].files.length;load(false)}
+function start(){idx[mode]=Math.floor(Math.random()*CH[mode].files.length);playing=true;ui();load(true)}
+function stop(){playing=false;ui();if(a){a.pause();a.removeAttribute("src");a.load()}}
+btn.addEventListener("click",function(){playing?stop():start()});
+tabs.forEach(function(t){t.addEventListener("click",function(){
+var m=t.getAttribute("data-m");if(m===mode)return;mode=m;
+tabs.forEach(function(x){x.setAttribute("aria-pressed",x===t?"true":"false")});
+ttl.textContent=CH[mode].title;
+if(playing)start();});});
+/* الإخفاء عند النزول والظهور عند العودة لأعلى الصفحة */
+function vis(){var top=(window.pageYOffset||document.documentElement.scrollTop)<60;box.classList.toggle("away",!top)}
+addEventListener("scroll",vis,{passive:true});vis();
+})();
 </script>
 </body></html>
