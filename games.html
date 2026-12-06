@@ -189,7 +189,7 @@ const ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))))
 let rank="";try{const c=await getCountFromServer(query(collection(db,"quiz_users"),where("total",">",me.total)));const r=c.data().count+1;rank=r===1&&me.total>0?"🏆 أنت في المركز الأول!":"ترتيبك: "+r}catch(e){}
 V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted profile-welcome">${avh(u.photoURL,me.name,esc)}<span>أهلاً ${esc(me.name)}${me.verified?VB(18):""}</span></p><div class="big">${me.total}</div><p class="muted">مجموع نقاطك · ${rank}</p></div>
 ${streakCard()}
-<a class="btn" href="/exam.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin:0 0 14px">الذهاب إلى صفحة الاختبار</a>
+<a class="btn" href="/exam.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin:0 0 14px;height:auto;min-height:48px;padding:12px 20px;line-height:1.7;text-align:center;white-space:normal">الذهاب إلى صفحة الاختبار والحصول على شهادة تقدير وعلامة توثيق</a>
 ${wl>0?'<p class="warn" id="wn">⚠️ الأسئلة بتفتح مرة واحدة كل 24 ساعة</p>':""}
 <div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
 <div id="lb" style="margin-top:22px"></div>`;
