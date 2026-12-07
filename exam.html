@@ -111,9 +111,20 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 .btn[disabled]{opacity:.55;cursor:default}
 .tag{display:inline-block;font:700 12px var(--body);padding:2px 10px;border-radius:999px;background:var(--fg);color:var(--canvas)}
 .note{background:#fff8e1;border:1px solid #f0d98a;color:#6b5200;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.8;margin-bottom:14px}
+.info{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(180deg,#f3f8ff,#e8f1fd);border:1px solid #b9d4f5;color:#16406e;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.8;margin-bottom:14px}.info b{display:block}
+.md-o{position:fixed;inset:0;background:#0009;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .2s;backdrop-filter:blur(3px)}.md-o.on{opacity:1}
+.md-b{width:100%;max-width:380px;background:var(--canvas);border-radius:24px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 60px #0006;transform:translateY(24px) scale(.94);transition:transform .25s cubic-bezier(.2,.9,.3,1.2);border-top:5px solid var(--gold)}.md-o.on .md-b{transform:none}
+.md-i{font-size:42px;line-height:1;margin-bottom:8px}.md-b h3{font-family:var(--display);font-size:23px;margin-bottom:6px}.md-b p{color:var(--muted);font-size:15px;line-height:1.9;white-space:pre-line}
+.md-a{display:flex;gap:10px;margin-top:18px}.md-a .btn{margin-top:0;flex:1}
+.fl.blue{overflow:visible;transform-origin:50% 100%;animation:bfGlow 1.3s ease-in-out infinite}
+.fl.blue .fo{transform-box:fill-box;transform-origin:50% 100%;animation:bfFlick 1s ease-in-out infinite}
+.fl.blue .fi{transform-box:fill-box;transform-origin:50% 100%;animation:bfFlick .7s ease-in-out infinite reverse}
+@keyframes bfFlick{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.95,1.07) skewX(-2.5deg)}50%{transform:scale(1.04,.95) skewX(2.5deg)}75%{transform:scale(.98,1.05) skewX(-1deg)}}
+@keyframes bfGlow{0%,100%{filter:drop-shadow(0 0 2px #1d8bff)}50%{filter:drop-shadow(0 0 7px #33d0ff)}}
+.stk-b.bl{color:#1a73e8}
 </style>
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bfO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5cff"/><stop offset="1" stop-color="#27b8ff"/></linearGradient><linearGradient id="bfI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f9ff"/><stop offset="1" stop-color="#6fd8ff"/></linearGradient></defs></svg>
 <header><b>📝 صفحة الاختبار</b><button class="ib" id="mb" aria-label="القائمة">☰</button></header>
 <div id="sc"></div>
 <aside id="dr"><b style="font-family:var(--display);font-size:19px">القائمة</b>
@@ -140,8 +151,8 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j
 const pu=s=>/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(s||"")?s:"";
 const avh=(photo,name,E)=>{const p=pu(photo);return p?`<img class="av" src="${E(p)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:`<span class="av" aria-hidden="true">${E(String(name||"ط").trim().charAt(0)||"ط")}</span>`};
 const VB=(z=15)=>`<svg class="vb" viewBox="0 0 24 24" width="${z}" height="${z}" role="img" aria-label="حساب موثّق"><title>حساب موثّق</title><path d="M23.4 12.0 L23.2 12.7 L22.8 13.4 L22.2 14.0 L21.6 14.6 L21.1 15.1 L20.7 15.6 L20.6 16.2 L20.6 17.0 L20.6 17.8 L20.6 18.6 L20.4 19.4 L20.0 20.0 L19.4 20.4 L18.6 20.6 L17.8 20.6 L17.0 20.6 L16.2 20.6 L15.6 20.7 L15.1 21.1 L14.6 21.6 L14.0 22.2 L13.4 22.8 L12.7 23.2 L12.0 23.4 L11.3 23.2 L10.6 22.8 L10.0 22.2 L9.4 21.6 L8.9 21.1 L8.4 20.7 L7.8 20.6 L7.0 20.6 L6.2 20.6 L5.4 20.6 L4.6 20.4 L4.0 20.0 L3.6 19.4 L3.4 18.6 L3.4 17.8 L3.4 17.0 L3.4 16.2 L3.3 15.6 L2.9 15.1 L2.4 14.6 L1.8 14.0 L1.2 13.4 L0.8 12.7 L0.7 12.0 L0.8 11.3 L1.2 10.6 L1.8 10.0 L2.4 9.4 L2.9 8.9 L3.3 8.4 L3.4 7.8 L3.4 7.0 L3.4 6.2 L3.4 5.4 L3.6 4.6 L4.0 4.0 L4.6 3.6 L5.4 3.4 L6.2 3.4 L7.0 3.4 L7.8 3.4 L8.4 3.3 L8.9 2.9 L9.4 2.4 L10.0 1.8 L10.6 1.2 L11.3 0.8 L12.0 0.7 L12.7 0.8 L13.4 1.2 L14.0 1.8 L14.6 2.4 L15.1 2.9 L15.6 3.3 L16.2 3.4 L17.0 3.4 L17.8 3.4 L18.6 3.4 L19.4 3.6 L20.0 4.0 L20.4 4.6 L20.6 5.4 L20.6 6.2 L20.6 7.0 L20.6 7.8 L20.7 8.4 L21.1 8.9 L21.6 9.4 L22.2 10.0 L22.8 10.6 L23.2 11.3Z" fill="#1d9bf0"/><path d="M7.4 12.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const FLAME=(z=15,n=0)=>`<svg class="fl${n>=3?" hot":""}" viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true"><path class="fo" d="M12 2c.6 3-1.2 4.6-2.8 6.4C7.6 10.2 6 12 6 14.8 6 18.2 8.6 21 12 21s6-2.8 6-6.2c0-2.2-1-3.8-2-5-.2 1.4-.9 2.4-1.9 3 .5-3.4-.6-7.4-2.1-10.8z" fill="#e5252a"/><path class="fi" d="M12 21c-1.8 0-3.1-1.4-3.1-3.2 0-1.7 1.3-2.6 2.2-3.8.5 1 1.2 1.5 1.9 1.9.7.5 1.2 1.3 1.2 1.9C14.2 19.7 13.4 21 12 21z" fill="#ff8a3d"/></svg>`;
-const BADGE=x=>`<span class="stk-b">${FLAME(15,x.st)}${x.st}</span>`;
+const FLAME=(z=15,n=0)=>{const b=n>=3,s=b?z+5:z;return `<svg class="fl${b?" blue":""}" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path class="fo" d="M12 2c.6 3-1.2 4.6-2.8 6.4C7.6 10.2 6 12 6 14.8 6 18.2 8.6 21 12 21s6-2.8 6-6.2c0-2.2-1-3.8-2-5-.2 1.4-.9 2.4-1.9 3 .5-3.4-.6-7.4-2.1-10.8z" fill="${b?"url(#bfO)":"#e5252a"}"/><path class="fi" d="M12 21c-1.8 0-3.1-1.4-3.1-3.2 0-1.7 1.3-2.6 2.2-3.8.5 1 1.2 1.5 1.9 1.9.7.5 1.2 1.3 1.2 1.9C14.2 19.7 13.4 21 12 21z" fill="${b?"url(#bfI)":"#ff8a3d"}"/></svg>`};
+const BADGE=x=>`<span class="stk-b${x.st>=3?" bl":""}">${FLAME(15,x.st)}${x.st}</span>`;
 const day=()=>+new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()).replaceAll("-","");
 const dn=d=>{const s=String(d);return Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8))};
 const shift=(d,k)=>{const t=new Date(dn(d)+k*864e5);return t.getUTCFullYear()*10000+(t.getUTCMonth()+1)*100+t.getUTCDate()};
@@ -156,6 +167,11 @@ const k=R.findIndex(x=>x.id===uid);let me2="";
 if(k===0)me2=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].total}</b> نقطة — حافظ على مركزك!</div>`;
 else if(k>0)me2=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;
 return`<div class="hc">${head}<div class="hc-pod">${pod}</div>${rows}${me2}</div>`};
+const ask=(icon,title,text,ok="متابعة",no="إلغاء")=>new Promise(res=>{const o=document.createElement("div");o.className="md-o";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+o.innerHTML=`<div class="md-b"><div class="md-i">${icon}</div><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="md-a"><button class="btn" id="md-ok">${esc(ok)}</button><button class="btn sec" id="md-no">${esc(no)}</button></div></div>`;
+document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("on"));
+const end=v=>{o.classList.remove("on");setTimeout(()=>o.remove(),220);res(v)};
+o.querySelector("#md-ok").onclick=()=>end(true);o.querySelector("#md-no").onclick=()=>end(false);o.onclick=e=>{if(e.target===o)end(false)};o.querySelector("#md-ok").focus()});
 const toast=(t,e)=>{const x=$("toast");x.textContent=t;x.className="on"+(e?" e":"");setTimeout(()=>x.className="",e?6000:1800)};
 let u=null,me=null,ex=null,tick=null,inExam=false;
 const uref=()=>doc(db,"quiz_users",u.uid),xref=()=>doc(db,"cert_exams",u.uid);
@@ -207,7 +223,7 @@ else if(all&&eff<=PASS){body=`<div class="card" style="text-align:center"><h2>ل
 else if(all){const retake=eff<FULL;
 body=`<div class="card"><h2 style="text-align:center">🎓 شهادة التقدير</h2><p class="muted" style="text-align:center">نتيجتك: ${eff} من ${MAX} (${pct}%)${ex.total<eff?` · نتيجة هذه المحاولة ${ex.total}`:""}</p><div id="cw" style="margin-top:10px"></div><button class="btn" id="dl">تحميل الشهادة</button><button class="btn blue" id="ac">${retake?"الحصول على الشهادة وتفعيل علامة التوثيق الزرقاء":"تفعيل علامة التوثيق الزرقاء"}</button>${retake?`<button class="btn sec" id="rt">إعادة الاختبار</button><p class="muted" style="text-align:center;margin-top:10px">لو ضغطت تفعيل العلامة، تُعتمد نتيجتك ولا يمكن إعادة الاختبار بعدها.</p>`:""}</div>`;after="cert"}
 else{const old=ex.best>PASS?`<div class="card" style="text-align:center"><p class="muted">عندك نتيجة سابقة ${ex.best} من ${MAX} (${Math.round(ex.best/MAX*100)}%) تؤهلك للشهادة.</p><button class="btn blue" id="ac">اعتماد نتيجتي السابقة وتفعيل علامة التوثيق</button></div>`:"";
-body=`${old}<div class="note">⚠️ الاختبار مرة واحدة لكل مادة (${PER} سؤال لكل مادة). لو خرجت من المادة قبل نهايتها تُحسب باقي أسئلتها صفرًا.</div><div class="grid">${ids.map(s=>{const d=ex["d_"+s];return`<button class="g ${d?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${ex[s]} / ${PER}</small><br><small>${d?"تم ✓":"ابدأ الاختبار"}</small></button>`}).join("")}</div>`}
+body=`${old}<div class="info"><span style="font-size:22px">🎓</span><div><b>الشهادة والنتيجة</b>ستظهر لك هنا بعد اكتمال جميع المواد العشر. أنهيت ${nDone()} من ${ids.length}.</div></div><div class="note">⚠️ الاختبار مرة واحدة لكل مادة (${PER} سؤال لكل مادة). لو خرجت من المادة قبل نهايتها تُحسب باقي أسئلتها صفرًا.</div><div class="grid">${ids.map(s=>{const d=ex["d_"+s];return`<button class="g ${d?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${ex[s]} / ${PER}</small><br><small>${d?"تم ✓":"ابدأ الاختبار"}</small></button>`}).join("")}</div>`}
 V.innerHTML=`<div class="card"><p class="muted profile-welcome">${avh(u.photoURL||me.photo,me.name,esc)}<span>أهلاً ${esc(me.name)}${me.verified?VB(18):""}</span></p><div class="big">${shown}</div><p class="muted">نقاط الاختبار من ${MAX} · المحاولة ${ex.attempt}${all||fin?"":` · أنهيت ${nDone()} من ${ids.length} مواد`}</p></div>${body}<div id="lb" style="margin-top:22px"></div>`;
 V.querySelectorAll(".g:not(.lk)").forEach(b=>b.onclick=()=>start(b.dataset.s));
 const cw=$("cw");if(cw)showCert(cw,fin);
@@ -216,18 +232,18 @@ if($("ac"))$("ac").onclick=finalize;
 if($("rt"))$("rt").onclick=retake;
 board($("lb"))}
 async function finalize(){const b=$("ac");if(b)b.disabled=true;const eff=effPts();
-if(!confirm("بعد التفعيل تُعتمد نتيجتك ("+eff+" من "+MAX+") ولا يمكن إعادة الاختبار. هل تريد المتابعة؟")){if(b)b.disabled=false;return}
+if(!await ask("✅","تفعيل علامة التوثيق","ستُعتمد نتيجتك ("+eff+" من "+MAX+") وتُفعَّل العلامة الزرقاء على حسابك، ولا يمكن إعادة الاختبار بعد ذلك.","تفعيل الآن","رجوع")){if(b)b.disabled=false;return}
 try{await updateDoc(xref(),{final:true,finalPoints:eff,finalAt:serverTimestamp(),updatedAt:serverTimestamp()})}catch(e){toast("تعذّر اعتماد النتيجة"+(e.code?" ("+e.code+")":""),1);if(b)b.disabled=false;return}
 await verify();await loadEx();toast("تم تفعيل علامة التوثيق ✓");view()}
 async function verify(){try{await updateDoc(uref(),{verified:true,updatedAt:serverTimestamp()});me.verified=true}catch(e){toast("تعذّر تفعيل العلامة"+(e.code?" ("+e.code+")":""),1)}}
-async function retake(){if(!confirm("ستبدأ محاولة جديدة لكل المواد وتبدأ نقاطك من الصفر (تُحفظ أعلى نتيجة لك). هل أنت متأكد؟"))return;
+async function retake(){if(!await ask("🔄","إعادة الاختبار","ستبدأ محاولة جديدة لكل المواد ونقاطك تبدأ من الصفر، وتُحفظ لك أعلى نتيجة حصلت عليها.","ابدأ المحاولة","إلغاء"))return;
 const eff=effPts();
 try{await updateDoc(xref(),{...Object.fromEntries(ids.flatMap(k=>[[k,0],["d_"+k,false]])),total:0,best:eff,attempt:ex.attempt+1,updatedAt:serverTimestamp()});await loadEx();view()}
 catch(e){toast("تعذّر بدء محاولة جديدة"+(e.code?" ("+e.code+")":""),1)}}
 /* ===== مادة واحدة ===== */
 async function start(s){
 if(ex["d_"+s])return view();
-if(!confirm("بدء اختبار مادة "+SUBJ[s]+"؟\nالمادة مرة واحدة فقط ("+PER+" سؤال) ولو خرجت قبل نهايتها يُحسب الباقي صفرًا."))return;
+if(!await ask("📝","اختبار مادة "+SUBJ[s],"المادة مرة واحدة فقط ("+PER+" سؤال).\nلو خرجت قبل نهايتها يُحسب الباقي صفرًا.\nاستعد، والمؤقت يبدأ مع أول سؤال.","ابدأ الآن","ليس الآن"))return;
 try{await updateDoc(xref(),{["d_"+s]:true,updatedAt:serverTimestamp()});ex["d_"+s]=true}catch(e){toast("تعذّر بدء المادة: "+(e.code||e.message||"خطأ"),1);return view()}
 inExam=true;
 const B=Q[s],qs=[...shuf(B.mcq).map(a=>({t:"mcq",a})),...shuf(B.essay).map(a=>({t:"essay",a})),...shuf(B.fix).map(a=>({t:"fix",a}))];

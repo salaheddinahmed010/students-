@@ -270,8 +270,14 @@ footer.site{padding-bottom:120px}
 @keyframes flIn{0%,100%{transform:scale(1,1);opacity:1}35%{transform:scale(.88,1.2);opacity:.9}70%{transform:scale(1.08,.9);opacity:1}}
 @media(prefers-reduced-motion:reduce){.fl.hot,.fl.hot .fo,.fl.hot .fi{animation:none}}
 .vb{display:inline-block;flex:none;vertical-align:middle;margin-inline-start:4px}
+.fl.blue{overflow:visible;transform-origin:50% 100%;animation:bfGlow 1.3s ease-in-out infinite}
+.fl.blue .fo{transform-box:fill-box;transform-origin:50% 100%;animation:bfFlick 1s ease-in-out infinite}
+.fl.blue .fi{transform-box:fill-box;transform-origin:50% 100%;animation:bfFlick .7s ease-in-out infinite reverse}
+@keyframes bfFlick{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.95,1.07) skewX(-2.5deg)}50%{transform:scale(1.04,.95) skewX(2.5deg)}75%{transform:scale(.98,1.05) skewX(-1deg)}}
+@keyframes bfGlow{0%,100%{filter:drop-shadow(0 0 2px #1d8bff)}50%{filter:drop-shadow(0 0 7px #33d0ff)}}
+.stk-b.bl{color:#1a73e8}
 </style></head>
-<body data-mode="home">
+<body data-mode="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bfO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5cff"/><stop offset="1" stop-color="#27b8ff"/></linearGradient><linearGradient id="bfI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f9ff"/><stop offset="1" stop-color="#6fd8ff"/></linearGradient></defs></svg>
 
 <!-- ============ صفحة تسجيل الدخول ============ -->
 <main class="login" id="login"><div class="auth-card"><img data-img="logo" alt="شعار الموقع"><h1>طلاب الفرقة الأولى</h1><p class="muted">كلية أصول الدين والدعوة بالزقازيق · مساحة طلابية وليست الموقع الرسمي للكلية</p>
@@ -809,9 +815,9 @@ import {getFirestore,collection,query,orderBy,limit,getDocs} from "https://www.g
 const app=getApps()[0],el=document.getElementById("home-lb"),E=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pu=s=>/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(s||"")?s:"";
 const avh=(photo,name,E)=>{const p=pu(photo);return p?`<img class="av" src="${E(p)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:`<span class="av" aria-hidden="true">${E(String(name||"ط").trim().charAt(0)||"ط")}</span>`};
-const FLAME=(z=15,n=0)=>`<svg class="fl${n>=3?" hot":""}" viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true"><path class="fo" d="M12 2c.6 3-1.2 4.6-2.8 6.4C7.6 10.2 6 12 6 14.8 6 18.2 8.6 21 12 21s6-2.8 6-6.2c0-2.2-1-3.8-2-5-.2 1.4-.9 2.4-1.9 3 .5-3.4-.6-7.4-2.1-10.8z" fill="#e5252a"/><path class="fi" d="M12 21c-1.8 0-3.1-1.4-3.1-3.2 0-1.7 1.3-2.6 2.2-3.8.5 1 1.2 1.5 1.9 1.9.7.5 1.2 1.3 1.2 1.9C14.2 19.7 13.4 21 12 21z" fill="#ff8a3d"/></svg>`;
+const FLAME=(z=15,n=0)=>{const b=n>=3,s=b?z+5:z;return `<svg class="fl${b?" blue":""}" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path class="fo" d="M12 2c.6 3-1.2 4.6-2.8 6.4C7.6 10.2 6 12 6 14.8 6 18.2 8.6 21 12 21s6-2.8 6-6.2c0-2.2-1-3.8-2-5-.2 1.4-.9 2.4-1.9 3 .5-3.4-.6-7.4-2.1-10.8z" fill="${b?"url(#bfO)":"#e5252a"}"/><path class="fi" d="M12 21c-1.8 0-3.1-1.4-3.1-3.2 0-1.7 1.3-2.6 2.2-3.8.5 1 1.2 1.5 1.9 1.9.7.5 1.2 1.3 1.2 1.9C14.2 19.7 13.4 21 12 21z" fill="${b?"url(#bfI)":"#ff8a3d"}"/></svg>`};
 const VB=(z=15)=>`<svg class="vb" viewBox="0 0 24 24" width="${z}" height="${z}" role="img" aria-label="حساب موثّق"><title>حساب موثّق</title><path d="M23.4 12.0 L23.2 12.7 L22.8 13.4 L22.2 14.0 L21.6 14.6 L21.1 15.1 L20.7 15.6 L20.6 16.2 L20.6 17.0 L20.6 17.8 L20.6 18.6 L20.4 19.4 L20.0 20.0 L19.4 20.4 L18.6 20.6 L17.8 20.6 L17.0 20.6 L16.2 20.6 L15.6 20.7 L15.1 21.1 L14.6 21.6 L14.0 22.2 L13.4 22.8 L12.7 23.2 L12.0 23.4 L11.3 23.2 L10.6 22.8 L10.0 22.2 L9.4 21.6 L8.9 21.1 L8.4 20.7 L7.8 20.6 L7.0 20.6 L6.2 20.6 L5.4 20.6 L4.6 20.4 L4.0 20.0 L3.6 19.4 L3.4 18.6 L3.4 17.8 L3.4 17.0 L3.4 16.2 L3.3 15.6 L2.9 15.1 L2.4 14.6 L1.8 14.0 L1.2 13.4 L0.8 12.7 L0.7 12.0 L0.8 11.3 L1.2 10.6 L1.8 10.0 L2.4 9.4 L2.9 8.9 L3.3 8.4 L3.4 7.8 L3.4 7.0 L3.4 6.2 L3.4 5.4 L3.6 4.6 L4.0 4.0 L4.6 3.6 L5.4 3.4 L6.2 3.4 L7.0 3.4 L7.8 3.4 L8.4 3.3 L8.9 2.9 L9.4 2.4 L10.0 1.8 L10.6 1.2 L11.3 0.8 L12.0 0.7 L12.7 0.8 L13.4 1.2 L14.0 1.8 L14.6 2.4 L15.1 2.9 L15.6 3.3 L16.2 3.4 L17.0 3.4 L17.8 3.4 L18.6 3.4 L19.4 3.6 L20.0 4.0 L20.4 4.6 L20.6 5.4 L20.6 6.2 L20.6 7.0 L20.6 7.8 L20.7 8.4 L21.1 8.9 L21.6 9.4 L22.2 10.0 L22.8 10.6 L23.2 11.3Z" fill="#1d9bf0"/><path d="M7.4 12.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const BADGE=x=>`<span class="stk-b">${FLAME(15,x.st)}${x.st}</span>`;
+const BADGE=x=>`<span class="stk-b${x.st>=3?" bl":""}">${FLAME(15,x.st)}${x.st}</span>`;
 const cDay=()=>+new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()).replaceAll("-","");
 const dShift=(d,k)=>{const q=String(d),t=new Date(Date.UTC(+q.slice(0,4),+q.slice(4,6)-1,+q.slice(6,8))+k*864e5);return t.getUTCFullYear()*10000+(t.getUTCMonth()+1)*100+t.getUTCDate()};
 const effStreak=x=>{const T=cDay(),d=+x.streakDay||0;return d===T||d===dShift(T,-1)?(+x.streak||0):0};
