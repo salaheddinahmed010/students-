@@ -858,7 +858,8 @@ if(app&&el)onAuthStateChanged(getAuth(app),async u=>{if(!u){el.innerHTML=`<div c
 try{const s=await getDocs(query(collection(getFirestore(app),"quiz_users"),orderBy("total","desc")));el.innerHTML=hcard(s.docs,u.uid,E);
 window.__vset=new Set(s.docs.filter(d=>d.data().verified).map(d=>d.id));dispatchEvent(new Event("vset"));
 if(window.__vset.has(u.uid)){const h=document.getElementById("hello"),sp=h&&h.lastElementChild;if(sp&&!h.querySelector(".vb"))sp.insertAdjacentHTML("beforeend",VB(18))}
-if(window.__vset.has(u.uid))document.querySelectorAll("a[href='/verify.html']").forEach(a=>a.hidden=true);
+if(!window.__vclk){window.__vclk=1;document.addEventListener("click",e=>{if(e.target.closest("a[data-vdone]"))e.preventDefault()},true)}
+document.querySelectorAll("a[href='/verify.html']").forEach(a=>{const t=[...a.childNodes].find(n=>n.nodeType===3);if(!t)return;if(!a.dataset.t)a.dataset.t=t.textContent;const v=window.__vset.has(u.uid);t.textContent=v?"تم توثيق حسابك":a.dataset.t;if(v){a.dataset.vdone="1";a.style.cursor="default"}else{delete a.dataset.vdone;a.style.cursor=""}});
 }catch(e){el.innerHTML=`<div class="hc"><p class="hc-empty">تعذّر تحميل لوحة الشرف.</p></div>`}});
 </script>
 
