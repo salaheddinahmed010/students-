@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>وثّق صفحتك · طلاب الفرقة الأولى</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--fg:#1c1b19;--mut:#6a645a;--line:#e6dfcf;--blue:#1d9bf0;--blue-d:#0d6fb8;--gold:#d4a017}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Cairo,system-ui,sans-serif;color:var(--fg);padding:14px 16px calc(40px + env(safe-area-inset-bottom,0px));padding-top:calc(14px + env(safe-area-inset-top,0px));overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:460px;margin:0 auto 6px;font-weight:700;font-size:14px}
+.top a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;box-shadow:0 3px 10px #0001}
+.wrap{max-width:460px;margin:0 auto;text-align:center}
+.scene{perspective:900px;height:210px;display:flex;align-items:center;justify-content:center;position:relative;margin-top:8px}
+.hero{position:relative;width:132px;height:132px;transform-style:preserve-3d;animation:swing 5.5s ease-in-out infinite}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gloss{position:absolute;inset:0;transform:translateZ(1px);pointer-events:none}
+.shadow{position:absolute;bottom:6px;left:50%;width:120px;height:20px;margin-left:-60px;border-radius:50%;background:radial-gradient(closest-side,#0004,#0000);filter:blur(3px);animation:sh 5.5s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotateY(-32deg) rotateX(10deg)}50%{transform:rotateY(32deg) rotateX(4deg)}}
+@keyframes sh{0%,100%{transform:translateX(-14px) scaleX(.85)}50%{transform:translateX(14px) scaleX(.85)}}
+.sp{position:absolute;color:var(--gold);animation:tw 2.4s ease-in-out infinite;font-size:18px}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(30deg)}}
+h1{font-family:Amiri,serif;font-size:32px;margin:6px 0 4px}
+.sub{color:var(--mut);font-size:14.5px;line-height:1.9;margin:0 0 14px}
+.dots{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.dots i{width:34px;height:10px;border-radius:99px;background:#e4dcc8;box-shadow:inset 0 2px 3px #0002;transition:.3s}
+.dots i.on{background:linear-gradient(#5cc0ff,var(--blue));box-shadow:0 3px 0 var(--blue-d)}
+.card{background:#fffffff2;border:1px solid var(--line);border-radius:26px;padding:20px 16px;box-shadow:0 18px 40px #3a2e1220,0 3px 0 #fff inset;animation:flip .85s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 0}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateX(-70deg) translateY(30px)}}
+.q{font-weight:800;font-size:18px;line-height:1.7;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.t{position:relative;aspect-ratio:1;border:3px solid transparent;border-radius:14px;overflow:hidden;padding:0;background:#eee;cursor:pointer;transition:transform .12s}
+.t svg{display:block;width:100%;height:100%}
+.t.s{border-color:var(--blue);transform:scale(.93)}
+.t.s::after{content:"✓";position:absolute;top:5px;inset-inline-end:5px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;line-height:24px;font-size:15px}
+.eq{font:800 38px/1.4 Cairo;direction:ltr;margin:6px 0 12px;letter-spacing:1px}
+input{width:100%;height:54px;border:2px solid var(--line);border-radius:16px;text-align:center;font:700 24px Cairo;outline:none;background:#fff}
+input:focus{border-color:var(--blue)}
+.b3d{display:block;text-align:center;width:100%;margin-top:16px;height:56px;border:0;border-radius:18px;font:800 18px Cairo;color:#fff;cursor:pointer;background:linear-gradient(#35b0ff,var(--blue));box-shadow:0 6px 0 var(--blue-d),0 14px 22px #0d6fb855;transition:transform .08s,box-shadow .08s}
+.b3d:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--blue-d),0 4px 8px #0d6fb844}
+.b3d.dk{background:linear-gradient(#2a2a2a,#111);box-shadow:0 6px 0 #000,0 14px 22px #0005}
+.b3d:disabled{background:#cfc9ba;box-shadow:0 6px 0 #a8a290;color:#fff;cursor:not-allowed}
+.big{height:66px;font-size:22px}
+.msg{min-height:22px;margin-top:10px;font-weight:700;font-size:14px;color:#b3261e}
+.msg.ok{color:#0a7d4f}
+.shake{animation:sk .4s}
+@keyframes sk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.nm{font:700 20px Cairo;display:inline-flex;align-items:center;gap:4px;margin:6px 0}
+.vb{display:inline-block;flex:none;vertical-align:middle;margin-inline-start:4px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;border:0;border-radius:999px;background:#fff;font:700 17px Cairo;box-shadow:0 10px 26px #46371429;cursor:pointer;margin-top:12px}
+.gbtn svg{width:24px;height:24px}
+.lk{display:block;margin-top:14px;font-weight:700;color:var(--blue-d)}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">← الرئيسية</a><span>توثيق الحساب</span></div>
+<div class="wrap">
+<div class="scene" id="scene"><div class="hero" id="hero"></div><div class="shadow"></div>
+<span class="sp" style="top:20px;right:18%">✦</span><span class="sp" style="top:60px;left:14%;animation-delay:.7s">✦</span><span class="sp" style="bottom:36px;right:12%;animation-delay:1.3s;font-size:13px">✦</span><span class="sp" style="top:26px;left:30%;animation-delay:1.8s;font-size:12px">✦</span></div>
+<h1 id="ttl">وثّق صفحتك الآن</h1>
+<p class="sub" id="sub">أجب عن 5 أسئلة سريعة لتأكيد أنك طالب حقيقي، ثم فعّل علامة التوثيق الزرقاء.</p>
+<div id="v"></div>
+</div>
+<script src="/islamic-bg.js" defer></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAbQMsUQNz3CKY7NLI_HaHoR6EgaePRQe8",authDomain:"students-e21f2.firebaseapp.com",databaseURL:"https://students-e21f2-default-rtdb.firebaseio.com",projectId:"students-e21f2",storageBucket:"students-e21f2.firebasestorage.app",messagingSenderId:"713037100201",appId:"1:713037100201:web:51a395f3ef400a9ff2a5b8"});
+const auth=getAuth(app),db=getFirestore(app);auth.languageCode="ar";
+const $=id=>document.getElementById(id),V=$("v");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pu=s=>/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(s||"")?s:"";
+const VBP="M23.4 12.0 L23.2 12.7 L22.8 13.4 L22.2 14.0 L21.6 14.6 L21.1 15.1 L20.7 15.6 L20.6 16.2 L20.6 17.0 L20.6 17.8 L20.6 18.6 L20.4 19.4 L20.0 20.0 L19.4 20.4 L18.6 20.6 L17.8 20.6 L17.0 20.6 L16.2 20.6 L15.6 20.7 L15.1 21.1 L14.6 21.6 L14.0 22.2 L13.4 22.8 L12.7 23.2 L12.0 23.4 L11.3 23.2 L10.6 22.8 L10.0 22.2 L9.4 21.6 L8.9 21.1 L8.4 20.7 L7.8 20.6 L7.0 20.6 L6.2 20.6 L5.4 20.6 L4.6 20.4 L4.0 20.0 L3.6 19.4 L3.4 18.6 L3.4 17.8 L3.4 17.0 L3.4 16.2 L3.3 15.6 L2.9 15.1 L2.4 14.6 L1.8 14.0 L1.2 13.4 L0.8 12.7 L0.7 12.0 L0.8 11.3 L1.2 10.6 L1.8 10.0 L2.4 9.4 L2.9 8.9 L3.3 8.4 L3.4 7.8 L3.4 7.0 L3.4 6.2 L3.4 5.4 L3.6 4.6 L4.0 4.0 L4.6 3.6 L5.4 3.4 L6.2 3.4 L7.0 3.4 L7.8 3.4 L8.4 3.3 L8.9 2.9 L9.4 2.4 L10.0 1.8 L10.6 1.2 L11.3 0.8 L12.0 0.7 L12.7 0.8 L13.4 1.2 L14.0 1.8 L14.6 2.4 L15.1 2.9 L15.6 3.3 L16.2 3.4 L17.0 3.4 L17.8 3.4 L18.6 3.4 L19.4 3.6 L20.0 4.0 L20.4 4.6 L20.6 5.4 L20.6 6.2 L20.6 7.0 L20.6 7.8 L20.7 8.4 L21.1 8.9 L21.6 9.4 L22.2 10.0 L22.8 10.6 L23.2 11.3Z";
+const VB=(z=15)=>`<svg class="vb" viewBox="0 0 24 24" width="${z}" height="${z}" role="img" aria-label="حساب موثّق"><title>حساب موثّق</title><path d="${VBP}" fill="#1d9bf0"/><path d="M7.4 12.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+/* ===== شارة 3D: طبقات مرصوصة ===== */
+(()=>{let h="";const N=10;for(let i=0;i<N;i++){const f=i===N-1;h+=`<svg viewBox="0 0 24 24" style="transform:translateZ(${(i-N+1)*2.2}px)"><path d="${VBP}" fill="${f?"#1d9bf0":`hsl(206 78% ${24+i*2.4}%)`}"/>${f?'<path d="M7.4 12.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>':""}</svg>`}
+h+=`<svg class="gloss" viewBox="0 0 24 24"><path d="M5 9C6 5 9 3 12 3c-3 2-5 5-5 9z" fill="#fff" opacity=".35"/></svg>`;$("hero").innerHTML=h})();
+/* ===== الصور (رسومات مدمجة، بدون أي ملفات) ===== */
+const S=(bg,x)=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/>${x}</svg>`;
+const A={
+car:c=>S("#dff1ff",`<rect y="70" width="100" height="30" fill="#cdd7b8"/><path d="M10 66h80v-9c0-4-3-6-6-7l-10-2-9-10H38l-10 11-12 2c-3 1-6 3-6 6z" fill="${c}"/><path d="M34 46l7-8h19l7 8z" fill="#cfeaff"/><circle cx="30" cy="68" r="9" fill="#222"/><circle cx="70" cy="68" r="9" fill="#222"/><circle cx="30" cy="68" r="4" fill="#bbb"/><circle cx="70" cy="68" r="4" fill="#bbb"/>`),
+road:v=>S("#555b63",v?`<path d="M0 10h100M0 90h100" stroke="#f2c230" stroke-width="4"/><path d="M0 50h100" stroke="#fff" stroke-width="5" stroke-dasharray="14 10"/>`:`<path d="M10 0v100M90 0v100" stroke="#f2c230" stroke-width="4"/><path d="M50 0v100" stroke="#fff" stroke-width="5" stroke-dasharray="14 10"/>`),
+tree:()=>S("#e3f3dc",`<rect x="45" y="55" width="10" height="35" fill="#7a4a21"/><circle cx="50" cy="40" r="26" fill="#2f9e44"/><circle cx="36" cy="50" r="15" fill="#37b24d"/><circle cx="64" cy="50" r="15" fill="#37b24d"/>`),
+house:()=>S("#fff1dc",`<rect x="22" y="48" width="56" height="40" fill="#e8c9a0"/><path d="M14 50L50 18l36 32z" fill="#c0392b"/><rect x="43" y="64" width="14" height="24" fill="#7a4a21"/><rect x="28" y="56" width="10" height="10" fill="#9fd3ff"/>`),
+river:()=>S("#8ecbff",`<path d="M0 35q12-10 25 0t25 0 25 0 25 0M0 62q12-10 25 0t25 0 25 0 25 0M0 88q12-10 25 0t25 0 25 0 25 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`),
+sun:()=>S("#cfe9ff",`<circle cx="50" cy="48" r="20" fill="#ffc933"/><g stroke="#ffc933" stroke-width="5" stroke-linecap="round"><path d="M50 14v8M50 74v8M16 48h8M76 48h8M26 24l6 6M68 66l6 6M74 24l-6 6M32 66l-6 6"/></g>`),
+light:()=>S("#eef0ff",`<rect x="38" y="12" width="24" height="60" rx="8" fill="#333"/><circle cx="50" cy="26" r="7" fill="#e5252a"/><circle cx="50" cy="42" r="7" fill="#ffc933"/><circle cx="50" cy="58" r="7" fill="#2fb344"/><rect x="47" y="72" width="6" height="22" fill="#555"/>`),
+field:()=>S("#d6f0b2",`<path d="M0 70q25-30 50-10t50-12v52H0z" fill="#5fb85a"/><path d="M0 85q30-20 60-5t40-8v28H0z" fill="#3f9e48"/>`)
+};
+/* ===== الأسئلة الخمسة (ثابتة داخل الموقع، بدون Firestore) ===== */
+const QS=[
+{t:"grid",q:"اختر كل المربعات التي فيها سيارات 🚗",a:[1,4,8],c:[A.tree(),A.car("#e5252a"),A.house(),A.river(),A.car("#1d6fe5"),A.sun(),A.light(),A.tree(),A.car("#f5b301")]},
+{t:"grid",q:"اختر كل المربعات التي فيها طرق 🛣️",a:[0,3,7],c:[A.road(0),A.tree(),A.river(),A.road(1),A.house(),A.sun(),A.field(),A.road(0),A.light()]},
+{t:"math",q:"احسب الناتج",e:"1 + 2",a:3},
+{t:"math",q:"احسب الناتج",e:"100 + 5 + 12",a:117},
+{t:"math",q:"احسب الناتج",e:"90 − 38 + 6",a:58}];
+const dig=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).trim();
+/* ===== الحفظ المحلي فقط (localStorage) ===== */
+let u=null,me=null,step=0,sel=new Set();
+const K=()=>"verify_v1_"+u.uid;
+const ld=()=>{try{return JSON.parse(localStorage.getItem(K())||"{}")}catch(e){return{}}};
+const sv=o=>{try{localStorage.setItem(K(),JSON.stringify({...ld(),...o}))}catch(e){}};
+const dots=()=>`<div class="dots">${QS.map((_,i)=>`<i class="${i<step?"on":""}"></i>`).join("")}</div>`;
+function login(){V.innerHTML=`<div class="card"><p class="q">سجّل دخولك أولًا</p><button class="gbtn" id="gb">الدخول بحساب جوجل</button><a class="lk" href="/">العودة للرئيسية</a></div>`;
+$("gb").onclick=async()=>{const p=new GoogleAuthProvider();try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked")signInWithRedirect(auth,p)}}}
+function done(){$("ttl").textContent="تم توثيق حسابك 🎉";$("sub").textContent="علامة التوثيق الزرقاء تظهر الآن بجانب اسمك في كل أقسام الموقع.";
+V.innerHTML=`<div class="card"><div class="nm">${esc(me.name)}${VB(24)}</div><a class="b3d dk" style="padding-top:16px;height:56px" href="/">العودة للرئيسية</a><a class="lk" href="/games.html">الذهاب إلى الألعاب التفاعلية</a></div>`}
+function view(){
+if(me.verified||ld().v)return done();
+if(step>=QS.length){V.innerHTML=`<div class="card">${dots()}<p class="q">أحسنت! أجبت على الأسئلة الخمسة بجدارة ✅</p><button class="b3d big" id="go">وثّق الآن</button><div class="msg" id="m"></div></div>`;$("go").onclick=verify;return}
+const q=QS[step];sel=new Set();
+V.innerHTML=`<div class="card" id="cd">${dots()}<p class="q">السؤال ${step+1} من ${QS.length}<br>${q.q}</p>${q.t==="grid"?`<div class="grid">${q.c.map((x,i)=>`<button class="t" data-i="${i}" aria-label="صورة ${i+1}">${x}</button>`).join("")}</div>`:`<div class="eq">${q.e} = ?</div><input id="in" type="text" inputmode="numeric" autocomplete="off" placeholder="اكتب الناتج">`}<button class="b3d" id="ok">تأكيد</button><div class="msg" id="m"></div></div>`;
+V.querySelectorAll(".t").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle("s")});
+$("ok").onclick=check;if($("in"))$("in").onkeydown=e=>{if(e.key==="Enter")check()}}
+function check(){const q=QS[step];let ok;
+if(q.t==="grid")ok=sel.size===q.a.length&&q.a.every(i=>sel.has(i));else ok=dig($("in").value)===String(q.a);
+if(ok){step++;sv({s:step});view()}else{const c=$("cd");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");$("m").textContent="إجابة غير صحيحة، حاول مرة أخرى.";if(q.t==="grid"){sel.clear();V.querySelectorAll(".t").forEach(b=>b.classList.remove("s"))}else{$("in").value="";$("in").focus()}}}
+async function verify(){const b=$("go");b.disabled=true;
+try{await updateDoc(doc(db,"quiz_users",u.uid),{verified:true,updatedAt:serverTimestamp()});me.verified=true;sv({v:1});done()}
+catch(e){b.disabled=false;$("m").textContent="تعذّر التوثيق"+(e.code?" ("+e.code+")":"")+"، حاول مرة أخرى."}}
+onAuthStateChanged(auth,async x=>{u=x;if(!x)return login();
+try{const r=doc(db,"quiz_users",x.uid);let s=await getDoc(r);
+if(!s.exists()){await setDoc(r,{name:(x.displayName||"طالب").slice(0,60),photo:pu(x.photoURL),total:0,...Object.fromEntries(["fiqh","hadith","quran","logic","tarikh","osol","nahw","nuzum","qurankarim","tawhid"].map(k=>[k,0])),updatedAt:serverTimestamp()});s=await getDoc(r)}
+me=s.data();step=Math.min(QS.length,+ld().s||0);view()}
+catch(e){V.innerHTML=`<div class="card"><p class="q">تعذّر الاتصال بقاعدة البيانات.</p><a class="lk" href="/">العودة للرئيسية</a></div>`}});
+</script>
+</body>
+</html>
