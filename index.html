@@ -101,7 +101,23 @@ html[data-theme=dark] .fh-ar{border-bottom-color:#fafafa}
 .rpick{position:absolute;bottom:100%;inset-inline-start:0;display:flex;gap:2px;padding:6px 8px;margin-bottom:4px;background:var(--surface);border:1px solid var(--divider);border-radius:40px;box-shadow:0 6px 22px rgba(0,0,0,.18);z-index:30;animation:rpop .16s ease-out both}
 .cact .rpick button{font-size:28px;line-height:1;padding:4px 5px;background:none;outline:none;border-radius:50%;transition:transform .12s}
 .cact .rpick button:hover,.cact .rpick button:active{transform:scale(1.35) translateY(-4px);background:none}
-.rsum{font-size:12.5px;color:var(--muted);padding:0 6px;font-family:var(--body)}
+.cact button.rsum{font-size:13px;color:var(--muted);padding:5px 8px;font-family:var(--body);font-weight:600}
+.rov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:flex-end;justify-content:center;animation:rfade .18s ease-out both}
+.rsheet{background:var(--canvas);color:var(--fg);width:100%;max-width:520px;max-height:72vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:rup .22s ease-out both;padding-bottom:env(safe-area-inset-bottom,0)}
+.rhead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;font-weight:700;font-size:17px}
+.rhead button{background:var(--surface);border:none;border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer;color:var(--fg)}
+.rtabs{display:flex;gap:6px;padding:4px 14px 10px;overflow-x:auto;border-bottom:1px solid var(--divider)}
+.rtabs button{flex:none;border:1px solid var(--divider);background:var(--surface);color:var(--fg);border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:var(--body)}
+.rtabs button.on{background:var(--fg);color:var(--canvas);border-color:var(--fg)}
+.rlist{overflow-y:auto;padding:6px 14px 14px}
+.rrow{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--divider)}
+.rrow:last-child{border-bottom:none}
+.rrow .av{width:40px;height:40px;font-size:18px}
+.rrow .rn{font-weight:600;font-size:16px;display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
+.rrow .re{margin-inline-start:auto;font-size:24px;line-height:1}
+.rempty{padding:24px;text-align:center;color:var(--muted)}
+@keyframes rfade{from{opacity:0}to{opacity:1}}
+@keyframes rup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes rpop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
 
 .cact button{font-size:12.5px;font-weight:600;color:var(--muted);background:none;border:none;cursor:pointer;padding:5px 10px;border-radius:8px;font-family:var(--body)}
@@ -471,15 +487,51 @@ function postComment(text,parentId){
 $("send").onclick=async()=>{const t=$("txt");await postComment(t.value);t.value=""};
 const REACTS=[{k:"like",e:"👍",l:"إعجاب"},{k:"love",e:"❤️",l:"أحببته"},{k:"haha",e:"😂",l:"أضحكني"},{k:"wow",e:"😮",l:"واو"},{k:"sad",e:"😢",l:"أحزنني"},{k:"angry",e:"😡",l:"أغضبني"}];
 const RMAP=Object.fromEntries(REACTS.map(r=>[r.k,r]));
-const myReact=c=>(c.reactions&&RMAP[c.reactions[user.uid]]?c.reactions[user.uid]:"")||(c.likes&&c.likes[user.uid]?"like":"");
+const rk=v=>typeof v==="string"?v:(v&&v.k);
+const PROFILES=new Map();
+const myReact=c=>{const k=rk(c.reactions&&c.reactions[user.uid]);return RMAP[k]?k:(c.likes&&c.likes[user.uid]?"like":"")};
+function reactorsOf(c){
+  const out=[],seen=new Set();
+  Object.entries(c.reactions||{}).forEach(([uid,v])=>{
+    const k=rk(v);if(!RMAP[k])return;seen.add(uid);
+    const pr=PROFILES.get(uid)||{};
+    out.push({uid,k,name:(v&&v.name)||pr.name||"مستخدم",photo:(v&&v.photo)||pr.photo||""});
+  });
+  Object.keys(c.likes||{}).forEach(uid=>{
+    if(seen.has(uid))return;const pr=PROFILES.get(uid)||{};
+    out.push({uid,k:"like",name:pr.name||"مستخدم",photo:pr.photo||""});
+  });
+  return out;
+}
+function showReactors(c){
+  const all=reactorsOf(c);if(!all.length)return;
+  const ov=el("div","rov"),sh=el("div","rsheet"),head=el("div","rhead"),x=el("button","","✕"),tabs=el("div","rtabs"),lst=el("div","rlist");
+  head.append(el("span","","التفاعلات"),x);sh.append(head,tabs,lst);ov.append(sh);
+  const close=()=>{ov.remove();document.removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};
+  x.onclick=close;ov.onclick=e=>{if(e.target===ov)close()};document.addEventListener("keydown",esc);
+  let sel="all";
+  const draw=()=>{
+    tabs.textContent="";lst.textContent="";
+    const mk=(key,label)=>{const b=el("button",sel===key?"on":"",label);b.onclick=()=>{sel=key;draw()};tabs.append(b)};
+    mk("all","الكل "+all.length);
+    REACTS.forEach(r=>{const n=all.filter(a=>a.k===r.k).length;if(n)mk(r.k,r.e+" "+n)});
+    const rows=all.filter(a=>sel==="all"||a.k===sel);
+    rows.forEach(a=>{
+      const row=el("div","rrow"),nm=el("span","rn",a.name);
+      if(window.__vset&&window.__vset.has(a.uid))nm.append(vbEl());
+      row.append(avOf(a.photo,a.name),nm,el("span","re",RMAP[a.k].e));lst.append(row);
+    });
+  };
+  draw();document.body.append(ov);
+}
 function react(c,kind){
   const p=base+"/"+c.id+"/",u={};
-  u[p+"reactions/"+user.uid]=kind||null;u[p+"likes/"+user.uid]=null;u[p+"dislikes/"+user.uid]=null;
+  u[p+"reactions/"+user.uid]=kind?{k:kind,name:(me||user.displayName||"طالب").slice(0,60),photo:pu(user.photoURL)}:null;u[p+"likes/"+user.uid]=null;u[p+"dislikes/"+user.uid]=null;
   update(ref(rtdb),u).catch(()=>alert("تعذّر الحفظ."));
 }
 function reactCounts(c){
   const m={},seen=new Set();
-  Object.entries(c.reactions||{}).forEach(([u,k])=>{if(RMAP[k]){m[k]=(m[k]||0)+1;seen.add(u)}});
+  Object.entries(c.reactions||{}).forEach(([u,v])=>{const k=rk(v);if(RMAP[k]){m[k]=(m[k]||0)+1;seen.add(u)}});
   Object.keys(c.likes||{}).forEach(u=>{if(!seen.has(u))m.like=(m.like||0)+1});
   return m;
 }
@@ -504,9 +556,9 @@ function reactBar(c,act){
   if(matchMedia("(hover:hover)").matches){let h=null;wrap.onmouseenter=()=>{h=setTimeout(open,500)};wrap.onmouseleave=()=>{clearTimeout(h);pick.classList.add("hidden")}}
   act.append(wrap);
   if(total){
-    const sm=el("span","rsum"),top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,3);
+    const sm=el("button","rsum"),top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,3);
     sm.textContent=top.map(k=>RMAP[k].e).join("")+" "+total;
-    sm.title=top.map(k=>RMAP[k].l+": "+cnt[k]).join("، ");
+    sm.title=top.map(k=>RMAP[k].l+": "+cnt[k]).join("، ");sm.onclick=()=>showReactors(c);
     act.append(sm);
   }
 }
@@ -533,7 +585,7 @@ function node(c,replies){
   const w=el("div","comment"),b=el("div","bubble"),n=el("div","nm");
   const nsp=el("span","",c.name);if(window.__vset&&window.__vset.has(c.uid))nsp.append(vbEl());
   n.append(avOf(c.photo||(user&&c.uid===user.uid?user.photoURL:""),c.name),nsp);
-  w.dataset.cid=c.id;cur.add(c.id);els.set(c.id,w);
+  PROFILES.set(c.uid,{name:c.name,photo:c.photo||""});w.dataset.cid=c.id;cur.add(c.id);els.set(c.id,w);
   if(!REDUCED&&!shown.has(c.id)&&!(c.parentId&&!shown.has(c.parentId))){w.classList.add("c-drop");w.style.setProperty("--d",Math.min(dropN++*.1,1)+"s")}
   n.append(el("span","tm",ago(c.createdAt)));b.append(n,linkify(c.text));w.append(b);
   const act=el("div","cact");reactBar(c,act);
