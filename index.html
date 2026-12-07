@@ -91,6 +91,19 @@ html[data-theme=dark] .fh-ar{border-bottom-color:#fafafa}
 .comment .tm{font-family:var(--body);font-weight:400;color:var(--muted);font-size:11.5px}
 .comment .bubble p{font-size:18px;line-height:1.85;margin-top:2px;white-space:pre-line;overflow-wrap:anywhere}
 .cact{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.comment .bubble p a{color:#2f7de1;text-decoration:underline;text-underline-offset:3px;word-break:break-all;cursor:pointer}
+.comment .bubble p a:hover{opacity:.8}
+.cact{position:relative;align-items:center}
+.rwrap{position:relative;display:inline-block}
+.cact button.rbtn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.cact button.rbtn.r-like{color:#1877f2}.cact button.rbtn.r-love{color:#e0245e}.cact button.rbtn.r-angry{color:#e8590c}
+.cact button.rbtn.r-wow,.cact button.rbtn.r-haha,.cact button.rbtn.r-sad{color:#d99a00}
+.rpick{position:absolute;bottom:100%;inset-inline-start:0;display:flex;gap:2px;padding:6px 8px;margin-bottom:4px;background:var(--surface);border:1px solid var(--divider);border-radius:40px;box-shadow:0 6px 22px rgba(0,0,0,.18);z-index:30;animation:rpop .16s ease-out both}
+.cact .rpick button{font-size:28px;line-height:1;padding:4px 5px;background:none;outline:none;border-radius:50%;transition:transform .12s}
+.cact .rpick button:hover,.cact .rpick button:active{transform:scale(1.35) translateY(-4px);background:none}
+.rsum{font-size:12.5px;color:var(--muted);padding:0 6px;font-family:var(--body)}
+@keyframes rpop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+
 .cact button{font-size:12.5px;font-weight:600;color:var(--muted);background:none;border:none;cursor:pointer;padding:5px 10px;border-radius:8px;font-family:var(--body)}
 .cact button:hover{background:var(--canvas);color:var(--fg)}.cact button.on{color:var(--fg);background:var(--canvas);outline:1px solid var(--divider)}
 .replies{margin-inline-start:28px;margin-top:10px;padding-inline-start:14px;border-inline-start:2px solid var(--divider)}
@@ -310,7 +323,7 @@ footer.site{padding-bottom:120px}
 <div id="app">
 <input type="checkbox" id="nav" class="nav-check">
 <header class="site"><div class="wrap site-inner"><a class="brand" href="#home"><img data-img="logo" alt="شعار الموقع"><div><div class="brand-name">طلاب الفرقة الأولى</div><div class="brand-sub">أصول الدين والدعوة · الزقازيق</div></div></a><label for="nav" class="icon-btn" aria-label="القائمة">☰</label></div></header>
-<aside class="drawer"><div class="drawer-head">القائمة<label for="nav">✕</label></div><nav><a href="#home" data-page="home">الرئيسية</a><a href="#forum" data-page="forum">منتدى الطلاب</a><a href="#about" data-page="about">عن الكلية</a><a href="#posts" data-page="posts">منشورات</a><a href="#lectures" data-page="lectures">محاضرات</a><a href="/games.html">الألعاب التفاعلية</a><a href="/exam.html">صفحة الاختبار</a><a href="/verify.html">وثّق صفحتك</a></nav><div class="drawer-foot"><button class="btn btn-ghost btn-sm" data-logout>تسجيل الخروج</button></div></aside>
+<aside class="drawer"><div class="drawer-head">القائمة<label for="nav">✕</label></div><nav><a href="#home" data-page="home">الرئيسية</a><a href="#forum" data-page="forum">منتدى الطلاب</a><a href="#about" data-page="about">عن الكلية</a><a href="#posts" data-page="posts">منشورات</a><a href="#lectures" data-page="lectures">محاضرات</a><a href="/games.html">الألعاب التفاعلية</a><a href="/verify.html">وثّق صفحتك</a></nav><div class="drawer-foot"><button class="btn btn-ghost btn-sm" data-logout>تسجيل الخروج</button></div></aside>
 <label for="nav" class="scrim"></label>
 
 <main>
@@ -456,9 +469,65 @@ function postComment(text,parentId){
   return push(ref(rtdb,base),d).then(()=>{if(window.__notifyComment)window.__notifyComment(text)}).catch(()=>alert("تعذّر الإرسال. تأكد من تفعيل القواعد والاتصال."));
 }
 $("send").onclick=async()=>{const t=$("txt");await postComment(t.value);t.value=""};
+const REACTS=[{k:"like",e:"👍",l:"إعجاب"},{k:"love",e:"❤️",l:"أحببته"},{k:"haha",e:"😂",l:"أضحكني"},{k:"wow",e:"😮",l:"واو"},{k:"sad",e:"😢",l:"أحزنني"},{k:"angry",e:"😡",l:"أغضبني"}];
+const RMAP=Object.fromEntries(REACTS.map(r=>[r.k,r]));
+const myReact=c=>(c.reactions&&RMAP[c.reactions[user.uid]]?c.reactions[user.uid]:"")||(c.likes&&c.likes[user.uid]?"like":"");
 function react(c,kind){
-  const other=kind==="likes"?"dislikes":"likes",mine=c[kind]&&c[kind][user.uid];
-  update(ref(rtdb),{[base+"/"+c.id+"/"+kind+"/"+user.uid]:mine?null:true,[base+"/"+c.id+"/"+other+"/"+user.uid]:null}).catch(()=>alert("تعذّر الحفظ."));
+  const p=base+"/"+c.id+"/",u={};
+  u[p+"reactions/"+user.uid]=kind||null;u[p+"likes/"+user.uid]=null;u[p+"dislikes/"+user.uid]=null;
+  update(ref(rtdb),u).catch(()=>alert("تعذّر الحفظ."));
+}
+function reactCounts(c){
+  const m={},seen=new Set();
+  Object.entries(c.reactions||{}).forEach(([u,k])=>{if(RMAP[k]){m[k]=(m[k]||0)+1;seen.add(u)}});
+  Object.keys(c.likes||{}).forEach(u=>{if(!seen.has(u))m.like=(m.like||0)+1});
+  return m;
+}
+document.addEventListener("click",e=>{if(!e.target.closest(".rwrap"))document.querySelectorAll(".rpick").forEach(x=>x.classList.add("hidden"))});
+function reactBar(c,act){
+  const mine=myReact(c),cnt=reactCounts(c),total=Object.values(cnt).reduce((a,b)=>a+b,0);
+  const wrap=el("span","rwrap"),btn=el("button","rbtn"+(mine?" on r-"+mine:""));
+  btn.textContent=mine?RMAP[mine].e+" "+RMAP[mine].l:"👍 إعجاب";
+  const pick=el("span","rpick hidden");
+  REACTS.forEach(r=>{
+    const b=el("button","",r.e);b.title=r.l;b.setAttribute("aria-label",r.l);
+    b.onclick=e=>{e.stopPropagation();pick.classList.add("hidden");react(c,mine===r.k?null:r.k)};
+    pick.append(b);
+  });
+  let t=null,lp=false;
+  const open=()=>{document.querySelectorAll(".rpick").forEach(x=>{if(x!==pick)x.classList.add("hidden")});pick.classList.remove("hidden")};
+  btn.addEventListener("pointerdown",()=>{lp=false;clearTimeout(t);t=setTimeout(()=>{lp=true;open()},420)});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,()=>clearTimeout(t)));
+  btn.addEventListener("contextmenu",e=>e.preventDefault());
+  btn.onclick=()=>{if(lp){lp=false;return}pick.classList.add("hidden");react(c,mine?null:"like")};
+  wrap.append(btn,pick);
+  if(matchMedia("(hover:hover)").matches){let h=null;wrap.onmouseenter=()=>{h=setTimeout(open,500)};wrap.onmouseleave=()=>{clearTimeout(h);pick.classList.add("hidden")}}
+  act.append(wrap);
+  if(total){
+    const sm=el("span","rsum"),top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,3);
+    sm.textContent=top.map(k=>RMAP[k].e).join("")+" "+total;
+    sm.title=top.map(k=>RMAP[k].l+": "+cnt[k]).join("، ");
+    act.append(sm);
+  }
+}
+function linkify(text){
+  const p=el("p",""),re=/((?:https?:\/\/|www\.)[^\s<>"'،]+)/gi;
+  let last=0,m;
+  while((m=re.exec(text))){
+    let url=m[1],trail="";
+    const tm=url.match(/[.,;:!?؟)\]}]+$/);
+    if(tm){trail=tm[0];url=url.slice(0,-trail.length)}
+    if(!url)continue;
+    if(m.index>last)p.append(text.slice(last,m.index));
+    const a=el("a","",url);
+    a.href=/^www\./i.test(url)?"https://"+url:url;
+    a.target="_blank";a.rel="noopener noreferrer nofollow ugc";
+    p.append(a);
+    if(trail)p.append(trail);
+    last=m.index+m[1].length;
+  }
+  if(last<text.length)p.append(text.slice(last));
+  return p;
 }
 function node(c,replies){
   const w=el("div","comment"),b=el("div","bubble"),n=el("div","nm");
@@ -466,10 +535,8 @@ function node(c,replies){
   n.append(avOf(c.photo||(user&&c.uid===user.uid?user.photoURL:""),c.name),nsp);
   w.dataset.cid=c.id;cur.add(c.id);els.set(c.id,w);
   if(!REDUCED&&!shown.has(c.id)&&!(c.parentId&&!shown.has(c.parentId))){w.classList.add("c-drop");w.style.setProperty("--d",Math.min(dropN++*.1,1)+"s")}
-  n.append(el("span","tm",ago(c.createdAt)));b.append(n,el("p","",c.text));w.append(b);
-  const L=Object.keys(c.likes||{}).length,D=Object.keys(c.dislikes||{}).length,act=el("div","cact");
-  const bl=el("button",c.likes&&c.likes[user.uid]?"on":"","👍 "+L),bd=el("button",c.dislikes&&c.dislikes[user.uid]?"on":"","👎 "+D);
-  bl.onclick=()=>react(c,"likes");bd.onclick=()=>react(c,"dislikes");act.append(bl,bd);
+  n.append(el("span","tm",ago(c.createdAt)));b.append(n,linkify(c.text));w.append(b);
+  const act=el("div","cact");reactBar(c,act);
   const box=el("div","composer hidden"),ta=el("textarea");ta.placeholder=c.parentId?"اكتب ردك على "+c.name+"…":"اكتب ردك…";
   const ok=el("button","btn btn-dark btn-sm","إرسال");ok.onclick=async()=>{const v=ta.value.trim();if(!v)return;await postComment((c.parentId?"@"+c.name+" ":"")+v,c.parentId||c.id);ta.value="";box.classList.add("hidden")};
   box.append(ta,ok);
