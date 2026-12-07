@@ -276,12 +276,27 @@ footer.site{padding-bottom:120px}
 @keyframes bfFlick{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.95,1.07) skewX(-2.5deg)}50%{transform:scale(1.04,.95) skewX(2.5deg)}75%{transform:scale(.98,1.05) skewX(-1deg)}}
 @keyframes bfGlow{0%,100%{filter:drop-shadow(0 0 2px #19c46e)}50%{filter:drop-shadow(0 0 7px #3fe08a)}}
 .stk-b.bl{color:#0a7d4f}
+.login{background:transparent}
+.lg-wrap{width:100%;max-width:360px;text-align:center;padding-top:40px}
+.lg-stage{position:relative;width:200px;height:200px;margin:0 auto 52px;perspective:900px}
+.lg-ring{position:absolute;border-radius:50%;pointer-events:none}
+.lg-ring.r1{inset:-18px;border:1.6px dashed rgba(190,148,50,.62)}
+.lg-ring.r2{inset:-40px;border:1.4px dashed rgba(88,128,118,.4)}
+.lg-stage::after{content:"";position:absolute;left:14%;right:14%;bottom:-28px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,50,20,.3),rgba(60,50,20,0));filter:blur(3px);animation:lgSh 6s ease-in-out infinite}
+.lg-logo{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;transform-style:preserve-3d;animation:lgSwing 6s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(40,60,30,.28))}
+@keyframes lgSwing{0%,100%{transform:rotateY(-26deg) rotateX(3deg)}50%{transform:rotateY(26deg) rotateX(-1deg)}}
+@keyframes lgSh{0%,100%{transform:translateX(-12px) scaleX(.88)}50%{transform:translateX(12px) scaleX(.88)}}
+.lg-title{font-size:30px;line-height:1.5;margin:0 0 6px}
+.lg-sub{color:var(--muted);font-size:14.5px;line-height:1.9;margin:0 auto;max-width:320px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:320px;height:60px;margin:28px auto 0;border:0;border-radius:999px;background:#fff;color:#2b2b2b;font:700 17px/1 "Cairo",var(--body),sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(70,55,20,.16),0 2px 6px rgba(70,55,20,.08);transition:transform .15s,box-shadow .15s}
+.gbtn:active{transform:scale(.97);box-shadow:0 4px 12px rgba(70,55,20,.14)}
+.gbtn svg{width:26px;height:26px;flex:none}
 </style></head>
 <body data-mode="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bfO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#046b45"/><stop offset="1" stop-color="#1fbf7a"/></linearGradient><linearGradient id="bfI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient></defs></svg>
 
 <!-- ============ صفحة تسجيل الدخول ============ -->
-<main class="login" id="login"><div class="auth-card"><img data-img="logo" alt="شعار الموقع"><h1>طلاب الفرقة الأولى</h1><p class="muted">كلية أصول الدين والدعوة بالزقازيق · مساحة طلابية وليست الموقع الرسمي للكلية</p>
-<button id="google" class="auth-btn main"><span class="g">G</span>الدخول بحساب Google</button>
+<main class="login" id="login"><div class="lg-wrap"><div class="lg-stage"><span class="lg-ring r1"></span><span class="lg-ring r2"></span><img class="lg-logo" src="/logo.png" alt="شعار الفرقة الأولى" width="200" height="200"></div><h1 class="lg-title">طلاب الفرقة الأولى</h1><p class="lg-sub">كلية أصول الدين والدعوة بالزقازيق · مساحة طلابية وليست الموقع الرسمي للكلية</p>
+<button id="google" class="gbtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>الدخول بحساب جوجل</span></button>
 <div id="msg" class="msg" role="alert"></div></div></main>
 
 <!-- ============ التطبيق (بعد تسجيل الدخول) ============ -->
@@ -869,4 +884,5 @@ function vis(){var top=(window.pageYOffset||document.documentElement.scrollTop)<
 addEventListener("scroll",vis,{passive:true});vis();
 })();
 </script>
+<script src="/islamic-bg.js" defer></script>
 </body></html>
