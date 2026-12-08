@@ -21,4 +21,36 @@
   });
   document.addEventListener("DOMContentLoaded", function () { apply(get()); });
   window.addEventListener("storage", function (e) { if (e.key === KEY) apply(get()); });
+
+  /* طبقة الزخرفة الإسلامية (islamic-bg.js) كانت بتفضل بيضاء في الليلي:
+     نلاقي أي طبقة ثابتة بتغطي الشاشة ونغمّقها في الوضع الليلي ونرجّعها طبيعية في النهاري. */
+  var DARKEN = "invert(1) hue-rotate(180deg) brightness(.42)";
+  function fixLayers() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    var kids = document.body ? document.body.children : [];
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === "SCRIPT" || el.tagName === "STYLE") continue;
+      var cs = getComputedStyle(el);
+      if (cs.position !== "fixed") continue;
+      var r = el.getBoundingClientRect();
+      var full = r.width >= innerWidth * 0.95 && r.height >= innerHeight * 0.95;
+      var behind = cs.pointerEvents === "none" || parseInt(cs.zIndex, 10) <= 0;
+      if (!full || !behind) continue;
+      if (dark) { el.setAttribute("data-bgfix", "1"); el.style.filter = DARKEN; }
+      else if (el.getAttribute("data-bgfix")) { el.style.filter = ""; el.removeAttribute("data-bgfix"); }
+    }
+  }
+  function watch() {
+    fixLayers();
+    if (window.MutationObserver && document.body) {
+      var t = 0, mo = new MutationObserver(function () { if (!t) t = setTimeout(function () { t = 0; fixLayers(); }, 60); });
+      mo.observe(document.body, { childList: true });
+      setTimeout(function () { mo.disconnect(); }, 8000);
+    }
+  }
+  var _apply = apply;
+  apply = function (pref) { _apply(pref); fixLayers(); };
+  document.addEventListener("DOMContentLoaded", watch);
+  window.addEventListener("load", fixLayers);
 })();
