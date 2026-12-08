@@ -195,7 +195,7 @@ onAuthStateChanged(auth,async x=>{u=x;$("lo").hidden=!x;if(!x)return login();
 try{const r=doc(db,"quiz_users",x.uid);let s=await getDoc(r);
 if(!s.exists()){await setDoc(r,{name:(x.displayName||"طالب").slice(0,60),photo:pu(x.photoURL),total:0,...Object.fromEntries(["fiqh","hadith","quran","logic","tarikh","osol","nahw","nuzum","qurankarim","tawhid"].map(k=>[k,0])),updatedAt:serverTimestamp()});s=await getDoc(r)}
 me=s.data();step=Math.min(QS.length,+ld().s||0);view()}
-catch(e){V.innerHTML=`<div class="card"><p class="q">تعذّر الاتصال بقاعدة البيانات.</p><a class="lk" href="/">العودة للرئيسية</a></div>`}});
+catch(e){console.error(e);V.innerHTML=`<div class="card"><p class="q">تعذّر الاتصال بقاعدة البيانات.</p><p class="sub" dir="ltr" style="margin:6px 0 0">${esc(e&&(e.code||e.message)||"unknown")}</p><a class="lk" href="/">العودة للرئيسية</a></div>`}});
 </script>
 </body>
 </html>
