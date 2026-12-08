@@ -390,6 +390,7 @@ footer.site{padding-bottom:120px}
 #v-lectures .post .post-date{display:inline-flex}
 #v-lectures .lec-video{border-radius:18px;border:0;box-shadow:0 8px 20px rgba(0,0,0,.16)}
 #v-posts .post:has(a.dl)::before{content:"";float:right;width:76px;height:98px;margin:-2px 0 0 14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 108'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7b6f'/%3E%3Cstop offset='1' stop-color='%23e0352a'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='150%25'%3E%3CfeDropShadow dx='0' dy='5' stdDeviation='3.5' flood-color='%23b9251c' flood-opacity='.35'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M16 4h34l24 24v54a10 10 0 0 1-10 10H16A10 10 0 0 1 6 82V14A10 10 0 0 1 16 4z' fill='url(%23a)'/%3E%3Cpath d='M50 4l24 24H60a10 10 0 0 1-10-10z' fill='%23ffb9b1'/%3E%3Crect x='2' y='46' width='50' height='26' rx='8' fill='%23d82a20'/%3E%3Ctext x='27' y='65' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='18' fill='%23fff' text-anchor='middle'%3EPDF%3C/text%3E%3C/svg%3E") center/contain no-repeat}
+#v-posts .post:has(svg.pdf-ic[stroke="#1d9bf0"])::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 108'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2363c4ff'/%3E%3Cstop offset='1' stop-color='%231d7fe0'/%3E%3C/linearGradient%3E%3CclipPath id='c'%3E%3Crect x='6' y='14' width='72' height='72' rx='16'/%3E%3C/clipPath%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='150%25'%3E%3CfeDropShadow dx='0' dy='5' stdDeviation='3.5' flood-color='%231260b0' flood-opacity='.35'/%3E%3C/filter%3E%3C/defs%3E%3Crect filter='url(%23s)' x='6' y='14' width='72' height='72' rx='16' fill='url(%23a)'/%3E%3Cg clip-path='url(%23c)'%3E%3Ccircle cx='30' cy='38' r='8' fill='%23fff' opacity='.95'/%3E%3Cpath d='M0 90V70l24-20 16 14 14-12 30 24v14z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M40 64l14-12 30 24v14H56z' fill='%23cfe8ff'/%3E%3C/g%3E%3C/svg%3E")}
 #v-posts .post>div[style*="margin-top"],#v-posts .post>div>div[style*="margin-top"]{clear:both;padding-top:16px;border-top:1px dashed var(--line)}
 #app .post a.btn{height:44px;padding:0 20px;border-radius:999px;background:linear-gradient(180deg,var(--g1),var(--g2));color:#fff;border:0;font:700 14.5px/1 var(--ui);gap:8px;box-shadow:0 8px 16px rgba(14,95,55,.28),inset 0 1px 0 rgba(255,255,255,.3)}
 #app .post a.btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 10px 18px rgba(14,95,55,.32),inset 0 1px 0 rgba(255,255,255,.3)}
@@ -402,7 +403,15 @@ footer.site{padding-bottom:120px}
 #app .forum-img .dl3d{background:linear-gradient(180deg,var(--g1),var(--g2));border-radius:999px;font-family:var(--ui);box-shadow:0 8px 16px rgba(14,95,55,.28),inset 0 1px 0 rgba(255,255,255,.3)}
 #app .forum-img img{border-radius:20px}
 /* المنتدى (لمسات خفيفة) */
-#app .comment .bubble{background:var(--soft);border-radius:20px}
+#app .comment .bubble{background:#fff;border:1px solid #cfdcd4;border-radius:20px;box-shadow:0 4px 14px rgba(20,60,40,.1)}
+#app .comment .bubble .nm{font-family:var(--ui);font-weight:800;color:#0b140f}
+#app .comment .bubble p{font-family:var(--ui);font-weight:500;font-size:16.5px;line-height:2;color:#0b140f}
+#app .comment .tm{color:#5d6b64}
+#app .replies{position:relative;margin-inline-start:14px;padding-inline-start:16px;border-inline-start:3px solid #7fcf9f;border-radius:4px}
+#app .replies>.comment{position:relative}
+#app .replies>.comment::before{content:"";position:absolute;top:30px;inset-inline-start:-16px;width:16px;height:3px;background:#7fcf9f;border-radius:2px}
+#app .replies .bubble{background:#eef8f2;border-color:#bfe0cd}
+#app .rto{display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;padding:2px 10px;border-radius:999px;background:#dff2e6;color:#0e5f37;font:700 12.5px/1.7 var(--ui)}
 #app .composer textarea:focus,#app .field input:focus{outline-color:var(--g1)}
 /* القائمة الجانبية */
 #app .drawer{background:#fff;border-inline-end:0;border-radius:26px 0 0 26px;box-shadow:0 0 40px rgba(0,0,0,.2)}
@@ -417,7 +426,7 @@ footer.site{padding-bottom:120px}
 .r-switch{order:3}
 .r-play{width:54px;height:54px;background:radial-gradient(circle at 35% 30%,#3cc37b,var(--g2));box-shadow:0 8px 16px rgba(14,95,55,.35),inset 0 1px 0 rgba(255,255,255,.4)}
 .r-title{font:800 18px/1.4 var(--ui)}
-.r-live{background:var(--g1);color:#fff}.r-live i{background:#fff}
+.r-live{background:#e5484d14;color:#e5484d}.r-live i{background:#e5484d}
 .r-tab{font-family:var(--ui)}.r-tab[aria-pressed=true]{background:var(--g2)}
 @media(max-width:520px){.radio-card::before{width:52px}}
 /* تسجيل الدخول: نفس الهيكلية والشعار الدوّار */
@@ -427,7 +436,52 @@ footer.site{padding-bottom:120px}
 .lg-title{font:800 26px/1.5 var(--ui);color:var(--ink)}
 .lg-sub{font-family:var(--ui);color:var(--ink2)}
 .gbtn{border:1px solid var(--line);font-family:var(--ui);box-shadow:0 10px 24px rgba(20,60,40,.12),0 2px 6px rgba(20,60,40,.06)}
-</style></head>
+
+html[data-theme=dark]{color-scheme:dark;--canvas:#0c110e;--surface:#17201b;--fg:#eaf1ed;--muted:#9db0a5;--divider:#2a3631;--accent2:#cfe0d6;--ink:#eaf1ed;--ink2:#9db0a5;--line:#2a3631;--soft:#1d2823;--shadow:0 8px 24px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.4)}
+
+html[data-theme=dark] #app header.site{background:linear-gradient(180deg,rgba(12,17,14,.97) 62%,rgba(12,17,14,0))}
+html[data-theme=dark] #app header.site .site-inner{background:#141c18;border-color:rgba(255,255,255,.07)}
+html[data-theme=dark] #app header.site label.icon-btn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%23e6efe9' stroke-width='1.9'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E")}
+html[data-theme=dark] #app header.site button.icon-btn:not(#installBtn){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%23e6efe9' stroke-width='1.9'%3E%3Cpath d='M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z'/%3E%3Cpath d='M10 19a2 2 0 0 0 4 0'/%3E%3C/svg%3E")}
+html[data-theme=dark] #app header.site #installBtn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%23e6efe9' stroke-width='1.9'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14'/%3E%3C/svg%3E")}
+html[data-theme=dark] #app header.site .icon-btn:hover{background-color:#1f2a24}
+html[data-theme=dark] .pdot{border-color:#141c18!important}
+html[data-theme=dark] #v-home #hello,html[data-theme=dark] #v-home .home-about,html[data-theme=dark] #v-about .about,html[data-theme=dark] #app .post,html[data-theme=dark] #app .card{background-color:#141c18;border-color:rgba(255,255,255,.07)}
+html[data-theme=dark] #v-home #hello .av{border-color:#141c18}
+html[data-theme=dark] #app .about p{color:#d3e0d8}
+html[data-theme=dark] .blue,html[data-theme=dark] .about .blue{color:#6aa8ff}
+html[data-theme=dark] .seg{background:#141c18;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+html[data-theme=dark] .seg a{color:#aebfb5}
+html[data-theme=dark] .seg a.on{background:#24332b;color:#6fe0a0;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+html[data-theme=dark] #app .post a.btn.go{background:#1b2620;color:#6fe0a0;border-color:#2c4a39}
+html[data-theme=dark] #v-home .home-btns .btn:nth-child(2),html[data-theme=dark] #v-home .home-btns .btn:nth-child(3){border:1px solid rgba(255,255,255,.12)}
+html[data-theme=dark] #app .comment .bubble{background:#141c18;border-color:#2a3631;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+html[data-theme=dark] #app .comment .bubble .nm,html[data-theme=dark] #app .comment .bubble p{color:#eaf1ed}
+html[data-theme=dark] #app .comment .tm{color:#9db0a5}
+html[data-theme=dark] #app .replies{border-inline-start-color:#2f7a52}
+html[data-theme=dark] #app .replies>.comment::before{background:#2f7a52}
+html[data-theme=dark] #app .replies .bubble{background:#13261c;border-color:#24523a}
+html[data-theme=dark] #app .rto{background:#1d3a2a;color:#7be0a6}
+html[data-theme=dark] #app .drawer{background:#111915}
+html[data-theme=dark] #app .drawer nav a:hover{background:#1b2520}
+html[data-theme=dark] .scrim{background:rgba(0,0,0,.6)}
+html[data-theme=dark] .radio-card{background:rgba(20,28,24,.97);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.07)}
+html[data-theme=dark] .login .lg-wrap{background:#141c18;border-color:rgba(255,255,255,.07);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+html[data-theme=dark] .lg-ring.r1{border-color:rgba(79,209,139,.5)}
+html[data-theme=dark] .dl-ov{background:rgba(8,12,10,.6)}
+html[data-theme=dark] .dl-fog{opacity:.12}
+html[data-theme=dark] .dl-card{background:#141c18;border-color:rgba(255,255,255,.08)}
+html[data-theme=dark] .dl-arrow svg{stroke:#4fd18b}
+html[data-theme=dark] .dl-tray{border-color:#4fd18b}
+html[data-theme=dark] .now-box{box-shadow:0 12px 40px rgba(0,0,0,.6)}
+
+/* ===== اختيار المظهر ===== */
+.theme-box{margin-bottom:12px}
+.theme-lbl{font:700 13px var(--ui);color:var(--ink2);margin:0 4px 8px}
+.theme-seg{display:flex;gap:4px;padding:4px;background:var(--soft);border-radius:999px}
+.theme-seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:700 13.5px/1 var(--ui);padding:11px 4px;border-radius:999px;cursor:pointer}
+.theme-seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--g1),var(--g2));color:#fff;box-shadow:0 4px 10px rgba(14,95,55,.3)}
+</style><script src="/theme.js"></script></head>
 <body data-mode="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="t1O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#046b45"/><stop offset="1" stop-color="#1fbf7a"/></linearGradient><linearGradient id="t1I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t2O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b0a24"/><stop offset="1" stop-color="#c2183f"/></linearGradient><linearGradient id="t2I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t3O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15120c"/><stop offset="1" stop-color="#3a3020"/></linearGradient><linearGradient id="t3I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#ffb800"/></linearGradient><linearGradient id="t4O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b12"/><stop offset="1" stop-color="#d9904a"/></linearGradient><linearGradient id="t4I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2c4"/><stop offset="1" stop-color="#f0b57a"/></linearGradient><linearGradient id="t5O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient><linearGradient id="t5I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fff0b3"/></linearGradient><linearGradient id="t6O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b1b9e"/><stop offset="1" stop-color="#9a5cff"/></linearGradient><linearGradient id="t6I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient></defs></svg>
 
 <!-- ============ صفحة تسجيل الدخول ============ -->
@@ -439,7 +493,7 @@ footer.site{padding-bottom:120px}
 <div id="app">
 <input type="checkbox" id="nav" class="nav-check">
 <header class="site"><div class="wrap site-inner"><a class="brand" href="#home"><img data-img="logo" alt="شعار الموقع"><div><div class="brand-name">طلاب الفرقة الأولى</div><div class="brand-sub">أصول الدين والدعوة · الزقازيق</div></div></a><label for="nav" class="icon-btn" aria-label="القائمة">☰</label></div></header>
-<aside class="drawer"><div class="drawer-head">القائمة<label for="nav">✕</label></div><nav><a href="#home" data-page="home">الرئيسية</a><a href="#forum" data-page="forum">منتدى الطلاب</a><a href="#about" data-page="about">عن الكلية</a><a href="#posts" data-page="posts">منشورات</a><a href="#lectures" data-page="lectures">محاضرات</a><a href="/games.html">الألعاب التفاعلية</a><a href="/verify.html">وثّق صفحتك</a></nav><div class="drawer-foot"><button class="btn btn-ghost btn-sm" data-logout>تسجيل الخروج</button></div></aside>
+<aside class="drawer"><div class="drawer-head">القائمة<label for="nav">✕</label></div><nav><a href="#home" data-page="home">الرئيسية</a><a href="#forum" data-page="forum">منتدى الطلاب</a><a href="#about" data-page="about">عن الكلية</a><a href="#posts" data-page="posts">منشورات</a><a href="#lectures" data-page="lectures">محاضرات</a><a href="/games.html">الألعاب التفاعلية</a><a href="/verify.html">وثّق صفحتك</a></nav><div class="drawer-foot"><div class="theme-box"><div class="theme-lbl">المظهر</div><div class="theme-seg" role="group" aria-label="المظهر"><button type="button" data-theme-opt="auto">تلقائي</button><button type="button" data-theme-opt="light">نهاري</button><button type="button" data-theme-opt="dark">ليلي</button></div></div><button class="btn btn-ghost btn-sm" data-logout>تسجيل الخروج</button></div></aside>
 <label for="nav" class="scrim"></label>
 
 <main>
@@ -696,7 +750,7 @@ function node(c,replies){
   {const r=el("button","","رد");r.onclick=()=>{box.classList.toggle("hidden");ta.focus()};act.append(r)}
   if(c.uid===user.uid){const x=el("button","","حذف");x.onclick=()=>{if(confirm("حذف هذا التعليق؟"))remove(ref(rtdb,base+"/"+c.id)).catch(()=>alert("لا يمكنك حذف هذا التعليق."))};act.append(x)}
   w.append(act,box);
-  if(replies&&replies.length){const r=el("div","replies");replies.forEach(x=>r.append(node(x)));w.append(r)}
+  if(replies&&replies.length){const r=el("div","replies");replies.forEach(x=>{const n=node(x),b=n.querySelector(".bubble");if(b)b.insertBefore(el("div","rto","↩ رد على "+c.name),b.firstChild);r.append(n)});w.append(r)}
   return w;
 }
 const SHARDS=[[0,0,100,0,100,100,0,100]];
