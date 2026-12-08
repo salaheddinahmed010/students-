@@ -1,12 +1,12 @@
 /* خلفية إسلامية + نجوم طائرة خلف المحتوى (لا تغطي أي نص) */
 (function(){
   if(window.__islBg)return;window.__islBg=1;
-  var starRaw="<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><path d='M0-46 13-13 46 0 13 13 0 46-13 13-46 0-13-13Z' fill='#d4a017'/><path d='M0-20 6-6 20 0 6 6 0 20-6 6-20 0-6-6Z' fill='#fff3c4'/></svg>";
-  var tileRaw="<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='#b08d3c' stroke-opacity='.17' stroke-width='1.2'>"+
+  var starRaw="<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><path d='M0-46 13-13 46 0 13 13 0 46-13 13-46 0-13-13Z' fill='#2f9d63'/><path d='M0-20 6-6 20 0 6 6 0 20-6 6-20 0-6-6Z' fill='#e3f5ea'/></svg>";
+  var tileRaw="<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='#7f9a8c' stroke-opacity='.2' stroke-width='1.2'>"+
     "<g id='s'><rect x='-24' y='-24' width='48' height='48'/><rect x='-24' y='-24' width='48' height='48' transform='rotate(45)'/></g>"+
     "<use href='#s' x='60' y='60'/><use href='#s' x='0' y='0'/><use href='#s' x='120' y='0'/><use href='#s' x='0' y='120'/><use href='#s' x='120' y='120'/></svg>";
   var star=encodeURIComponent(starRaw),tile=encodeURIComponent(tileRaw);
-  var css="#isl-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background-color:#f8f3e7;"+
+  var css="#isl-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background-color:#f6f9f7;"+
     "background-image:radial-gradient(ellipse at 50% 18%,rgba(255,255,255,.75),rgba(255,255,255,0) 62%),url(\"data:image/svg+xml,"+tile+"\");background-size:auto,120px 120px}"+
     "#isl-bg i{position:absolute;bottom:-40px;display:block;background:url(\"data:image/svg+xml,"+star+"\") center/contain no-repeat;opacity:0;will-change:transform,opacity;animation:islFly linear infinite}"+
     "@keyframes islFly{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:var(--o,.3)}85%{opacity:var(--o,.3)}100%{transform:translate3d(var(--dx,20px),-112vh,0) rotate(var(--r,90deg));opacity:0}}"+

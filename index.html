@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>طلاب الفرقة الأولى</title>
-<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#111111"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__ip=e;dispatchEvent(new Event("ip-ready"))});</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Geist:wght@400;500;600;700&display=swap">
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#f6f9f7"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__ip=e;dispatchEvent(new Event("ip-ready"))});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Geist:wght@400;500;600;700&display=swap">
 <style>
 :root{--canvas:#fff;--surface:#f6f6f6;--fg:#111;--muted:#5c5c5c;--accent2:#3d3d3d;--divider:#e2e2e2;--radius:16px;--green:#149343;
 --display:"Amiri","Cairo",serif;--body:"Geist","Cairo",system-ui,sans-serif}
@@ -327,6 +327,106 @@ footer.site{padding-bottom:120px}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:320px;height:60px;margin:28px auto 0;border:0;border-radius:999px;background:#fff;color:#2b2b2b;font:700 17px/1 "Cairo",var(--body),sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(70,55,20,.16),0 2px 6px rgba(70,55,20,.08);transition:transform .15s,box-shadow .15s}
 .gbtn:active{transform:scale(.97);box-shadow:0 4px 12px rgba(70,55,20,.14)}
 .gbtn svg{width:26px;height:26px;flex:none}
+
+/* ================= SKIN: شكل التطبيق (CSS فقط) ================= */
+:root{--g1:#1f8f55;--g2:#0e5f37;--ink:#14201a;--ink2:#5d6b64;--line:#e6ece8;--soft:#f1f5f3;--shadow:0 8px 24px rgba(20,60,40,.09),0 1px 3px rgba(20,60,40,.05);--ui:"Cairo","Geist",system-ui,sans-serif}
+
+#app .wrap{max-width:680px;padding:0 16px}
+/* الهيدر: بطاقة عائمة */
+#app header.site{background:linear-gradient(180deg,rgba(246,249,247,.97) 62%,rgba(246,249,247,0));border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:calc(10px + env(safe-area-inset-top,0px)) 0 8px}
+#app header.site .site-inner{max-width:648px;width:calc(100% - 32px);margin:0 auto;height:auto;min-height:66px;padding:9px 14px;gap:6px;background:#fff;border:1px solid rgba(20,60,40,.05);border-radius:22px;box-shadow:var(--shadow)}
+#app .brand{gap:11px}
+#app .brand img{width:46px;height:46px;border-radius:10px}
+#app .brand-name{font:800 18px/1.35 var(--ui);color:var(--ink)}
+#app .brand-sub{display:block;font:500 12px/1.4 var(--ui);color:var(--ink2)}
+#app header.site .icon-btn{width:40px;height:40px;border:0;border-radius:12px;background:transparent center/24px no-repeat;font-size:0;position:relative}
+#app header.site .icon-btn:hover{background-color:var(--soft)}
+#app header.site label.icon-btn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%231b2a22' stroke-width='1.9'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E")}
+#app header.site button.icon-btn:not(#installBtn){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%231b2a22' stroke-width='1.9'%3E%3Cpath d='M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z'/%3E%3Cpath d='M10 19a2 2 0 0 0 4 0'/%3E%3C/svg%3E")}
+#app header.site #installBtn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%231b2a22' stroke-width='1.9'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14'/%3E%3C/svg%3E")}
+/* الأقسام */
+#app section.block{padding:16px 0 28px;border-bottom:0}
+#app .sec-head{margin-bottom:16px}
+#app .sec-head h1,#app .sec-head h2{font:800 25px/1.45 var(--ui);color:var(--ink)}
+#app .sec-sub{font:500 14px/1.8 var(--ui);color:var(--ink2)}
+/* بطاقة الترحيب */
+#v-home #hello{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:14px;padding:20px 20px;background:#fff;border:1px solid rgba(20,60,40,.05);border-radius:26px;box-shadow:var(--shadow);font:800 22px/1.5 var(--ui);color:var(--ink);overflow:hidden;background-image:radial-gradient(120% 140% at 0% 100%,rgba(31,143,85,.08),transparent 55%)}
+#v-home #hello .hello-txt{display:flex;flex-direction:column;min-width:0;gap:2px}
+#v-home #hello .hello-txt small{font:500 15px/1.6 var(--ui);color:var(--ink2)}
+#v-home #hello .hello-txt small.hello-yr{font-size:13.5px;margin-top:4px}
+#v-home #hello .hello-name{font:800 22px/1.5 var(--ui);overflow-wrap:anywhere}
+#v-home #hello .av{width:clamp(96px,30vw,124px);height:clamp(96px,30vw,124px);flex:none;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 2px rgba(31,143,85,.35),0 10px 24px rgba(20,60,40,.2);font-size:44px}
+/* من نحن في الرئيسية */
+#v-home .home-about,#v-about .about{background:#fff;border:1px solid rgba(20,60,40,.05);border-radius:24px;box-shadow:var(--shadow);padding:18px 18px 6px}
+#v-home .home-about{margin-bottom:18px}
+#v-about .about{padding-bottom:18px}
+#app .about p,#app .about li,#app .note{font-family:var(--ui)}
+#app .about p{font-size:15.5px;line-height:2.05;color:#26332c}
+#app .about h2{font:800 20px/1.5 var(--ui)}
+#app .about li{background:var(--soft);border-color:transparent;border-radius:18px;font-size:15px}
+#app .about li b{font-size:16.5px}
+#app .note{background:var(--soft);border-color:transparent;border-radius:18px;font-size:15px}
+#app .logos img{border-color:var(--line);border-radius:20px}
+/* أزرار الرئيسية */
+#app .btn-dark,#app .btn-3d{background:linear-gradient(180deg,var(--g1),var(--g2));color:#fff;border:0;border-radius:999px;font-family:var(--ui);box-shadow:0 8px 16px rgba(14,95,55,.26),inset 0 1px 0 rgba(255,255,255,.3)}
+#app .btn-dark:hover,#app .btn.btn-3d:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 10px 18px rgba(14,95,55,.3),inset 0 1px 0 rgba(255,255,255,.3)}
+#app .btn-dark:active,#app .btn.btn-3d:active{transform:translateY(2px);box-shadow:0 2px 6px rgba(14,95,55,.3)}
+#app .btn-ghost{border-radius:999px;font-family:var(--ui)}
+#v-home .home-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:6px}
+#v-home .home-btns .btn{width:100%;height:auto!important;min-height:60px;padding:10px 14px!important;line-height:1.55!important;text-align:center;white-space:normal!important;margin:0;font-size:14.5px}
+#v-home .home-btns .btn:nth-child(2),#v-home .home-btns .btn:nth-child(3){background:linear-gradient(180deg,#36423b,#161e19);box-shadow:0 8px 16px rgba(10,20,15,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+#v-home .home-btns .btn:nth-child(2):hover,#v-home .home-btns .btn:nth-child(3):hover{box-shadow:0 10px 18px rgba(10,20,15,.32),inset 0 1px 0 rgba(255,255,255,.14)}
+/* تبويبات المحاضرات/المنشورات */
+.seg{display:flex;gap:6px;padding:6px;background:#e8eeea;border-radius:999px;margin:0 0 18px;box-shadow:inset 0 1px 3px rgba(20,60,40,.1)}
+.seg a{flex:1;text-align:center;padding:10px 8px;border-radius:999px;font:700 15px/1.4 var(--ui);color:#3d4a43}
+.seg a.on{background:#fff;color:var(--g2);box-shadow:0 2px 8px rgba(20,60,40,.14)}
+/* بطاقات المنشورات والمحاضرات */
+#app .post,#app .card{background:#fff;border:1px solid rgba(20,60,40,.05);border-radius:24px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+#app .post{display:flow-root}
+#app .post .post-date{display:flex;align-items:center;gap:7px;padding:4px 12px;border-radius:10px;background:var(--soft);color:var(--ink2);font:600 12.5px/1.7 var(--ui);margin-bottom:8px}
+#app .post .post-date::before{content:"";flex:none;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%235d6b64' stroke-width='1.7'%3E%3Crect x='4' y='5.5' width='16' height='14' rx='3'/%3E%3Cpath d='M8 3.5v4M16 3.5v4M4 10h16'/%3E%3C/svg%3E") center/contain no-repeat}
+#app .post .post-title{font:800 19px/1.6 var(--ui);color:var(--ink);margin:0 0 10px}
+#app .post .lec-title{font-size:19px}
+#v-lectures .post .post-date{display:inline-flex}
+#v-lectures .lec-video{border-radius:18px;border:0;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+#v-posts .post:has(a.dl)::before{content:"";float:right;width:76px;height:98px;margin:-2px 0 0 14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 108'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7b6f'/%3E%3Cstop offset='1' stop-color='%23e0352a'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='150%25'%3E%3CfeDropShadow dx='0' dy='5' stdDeviation='3.5' flood-color='%23b9251c' flood-opacity='.35'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M16 4h34l24 24v54a10 10 0 0 1-10 10H16A10 10 0 0 1 6 82V14A10 10 0 0 1 16 4z' fill='url(%23a)'/%3E%3Cpath d='M50 4l24 24H60a10 10 0 0 1-10-10z' fill='%23ffb9b1'/%3E%3Crect x='2' y='46' width='50' height='26' rx='8' fill='%23d82a20'/%3E%3Ctext x='27' y='65' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='18' fill='%23fff' text-anchor='middle'%3EPDF%3C/text%3E%3C/svg%3E") center/contain no-repeat}
+#v-posts .post>div[style*="margin-top"],#v-posts .post>div>div[style*="margin-top"]{clear:both;padding-top:16px;border-top:1px dashed var(--line)}
+#app .post a.btn{height:44px;padding:0 20px;border-radius:999px;background:linear-gradient(180deg,var(--g1),var(--g2));color:#fff;border:0;font:700 14.5px/1 var(--ui);gap:8px;box-shadow:0 8px 16px rgba(14,95,55,.28),inset 0 1px 0 rgba(255,255,255,.3)}
+#app .post a.btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 10px 18px rgba(14,95,55,.32),inset 0 1px 0 rgba(255,255,255,.3)}
+#app .post a.btn:active{transform:translateY(2px);box-shadow:0 2px 6px rgba(14,95,55,.3)}
+#app .post a.btn .pdf-ic{display:none}
+#app .post a.btn.dl::before{content:none}
+#app .post a.btn.dl::after{content:"";flex:none;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%23fff' stroke-width='2.2'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14'/%3E%3C/svg%3E") center/contain no-repeat}
+#app .post a.btn.go{background:#fff;color:var(--g2);border:1.5px solid #cfe5d8;box-shadow:0 2px 8px rgba(20,60,40,.08)}
+#app .post a.btn.go::before{color:var(--g1)}
+#app .forum-img .dl3d{background:linear-gradient(180deg,var(--g1),var(--g2));border-radius:999px;font-family:var(--ui);box-shadow:0 8px 16px rgba(14,95,55,.28),inset 0 1px 0 rgba(255,255,255,.3)}
+#app .forum-img img{border-radius:20px}
+/* المنتدى (لمسات خفيفة) */
+#app .comment .bubble{background:var(--soft);border-radius:20px}
+#app .composer textarea:focus,#app .field input:focus{outline-color:var(--g1)}
+/* القائمة الجانبية */
+#app .drawer{background:#fff;border-inline-end:0;border-radius:26px 0 0 26px;box-shadow:0 0 40px rgba(0,0,0,.2)}
+#app .drawer nav a{font-family:var(--ui);border-radius:14px}
+#app .drawer nav a.current{background:linear-gradient(180deg,var(--g1),var(--g2));color:#fff}
+#app .drawer-head{font-family:var(--ui);font-weight:800}
+/* نافذة التوجيه */
+.dl-card{border-radius:28px}.dl-tray{border-color:var(--g2)}.dl-text{font-family:var(--ui)}
+/* الإذاعة */
+.radio-card{border:0;border-radius:26px;background:rgba(255,255,255,.97);box-shadow:0 14px 34px rgba(20,60,40,.2),0 2px 6px rgba(20,60,40,.08);gap:12px}
+.radio-card::before{content:"";order:2;flex:none;width:64px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 30'%3E%3Cg fill='%231f8f55'%3E%3Crect x='2' y='11.0' width='3.4' height='8' rx='1.7' opacity='0.45'/%3E%3Crect x='8' y='8.0' width='3.4' height='14' rx='1.7' opacity='0.6'/%3E%3Crect x='14' y='4.0' width='3.4' height='22' rx='1.7' opacity='0.8'/%3E%3Crect x='20' y='1.0' width='3.4' height='28' rx='1.7' opacity='1'/%3E%3Crect x='26' y='6.0' width='3.4' height='18' rx='1.7' opacity='0.85'/%3E%3Crect x='32' y='2.0' width='3.4' height='26' rx='1.7' opacity='0.95'/%3E%3Crect x='38' y='9.0' width='3.4' height='12' rx='1.7' opacity='0.6'/%3E%3Crect x='44' y='5.0' width='3.4' height='20' rx='1.7' opacity='0.75'/%3E%3Crect x='50' y='10.5' width='3.4' height='9' rx='1.7' opacity='0.5'/%3E%3Crect x='56' y='7.5' width='3.4' height='15' rx='1.7' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.r-switch{order:3}
+.r-play{width:54px;height:54px;background:radial-gradient(circle at 35% 30%,#3cc37b,var(--g2));box-shadow:0 8px 16px rgba(14,95,55,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.r-title{font:800 18px/1.4 var(--ui)}
+.r-live{background:var(--g1);color:#fff}.r-live i{background:#fff}
+.r-tab{font-family:var(--ui)}.r-tab[aria-pressed=true]{background:var(--g2)}
+@media(max-width:520px){.radio-card::before{width:52px}}
+/* تسجيل الدخول: نفس الهيكلية والشعار الدوّار */
+.login{padding:20px}
+.login .lg-wrap{max-width:380px;padding:38px 24px 30px;background:#fff;border:1px solid rgba(20,60,40,.05);border-radius:32px;box-shadow:0 18px 50px rgba(20,60,40,.13)}
+.lg-ring.r1{border-color:rgba(31,143,85,.55)}.lg-ring.r2{border-color:rgba(14,95,55,.28)}
+.lg-title{font:800 26px/1.5 var(--ui);color:var(--ink)}
+.lg-sub{font-family:var(--ui);color:var(--ink2)}
+.gbtn{border:1px solid var(--line);font-family:var(--ui);box-shadow:0 10px 24px rgba(20,60,40,.12),0 2px 6px rgba(20,60,40,.06)}
 </style></head>
 <body data-mode="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="t1O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#046b45"/><stop offset="1" stop-color="#1fbf7a"/></linearGradient><linearGradient id="t1I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t2O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b0a24"/><stop offset="1" stop-color="#c2183f"/></linearGradient><linearGradient id="t2I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t3O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15120c"/><stop offset="1" stop-color="#3a3020"/></linearGradient><linearGradient id="t3I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#ffb800"/></linearGradient><linearGradient id="t4O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b12"/><stop offset="1" stop-color="#d9904a"/></linearGradient><linearGradient id="t4I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2c4"/><stop offset="1" stop-color="#f0b57a"/></linearGradient><linearGradient id="t5O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient><linearGradient id="t5I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fff0b3"/></linearGradient><linearGradient id="t6O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b1b9e"/><stop offset="1" stop-color="#9a5cff"/></linearGradient><linearGradient id="t6I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient></defs></svg>
 
@@ -365,7 +465,7 @@ footer.site{padding-bottom:120px}
 <div class="note">وهذا الموقع من تصميم طالب من الكلية ..<br>وهو ليس الموقع الرسمي للكلية انما مساحة طلابية ليجمع بين المهارات بين الطلاب وبعضهم البعض</div></div></div></section>
 
 <!-- المنشورات -->
-<section class="block" id="v-posts"><div class="wrap"><div class="sec-head"><h1>المنشورات</h1></div><div id="posts-posts">
+<section class="block" id="v-posts"><div class="wrap"><nav class="seg" aria-label="التبديل بين الأقسام"><a href="#posts" class="on">المنشورات والملخصات</a><a href="#lectures">المحاضرات</a></nav><div class="sec-head"><h1>المنشورات</h1></div><div id="posts-posts">
 <!-- ===== لإضافة منشور جديد: انسخ البطاقة التالية والصقها في أول القائمة وغيّر التاريخ والعنوان ورابط جوجل درايف =====
 <article class="post card"><div class="post-date">تاريخ الإضافة: ...</div><h3 class="post-title">عنوان المنشور</h3><a class="btn btn-sm dl" href="رابط جوجل درايف" target="_blank" rel="noopener">[أيقونة PDF SVG]تحميل الآن</a></article>
 -->
@@ -393,7 +493,7 @@ footer.site{padding-bottom:120px}
 </div><a class="btn btn-dark" href="#lectures">الذهاب إلى المحاضرات</a></div></section>
 
 <!-- المحاضرات -->
-<section class="block" id="v-lectures"><div class="wrap"><div class="sec-head"><h1>المحاضرات</h1><p class="sec-sub">ملفات المحاضرات والتسجيلات الصوتية المرفقة بالمنشورات.</p></div><div id="posts-lectures">
+<section class="block" id="v-lectures"><div class="wrap"><nav class="seg" aria-label="التبديل بين الأقسام"><a href="#posts">المنشورات والملخصات</a><a href="#lectures" class="on">المحاضرات</a></nav><div class="sec-head"><h1>المحاضرات</h1><p class="sec-sub">ملفات المحاضرات والتسجيلات الصوتية المرفقة بالمنشورات.</p></div><div id="posts-lectures">
 <!-- ===== لإضافة منشور جديد: انسخ البطاقة التالية والصقها في أول القائمة وغيّر التاريخ والعنوان ورابط جوجل درايف =====
 <article class="post card"><div class="post-date">تاريخ الإضافة: ...</div><h3 class="post-title">عنوان المنشور</h3><a class="btn btn-sm dl" href="رابط جوجل درايف" target="_blank" rel="noopener">[أيقونة PDF SVG]تحميل الآن</a></article>
 -->
@@ -706,7 +806,7 @@ onAuthStateChanged(auth,u=>{
     user=u;
     me=u.displayName||("طالب"+(u.phoneNumber?" …"+u.phoneNumber.slice(-3):""));
     const hl=$("hello");hl.textContent="";
-    if(u.displayName){hl.append(avOf(u.photoURL,u.displayName),el("span","","أهلًا، "+u.displayName))}else hl.textContent="أهلًا بطلاب الفرقة الأولى";
+    if(u.displayName){const t=el("span","hello-txt"),n=new Date(),a=n.getMonth()>=8?n.getFullYear():n.getFullYear()-1,ar=x=>x.toLocaleString("ar-EG",{useGrouping:false});t.append(el("small","","مرحباً بك،"),el("span","hello-name",u.displayName),el("small","hello-yr","العام الدراسي "+ar(a)+" - "+ar(a+1)));hl.append(t,avOf((u.photoURL||"").replace(/=s\d+(-c)?$/,"=s256-c"),u.displayName))}else hl.textContent="أهلًا بطلاب الفرقة الأولى";
     root.dataset.auth="in";
     route();
   }else{
@@ -977,7 +1077,7 @@ return`<div class="hc">${head}<div class="hc-pod">${pod}</div>${rows}${me}</div>
 if(app&&el)onAuthStateChanged(getAuth(app),async u=>{if(!u){el.innerHTML=`<div class="hc"><div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى الطلاب نقاطاً</p></div><p class="hc-empty">سجّل دخولك من <a href="/games.html" style="color:var(--fg);font-weight:700">صفحة الألعاب</a> لتشاهد لوحة الشرف.</p></div>`;return}
 try{const s=await getDocs(query(collection(getFirestore(app),"quiz_users"),orderBy("total","desc")));el.innerHTML=hcard(s.docs,u.uid,E);
 window.__vset=new Set(s.docs.filter(d=>d.data().verified).map(d=>d.id));dispatchEvent(new Event("vset"));
-if(window.__vset.has(u.uid)){const h=document.getElementById("hello"),sp=h&&h.lastElementChild;if(sp&&!h.querySelector(".vb"))sp.insertAdjacentHTML("beforeend",VB(18))}
+if(window.__vset.has(u.uid)){const h=document.getElementById("hello"),sp=h&&h.querySelector(".hello-name");if(sp&&!h.querySelector(".vb"))sp.insertAdjacentHTML("beforeend",VB(18))}
 if(!window.__vclk){window.__vclk=1;document.addEventListener("click",e=>{if(e.target.closest("a[data-vdone]"))e.preventDefault()},true)}
 document.querySelectorAll("a[href='/verify.html']").forEach(a=>{const t=[...a.childNodes].find(n=>n.nodeType===3);if(!t)return;if(!a.dataset.t)a.dataset.t=t.textContent;const v=window.__vset.has(u.uid);t.textContent=v?"تم توثيق حسابك":a.dataset.t;if(v){a.dataset.vdone="1";a.style.cursor="default"}else{delete a.dataset.vdone;a.style.cursor=""}});
 }catch(e){el.innerHTML=`<div class="hc"><p class="hc-empty">تعذّر تحميل لوحة الشرف.</p></div>`}});

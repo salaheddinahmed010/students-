@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الألعاب التفاعلية · طلاب الفرقة الأولى</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Geist:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Geist:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--canvas:#fff;--surface:#f6f6f6;--fg:#111;--muted:#5c5c5c;--divider:#e2e2e2;--radius:16px;--green:#149343;--red:#d93036;--gold:#d4a017;--display:"Amiri","Cairo",serif;--body:"Geist","Cairo",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -120,6 +120,33 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 .md-b{width:100%;max-width:380px;background:var(--canvas);border-radius:24px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 60px #0006;transform:translateY(24px) scale(.94);transition:transform .25s cubic-bezier(.2,.9,.3,1.2);border-top:5px solid var(--gold)}.md-o.on .md-b{transform:none}
 .md-i{display:flex;justify-content:center;margin-bottom:8px}.md-b h3{font-family:var(--display);font-size:23px;margin:0 0 6px}.md-b p{color:var(--muted);font-size:15px;line-height:1.9;margin:0}
 .md-a{display:flex;gap:10px;margin-top:18px}.md-a .btn{margin-top:0;flex:1}
+
+/* ================= SKIN: شكل التطبيق (CSS فقط) ================= */
+:root{--g1:#1f8f55;--g2:#0e5f37;--ink:#14201a;--ink2:#5d6b64;--line:#e6ece8;--soft:#f1f5f3;--shadow:0 8px 24px rgba(20,60,40,.09),0 1px 3px rgba(20,60,40,.05);--ui:"Cairo","Geist",system-ui,sans-serif}
+
+header{position:sticky;top:8px;max-width:608px;width:calc(100% - 32px);margin:10px auto 6px;padding:9px 14px;background:#fff;border:1px solid rgba(20,60,40,.05);border-radius:22px;box-shadow:var(--shadow)}
+header b{font:800 18px var(--ui);color:var(--ink)}
+.ib{width:40px;height:40px;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%231b2a22' stroke-width='1.9'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center/24px no-repeat;font-size:0;border-radius:12px}
+.ib:hover{background-color:var(--soft)}
+#dr{background:#fff;border-inline-end:0;border-radius:0 26px 26px 0;box-shadow:0 0 40px rgba(0,0,0,.2)}
+.mi{background:var(--soft);border-color:transparent;border-radius:16px;font-family:var(--ui)}
+.card{background:#fff;border:1px solid rgba(20,60,40,.05);border-radius:24px;box-shadow:var(--shadow);padding:18px}
+.card h2{font:800 22px var(--ui)}
+.big{font-family:var(--ui);font-weight:800;color:var(--g2)}
+.muted{font-family:var(--ui)}
+.grid .g{border-radius:24px;font-family:var(--ui);background:linear-gradient(180deg,var(--g1),var(--g2));box-shadow:0 8px 16px rgba(14,95,55,.28),inset 0 1px 0 rgba(255,255,255,.3)}
+.grid .g:nth-child(4n+2),.grid .g:nth-child(4n+3){background:linear-gradient(180deg,#36423b,#161e19);box-shadow:0 8px 16px rgba(10,20,15,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+.grid .g:active{transform:translateY(3px);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.grid .g.lk{background:linear-gradient(180deg,#a3aea8,#808c86);box-shadow:0 6px 12px rgba(20,40,30,.18)}
+.g b{font-family:var(--ui);font-weight:800}
+.btn{border-radius:999px;font-family:var(--ui);background:linear-gradient(180deg,var(--g1),var(--g2));color:#fff;box-shadow:0 8px 16px rgba(14,95,55,.26),inset 0 1px 0 rgba(255,255,255,.3)}
+.o{border-radius:18px;border-color:var(--line);font-family:var(--ui);box-shadow:0 2px 8px rgba(20,60,40,.05)}
+.o.ok{border-color:#149343}.o.bad{border-color:#d93036}
+.q{font-family:var(--ui);font-weight:700}
+.bar{background:#e4ebe7}.bar i{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.md-b{border-radius:28px;border-top-color:var(--g1)}
+.md-b h3{font-family:var(--ui);font-weight:800}
+.sd.td{color:var(--ink)}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="t1O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#046b45"/><stop offset="1" stop-color="#1fbf7a"/></linearGradient><linearGradient id="t1I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t2O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b0a24"/><stop offset="1" stop-color="#c2183f"/></linearGradient><linearGradient id="t2I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t3O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15120c"/><stop offset="1" stop-color="#3a3020"/></linearGradient><linearGradient id="t3I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#ffb800"/></linearGradient><linearGradient id="t4O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b12"/><stop offset="1" stop-color="#d9904a"/></linearGradient><linearGradient id="t4I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2c4"/><stop offset="1" stop-color="#f0b57a"/></linearGradient><linearGradient id="t5O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient><linearGradient id="t5I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fff0b3"/></linearGradient><linearGradient id="t6O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b1b9e"/><stop offset="1" stop-color="#9a5cff"/></linearGradient><linearGradient id="t6I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient></defs></svg>
