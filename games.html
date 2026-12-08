@@ -127,7 +127,6 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 <div id="sc"></div>
 <aside id="dr"><b style="font-family:var(--display);font-size:19px">القائمة</b>
 <a class="mi" href="/">الرئيسية</a>
-<a class="mi" href="/exam.html">الذهاب إلى صفحة الاختبار</a>
 <button class="mi" id="lo" hidden>تسجيل الخروج</button></aside>
 <main id="v"><p class="muted" style="text-align:center;margin-top:60px">جارٍ التحميل…</p></main>
 <div id="toast"></div>
@@ -141,7 +140,7 @@ const auth=getAuth(app),db=getFirestore(app);auth.languageCode="ar";
 const SUBJ={fiqh:"الفقه",hadith:"علوم الحديث",quran:"القرآن والتفسير",logic:"المنطق",tarikh:"تاريخ السنة",osol:"أصول الدعوة",nahw:"النحو والصرف",nuzum:"نظم إسلامية",qurankarim:"القرآن الكريم",tawhid:"التوحيد"};
 const ROUND=15,SECS=25,V=document.getElementById("v"),$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const nrm=s=>String(s||"").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").trim().replace(/^سور[ةه]\s+/,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,"");
+const nrm=s=>String(s||"").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").trim().replace(/^سور[ةه]\s+/,"").split(/\s+/).map(w=>w==="لله"?"له":w.length>2&&w.startsWith("ال")?w.slice(2):w).join("").replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,"");
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n|0;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const pu=s=>/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(s||"")?s:"";
@@ -162,13 +161,21 @@ if(k===0)me=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].t
 else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;
 return`<div class="hc">${head}<div class="hc-pod">${pod}</div>${rows}${me}</div>`};
 // اختيار أسئلة عشوائية بدون تكرار: يُفضَّل ما لم يظهر للطالب بعد، ثم تبدأ دورة جديدة عند استنفاد البنك
-const hid=q=>{let h=5381;for(const c of q[0])h=((h*33)^c.charCodeAt(0))>>>0;return h};
-function pick(s,n=ROUND,k=s){const pool=Q[k],K="seen_"+k;let seen;try{seen=new Set(JSON.parse(localStorage.getItem(K)||"[]"))}catch(e){seen=new Set()}
-let fresh=pool.filter(q=>!seen.has(hid(q))),chosen;
-if(fresh.length>=n)chosen=shuf(fresh).slice(0,n);
-else{const old=shuf(pool.filter(q=>seen.has(hid(q)))).slice(0,n-fresh.length);chosen=shuf([...fresh,...old]);seen=new Set()}
-chosen.forEach(q=>seen.add(hid(q)));try{localStorage.setItem(K,JSON.stringify([...seen]))}catch(e){}
-return chosen}
+const hid=q=>{let h=5381;for(const c of (q.e||0)+"|"+q[0])h=((h*33)^c.charCodeAt(0))>>>0;return h};
+const hist=s=>{try{return JSON.parse(localStorage.getItem("h5_"+s)||"[]").slice(-5)}catch(e){return[]}};
+const saveH=(s,qs)=>{try{localStorage.setItem("h5_"+s,JSON.stringify([...hist(s),qs.map(hid)].slice(-5)))}catch(e){}};
+function build(s,mode){const age=new Map();hist(s).forEach((r,i)=>r.forEach(h=>age.set(h,i)));
+const take=(k,n,e,skip)=>{const P=Q[k]||[];if(e)P.forEach(q=>q.e=e);const pool=P.filter(q=>!skip.has(hid(q))),fr=pool.filter(q=>!age.has(hid(q))),ol=pool.filter(q=>age.has(hid(q))).sort((a,b)=>age.get(hid(a))-age.get(hid(b))),c=[...shuf(fr),...ol].slice(0,n);if(e)c.forEach(q=>q.e=e);return c};
+const plan=mode==="mcq"?[[s,ROUND,0]]:mode==="essay"?[[s+"_essay",ROUND,1]]:mode==="fix"?[[s+"_fix",ROUND,2]]:[[s,6,0],[s+"_essay",5,1],[s+"_fix",4,2]];
+const used=new Set();let qs=[];for(const[k,n,e]of plan){const c=take(k,n,e,used);c.forEach(q=>used.add(hid(q)));qs.push(...c)}
+if(mode==="auto"&&qs.length<ROUND)qs.push(...take(s,ROUND-qs.length,0,used));
+return shuf(qs)}
+const modePick=()=>new Promise(res=>{const o=document.createElement("div");o.className="md-o";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+const M=[["mcq","اختيار من متعدد"],["essay","مقالي ✍️"],["fix","صوّب ما تحته خط ✏️"],["auto","تلقائي (6 اختيار + 5 مقالي + 4 تصويب)"]];
+o.innerHTML=`<div class="md-b"><h3>اختر نوع الأسئلة</h3><p style="margin-bottom:14px">اختر نوع جولة اليوم قبل أن تبدأ</p>${M.map(m=>`<button class="o" data-m="${m[0]}" style="text-align:center">${m[1]}</button>`).join("")}<div class="md-a"><button class="btn" id="md-no" style="background:var(--divider);color:var(--fg)">إلغاء</button></div></div>`;
+document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("on"));
+const end=v=>{o.classList.remove("on");setTimeout(()=>o.remove(),220);res(v)};
+o.querySelectorAll("button.o").forEach(b=>b.onclick=()=>end(b.dataset.m));o.querySelector("#md-no").onclick=()=>end(null);o.onclick=e=>{if(e.target===o)end(null)}});
 const day=()=>+new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo"}).format(new Date()).replaceAll("-","");
 const left=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,+x.value]));const s=86400-(p.hour*3600+p.minute*60+p.second);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":")};
 const toast=(t,e)=>{const x=$("toast");x.textContent=t;x.className="on"+(e?" e":"");setTimeout(()=>x.className="",e?6000:1800)};
@@ -217,21 +224,21 @@ const ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))))
 let rank="";try{const c=await getCountFromServer(query(collection(db,"quiz_users"),where("total",">",me.total)));const r=c.data().count+1;rank=r===1&&me.total>0?"🏆 أنت في المركز الأول!":"ترتيبك: "+r}catch(e){}
 V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted profile-welcome">${avh(u.photoURL,me.name,esc)}<span>أهلاً ${esc(me.name)}${me.verified?VB(18):""}</span></p><div class="big">${me.total}</div><p class="muted">مجموع نقاطك · ${rank}</p></div>
 ${streakCard()}
-<a class="btn" href="/exam.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin:0 0 14px;height:auto;min-height:48px;padding:12px 20px;line-height:1.7;text-align:center;white-space:normal">الذهاب إلى صفحة الاختبار والحصول على شهادة تقدير وعلامة توثيق</a>
 ${wl>0?'<p class="warn" id="wn">⚠️ الأسئلة بتفتح مرة واحدة كل 24 ساعة</p>':""}
 <div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
 <div id="lb" style="margin-top:22px"></div>`;
-V.querySelectorAll(".g:not(.lk)").forEach(b=>b.onclick=()=>start(b.dataset.s));
+V.querySelectorAll(".g:not(.lk)").forEach(b=>b.onclick=async()=>{const m=await modePick();if(m)start(b.dataset.s,m)});
 cd=setInterval(()=>{V.querySelectorAll(".cd").forEach(e=>e.textContent=left());if(left()==="00:00:00")home()},1000);board($("lb"));if(wl>0)setTimeout(()=>{const w=$("wn");if(w)w.remove()},wl)}
-async function start(s){
+async function start(s,mode){
 if((await getDoc(lref(s))).exists())return home();
+if(!build(s,mode).length){toast("لا توجد أسئلة من هذا النوع حالياً",1);return home()}
 const D=day();
 try{await setDoc(lref(s,D),{uid:u.uid,subject:s,day:D,n:0,at:serverTimestamp()})}catch(e){toast("تعذّر بدء الجولة: "+(e.code||e.message||"خطأ"),1);return home()}
 streakBump().catch(()=>{});
-const qs=s==="qurankarim"?pick(s,ROUND-1):pick(s);if(s==="qurankarim"){const e=pick(s,1,"qurankarim_essay")[0];e.e=1;qs.splice(rnd(qs.length+1),0,e)}let i=0,ok=0;
+const qs=build(s,mode);saveH(s,qs);let i=0,ok=0;
 const next=()=>{if(i>=qs.length){clearInterval(tick);V.innerHTML=`<div class="card" style="text-align:center"><h2>انتهت الجولة</h2><div class="big">${ok} / ${qs.length}</div><p class="muted">أحسنت! عاود غداً بإذن الله</p><button class="btn" id="bk">العودة</button></div>`;$("bk").onclick=home;return}
-const ES=!!qs[i].e,[q,...ops]=qs[i],right=ops[0],opts=ES?[]:shuf(ops);let t=ES?60:SECS,done=false;
-V.innerHTML=`<p class="muted">${SUBJ[s]} · سؤال ${i+1} من ${qs.length}${ES?" · سؤال مقالي ✍️":""}</p><div class="bar"><i id="br" style="width:100%"></i></div><p class="muted" id="tm" style="text-align:end">${t}</p><div class="q">${esc(q)}</div>${ES?`<input id="ei" class="o" type="text" dir="rtl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب إجابتك هنا" style="cursor:text"><div id="ea"></div><button class="btn" id="eb">تأكيد الإجابة</button>`:opts.map(o=>`<button class="o">${esc(o)}</button>`).join("")}`;
+const ES=!!qs[i].e,FX=qs[i].e===2,[q,...ops]=qs[i],right=ops[0],opts=ES?[]:shuf(ops);let t=ES?60:SECS,done=false;
+V.innerHTML=`<p class="muted">${SUBJ[s]} · سؤال ${i+1} من ${qs.length}${FX?" · صوّب ما تحته خط ✏️":ES?" · سؤال مقالي ✍️":""}</p><div class="bar"><i id="br" style="width:100%"></i></div><p class="muted" id="tm" style="text-align:end">${t}</p><div class="q">${FX?esc(q).replace(/\{\{(.*?)\}\}/g,"<u>$1</u>"):esc(q)}</div>${ES?`<input id="ei" class="o" type="text" dir="rtl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${FX?"اكتب التصويب هنا":"اكتب إجابتك هنا"}" style="cursor:text"><div id="ea"></div><button class="btn" id="eb">تأكيد الإجابة</button>`:opts.map(o=>`<button class="o">${esc(o)}</button>`).join("")}`;
 const bs=[...V.querySelectorAll("button.o")],fin=async pick=>{if(done)return;done=true;clearInterval(tick);
 if(ES)pick=$("ei").value;
 const good=ES?ops.some(a=>nrm(a)===nrm(pick)):pick===right;
