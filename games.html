@@ -212,11 +212,11 @@ const VB=(z=15)=>`<svg class="vb" viewBox="0 0 24 24" width="${z}" height="${z}"
 const BADGE=x=>`<span class="stk-b">${FLAME(15,x.st)}${x.st}</span>`;
 const effStreak=(x,mine)=>{if(mine)return streakState().n;const T=day(),d=+x.streakDay||0;return d===T||d===shift(T,-1)?(+x.streak||0):0};
 const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),photo:x.photo||(d.id===uid?(u&&u.photoURL):""),total:+x.total||0,st:effStreak(x,d.id===uid),v:!!x.verified}});
-const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>ترتيب جميع الطلاب في مجموع النقاط</p></div>`;
+const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى 10 طلاب في مجموع النقاط</p></div>`;
 if(!R.length)return`<div class="hc">${head}<p class="hc-empty">لا توجد نتائج بعد — كن أول المتصدرين!</p></div>`;
 const you=x=>x.id===uid?" (أنت)":"";
 const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}${avh(x.photo,x.name,E)}<div class="hc-pn">${E(x.name)}${you(x)} ${x.v?VB(15):""}${BADGE(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
-const rows=R.slice(3).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span>${E(x.name)}${you(x)}</span>${x.v?VB(15):""}${BADGE({st:x.st})}</span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
+const rows=R.slice(3,10).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span>${E(x.name)}${you(x)}</span>${x.v?VB(15):""}${BADGE({st:x.st})}</span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
 const k=R.findIndex(x=>x.id===uid);let me="";
 if(k===0)me=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].total}</b> نقطة — حافظ على مركزك!</div>`;
 else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;
