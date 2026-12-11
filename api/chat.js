@@ -37,25 +37,75 @@ ${content}
 ===== نهاية المحتوى =====`;
 }
 
-async function post(url, headers, body, ms) {
+async function call(method, url, headers, body, ms) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ms);
   try {
     const r = await fetch(url, {
-      method: 'POST',
+      method,
       headers: { 'Content-Type': 'application/json', ...headers },
-      body: JSON.stringify(body),
+      body: body ? JSON.stringify(body) : undefined,
       signal: ctl.signal,
     });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+    if (!r.ok) {
+      let txt = ''; try { txt = (await r.text()).replace(/\s+/g, ' ').slice(0, 180); } catch {}
+      throw new Error('HTTP ' + r.status + ' ' + txt);
+    }
     return await r.json();
   } finally { clearTimeout(t); }
 }
+const post = (url, headers, body, ms) => call('POST', url, headers, body, ms);
 
-function buildChain(sys, msgs) {
+// اكتشاف الموديلات المتاحة فعلاً من كل مزود (عشان لو اسم موديل اتغير أو اتشال)، مع قائمة ثابتة احتياطية
+const cache = {};
+async function discover(key, fn, fallback) {
+  const c = cache[key];
+  if (c && Date.now() - c.t < 6 * 3600000) return c.list;
+  let list = fallback;
+  try { const l = await fn(); if (l && l.length) list = l; } catch (e) { console.error('discover failed:', key, e && e.message); }
+  cache[key] = { t: Date.now(), list };
+  return list;
+}
+const uniq = a => [...new Set(a)];
+const ver = n => parseFloat((n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1]);
+
+async function geminiList(key) {
+  return discover('gemini', async () => {
+    const d = await call('GET', 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { 'x-goog-api-key': key }, null, 6000);
+    const avail = (d.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map(m => m.name.replace('models/', ''))
+      .filter(n => /^gemini-\d+(\.\d+)?-flash(-lite)?(-preview[\w-]*)?$/.test(n) && !/image|tts|audio|live|thinking|exp/.test(n));
+    const rank = n => -ver(n) * 10 + (n.includes('lite') ? 1 : 0) + (n.includes('preview') ? 3 : 0);
+    avail.sort((x, y) => rank(x) - rank(y));
+    return uniq([...GEMINI_MODELS.filter(m => avail.includes(m)), ...avail]).slice(0, 4);
+  }, GEMINI_MODELS);
+}
+async function grokList(key) {
+  return discover('grok', async () => {
+    const d = await call('GET', 'https://api.x.ai/v1/models', { Authorization: 'Bearer ' + key }, null, 6000);
+    const avail = (d.data || []).map(m => m.id).filter(n => /^grok-/.test(n) && !/image|imagine|video|vision|embed/.test(n));
+    const pref = n => (/fast|mini/.test(n) ? 0 : 1);
+    avail.sort((x, y) => pref(x) - pref(y));
+    return uniq([...GROK_MODELS.filter(m => avail.includes(m)), ...avail]).slice(0, 3);
+  }, GROK_MODELS);
+}
+async function orList(key) {
+  return discover('or', async () => {
+    const d = await call('GET', 'https://openrouter.ai/api/v1/models', { Authorization: 'Bearer ' + key }, null, 6000);
+    const avail = (d.data || []).filter(m => m.pricing && +m.pricing.prompt === 0 && +m.pricing.completion === 0
+      && /->\s*text$/.test((m.architecture && m.architecture.modality) || '') && (m.context_length || 0) >= 16000
+      && !/image|audio|vision|embed/.test(m.id));
+    avail.sort((x, y) => (y.context_length || 0) - (x.context_length || 0));
+    const ids = avail.map(m => m.id);
+    return uniq([...OPENROUTER_MODELS.filter(m => ids.includes(m)), ...ids]).slice(0, 4);
+  }, OPENROUTER_MODELS);
+}
+
+async function buildChain(sys, msgs) {
   const chain = [];
   const gk = process.env.GEMINI_API_KEY;
-  if (gk) for (const m of GEMINI_MODELS) chain.push({
+  if (gk) for (const m of await geminiList(gk)) chain.push({
     name: 'gemini:' + m,
     run: async () => {
       const gen = { temperature: 0.1, maxOutputTokens: 700 };
@@ -72,7 +122,6 @@ function buildChain(sys, msgs) {
     },
   });
   const compat = (label, url, key, models) => {
-    if (!key) return;
     for (const m of models) chain.push({
       name: label + ':' + m,
       run: async () => {
@@ -84,8 +133,9 @@ function buildChain(sys, msgs) {
       },
     });
   };
-  compat('grok', 'https://api.x.ai/v1/chat/completions', process.env.XAI_API_KEY, GROK_MODELS);
-  compat('openrouter', 'https://openrouter.ai/api/v1/chat/completions', process.env.OPENROUTER_API_KEY, OPENROUTER_MODELS);
+  const xk = process.env.XAI_API_KEY, ok = process.env.OPENROUTER_API_KEY;
+  if (xk) compat('grok', 'https://api.x.ai/v1/chat/completions', xk, await grokList(xk));
+  if (ok) compat('openrouter', 'https://openrouter.ai/api/v1/chat/completions', ok, await orList(ok));
   return chain;
 }
 
@@ -109,7 +159,7 @@ module.exports = async (req, res) => {
   while (hist.length && hist[0].role !== 'user') hist.shift();
   const msgs = [...hist, { role: 'user', content: message }];
 
-  const chain = buildChain(systemPrompt(content), msgs);
+  const chain = await buildChain(systemPrompt(content), msgs);
   const start = Date.now();
   for (const p of chain) {
     if (Date.now() - start > DEADLINE_MS) break;
