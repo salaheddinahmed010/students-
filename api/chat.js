@@ -1,17 +1,21 @@
-// api/chat.js — مساعد الفرقة الأولى (Gemini → Grok → OpenRouter)
+// api/chat.js — مساعد الفرقة الأولى (Gemini → Groq → OpenRouter)
 // المفاتيح بتتقرا من Environment Variables في Vercel بس.
 
 const REFUSAL = 'آسف يا صديقي، أنا متخصص بس في الإجابة عن موقع الفرقة الأولى: الملخصات، وجداول الامتحانات، وآخر المنشورات. اسألني في أي حاجة منهم وأنا تحت أمرك 😊';
 const BUSY = 'الذكاء الاصطناعي مشغول حاليًا، عاود مرة أخرى في وقت لاحق.';
 
-const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-const GROK_MODELS = ['grok-4-fast-non-reasoning', 'grok-3-mini'];
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
+const GEMINI_ALIASES = ['gemini-flash-lite-latest', 'gemini-flash-latest']; // أسماء ثابتة بتتحدّث تلقائياً من جوجل
+const GROQ_MODELS = ['llama-3.3-70b-versatile', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
 const OPENROUTER_MODELS = ['meta-llama/llama-3.3-70b-instruct:free', 'google/gemma-3-27b-it:free', 'openai/gpt-oss-20b:free'];
 
-const TIMEOUT_MS = 8000;      // مهلة كل محاولة
+const TIMEOUT_MS = 10000;      // مهلة كل محاولة
 const DEADLINE_MS = 50000;    // أقصى وقت إجمالي
 const MAX_CONTENT = 14000;    // أقصى حجم لمحتوى الصفحة
 const PER_MIN = 10, PER_HOUR = 80;
+
+const dead = new Map(); // موديلات رجعت 404 → نتخطاها 6 ساعات
+const isDead = n => { const t = dead.get(n); return t && Date.now() - t < 6 * 3600000; };
 
 const hits = new Map(); // تحديد معدل بسيط لكل IP (best-effort)
 function limited(ip) {
@@ -76,19 +80,18 @@ async function geminiList(key) {
       .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
       .map(m => m.name.replace('models/', ''))
       .filter(n => /^gemini-\d+(\.\d+)?-flash(-lite)?(-preview[\w-]*)?$/.test(n) && !/image|tts|audio|live|thinking|exp/.test(n));
-    const rank = n => -ver(n) * 10 + (n.includes('lite') ? 1 : 0) + (n.includes('preview') ? 3 : 0);
+    const rank = n => (n.includes('lite') ? 0 : 50) + (n.includes('preview') ? 100 : 0) - ver(n);
     avail.sort((x, y) => rank(x) - rank(y));
-    return uniq([...GEMINI_MODELS.filter(m => avail.includes(m)), ...avail]).slice(0, 4);
-  }, GEMINI_MODELS);
+    return uniq([...GEMINI_MODELS.filter(m => avail.includes(m)), ...avail]).slice(0, 4).concat(GEMINI_ALIASES);
+  }, GEMINI_MODELS.concat(GEMINI_ALIASES));
 }
-async function grokList(key) {
-  return discover('grok', async () => {
-    const d = await call('GET', 'https://api.x.ai/v1/models', { Authorization: 'Bearer ' + key }, null, 6000);
-    const avail = (d.data || []).map(m => m.id).filter(n => /^grok-/.test(n) && !/image|imagine|video|vision|embed/.test(n));
-    const pref = n => (/fast|mini/.test(n) ? 0 : 1);
-    avail.sort((x, y) => pref(x) - pref(y));
-    return uniq([...GROK_MODELS.filter(m => avail.includes(m)), ...avail]).slice(0, 3);
-  }, GROK_MODELS);
+async function groqList(key) {
+  return discover('groq', async () => {
+    const d = await call('GET', 'https://api.groq.com/openai/v1/models', { Authorization: 'Bearer ' + key }, null, 6000);
+    const avail = (d.data || []).filter(m => m.active !== false).map(m => m.id)
+      .filter(n => !/whisper|guard|tts|orpheus|playai|safeguard|embed|distil/.test(n));
+    return uniq([...GROQ_MODELS.filter(m => avail.includes(m)), ...avail]).slice(0, 3);
+  }, GROQ_MODELS);
 }
 async function orList(key) {
   return discover('or', async () => {
@@ -105,24 +108,28 @@ async function orList(key) {
 async function buildChain(sys, msgs) {
   const chain = [];
   const gk = process.env.GEMINI_API_KEY;
-  if (gk) for (const m of await geminiList(gk)) chain.push({
+  if (gk) for (const m of (await geminiList(gk)).filter(m => !isDead('gemini:' + m))) chain.push({
     name: 'gemini:' + m,
     run: async () => {
-      const gen = { temperature: 0.1, maxOutputTokens: 700 };
-      if (m === 'gemini-2.5-flash') gen.thinkingConfig = { thinkingBudget: 0 };
-      const d = await post(
-        `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,
-        { 'x-goog-api-key': gk },
-        {
-          system_instruction: { parts: [{ text: sys }] },
-          contents: msgs.map(x => ({ role: x.role === 'assistant' ? 'model' : 'user', parts: [{ text: x.content }] })),
-          generationConfig: gen,
-        }, TIMEOUT_MS);
+      const go = withThink => {
+        const gen = { temperature: 0.1, maxOutputTokens: 700 };
+        if (withThink) gen.thinkingConfig = /^gemini-2\.5/.test(m) ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' };
+        return post(
+          `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,
+          { 'x-goog-api-key': gk },
+          {
+            system_instruction: { parts: [{ text: sys }] },
+            contents: msgs.map(x => ({ role: x.role === 'assistant' ? 'model' : 'user', parts: [{ text: x.content }] })),
+            generationConfig: gen,
+          }, TIMEOUT_MS);
+      };
+      let d;
+      try { d = await go(true); } catch (e) { if (/HTTP 400/.test(e.message)) d = await go(false); else throw e; }
       return ((d.candidates?.[0]?.content?.parts) || []).map(p => p.text || '').join('');
     },
   });
   const compat = (label, url, key, models) => {
-    for (const m of models) chain.push({
+    for (const m of models.filter(m => !isDead(label + ':' + m))) chain.push({
       name: label + ':' + m,
       run: async () => {
         const d = await post(url, { Authorization: 'Bearer ' + key }, {
@@ -133,8 +140,11 @@ async function buildChain(sys, msgs) {
       },
     });
   };
-  const xk = process.env.XAI_API_KEY, ok = process.env.OPENROUTER_API_KEY;
-  if (xk) compat('grok', 'https://api.x.ai/v1/chat/completions', xk, await grokList(xk));
+  // Groq: المفتاح من GROQ_API_KEY (أو XAI_API_KEY لو كان مفتاح Groq اللي بيبدأ بـ gsk_)
+  const xv = process.env.XAI_API_KEY || '';
+  const gq = process.env.GROQ_API_KEY || (/^gsk_/.test(xv) ? xv : '');
+  const ok = process.env.OPENROUTER_API_KEY;
+  if (gq) compat('groq', 'https://api.groq.com/openai/v1/chat/completions', gq, await groqList(gq));
   if (ok) compat('openrouter', 'https://openrouter.ai/api/v1/chat/completions', ok, await orList(ok));
   return chain;
 }
@@ -168,6 +178,7 @@ module.exports = async (req, res) => {
       if (text) return res.status(200).json({ reply: text });
     } catch (e) {
       console.error('provider failed:', p.name, e && e.message);
+      if (/HTTP 404/.test(e && e.message)) dead.set(p.name, Date.now());
     }
   }
   return res.status(503).json({ reply: BUSY });
