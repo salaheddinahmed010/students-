@@ -205,7 +205,7 @@
       dbg = localStorage.getItem('aiDebug') === '1';
     } catch (e) {}
     // حصة يومية: 30 رسالة لكل مستخدم في اليوم (بتتحسب من الصفحة نفسها)
-    var LIMIT = 30, LIMIT_MSG = 'عاود غدًا، لقد استهلكت حصتك من الذكاء الاصطناعي.';
+    var LIMIT = 15, LIMIT_MSG = 'عاود غدًا، لقد استهلكت حصتك من الذكاء الاصطناعي.';
     var uidP = null;
     function getUid() {
       if (uidP) return uidP;
