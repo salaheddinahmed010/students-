@@ -19,6 +19,7 @@
 .chat.on{clip-path:circle(150% at var(--ox,8%) var(--oy,92%));visibility:visible;transition:clip-path .55s cubic-bezier(.2,.8,.2,1)}
 .top{display:flex;align-items:center;gap:10px;padding:10px 14px;flex:none}
 .top b{flex:1;font-size:17px;font-weight:800}
+.top small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.4}
 .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 .lg{perspective:700px;flex:none;display:grid;place-items:center}
 .lg img,.lg svg{width:100%;height:100%;object-fit:contain;animation:sw 6s ease-in-out infinite;transform-style:preserve-3d;filter:drop-shadow(0 14px 14px rgba(14,95,55,.35))}
@@ -54,7 +55,7 @@
     root.innerHTML = '<style>' + CSS + '</style>' +
       '<div id="dock"><span class="tip" id="tip">اسأل مساعد الفرقة الأولى</span><button class="fab" id="fab" aria-label="فتح مساعد الفرقة الأولى"><span class="ai">AI</span></button></div>' +
       '<section class="chat" id="chat" role="dialog" aria-label="مساعد الفرقة الأولى">' +
-      '<div class="top"><div class="lg" style="width:36px;height:36px">' + LOGO + '</div><b>مساعد الفرقة الأولى</b><button class="x" id="x" aria-label="إغلاق">×</button></div>' +
+      '<div class="top"><div class="lg" style="width:36px;height:36px">' + LOGO + '</div><b>مساعد الفرقة الأولى<small id="q"></small></b><button class="x" id="x" aria-label="إغلاق">×</button></div>' +
       '<div class="body" id="body"><div class="hero" id="hero"><div class="lg">' + LOGO + '</div><h2>أهلاً بيك يا بطل</h2><p>اسألني عن الملخصات والجداول وآخر المنشورات في الموقع.</p>' +
       '<div class="chips"><button>فين ملخص الفقه؟</button><button>امتى الامتحانات؟</button><button>في ايه جديد؟</button></div></div></div>' +
       '<form class="bar" id="f"><input id="in" maxlength="500" placeholder="اكتب سؤالك هنا" autocomplete="off"><button class="send" id="s" aria-label="إرسال">➤</button></form></section>';
@@ -65,6 +66,20 @@
     var $ = function (id) { return root.getElementById(id); };
     var dock = $('dock'), tip = $('tip'), fab = $('fab'), chat = $('chat'), body = $('body'), inp = $('in'), sendBtn = $('s');
 
+    // يظهر بعد تسجيل الدخول بس
+    function loggedIn() {
+      var d = document.documentElement.dataset.auth;
+      if (d) return d === 'in';
+      var lo = document.getElementById('lo');
+      return lo ? !lo.hidden : true;
+    }
+    var shown = null;
+    function vis() {
+      var ok = loggedIn();
+      if (ok === shown) return; shown = ok;
+      dock.style.display = ok ? '' : 'none';
+      if (!ok && chat.classList.contains('on')) close();
+    }
     // الثيم
     var mq = matchMedia('(prefers-color-scheme: dark)');
     function theme() {
@@ -122,7 +137,7 @@
       chat.style.setProperty('--oy', (b.top + S / 2) / innerHeight * 100 + '%');
       fit(); tip.style.display = 'none'; dock.style.visibility = 'hidden';
       prevOv = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
-      chat.classList.add('on');
+      chat.classList.add('on'); showQuota();
       setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 600);
     }
     function close() {
@@ -131,25 +146,44 @@
     }
     fab.addEventListener('click', function () { if (moved) { moved = false; return; } open(); });
     $('x').addEventListener('click', close);
+    dock.style.display = 'none'; vis(); setInterval(vis, 400);
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && chat.classList.contains('on')) close(); });
 
     // محتوى الصفحة (يتسحب تلقائياً من الكروت)
+    function clean(t) { return (t || '').replace(/[ \t\u00a0]+/g, ' ').replace(/\s*\n\s*/g, ' ').trim(); }
+    function shortUrl(h) { return /^https:\/\/(docs|drive)\.google\.com\//.test(h) ? h.split('?')[0] : h; }
     function collect() {
-      var src = document.getElementById('app') || document.body;
-      var c = src.cloneNode(true);
-      c.querySelectorAll('script,style,svg,noscript,template,iframe,video,img,input,textarea,select,#ai-chat-host').forEach(function (n) { n.remove(); });
-      c.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,tr,br,section,article,a,button,span.post-date').forEach(function (n) { n.appendChild(document.createTextNode('\n')); });
-      c.querySelectorAll('td,th').forEach(function (n) { n.appendChild(document.createTextNode(' | ')); });
-      var txt = (c.textContent || '').replace(/[ \t\u00a0]+/g, ' ').replace(/\s*\n\s*/g, '\n').replace(/\n{2,}/g, '\n').trim();
-      var seen = {}, links = [];
-      src.querySelectorAll('a[href]').forEach(function (a) {
-        var h = a.href;
-        if (!/^https?:/i.test(h) || h.length > 300 || seen[h]) return;
-        seen[h] = 1;
-        var t = (a.textContent || a.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
-        links.push((t || 'رابط') + ' : ' + h);
+      var cards = [], used = [];
+      document.querySelectorAll('article, .post, .card').forEach(function (el) {
+        if (el.closest('#login,#ai-chat-host') || used.some(function (u) { return u.contains(el); })) return;
+        used.push(el);
+        var sec = el.closest('section[id^="v-"]'), sh = sec && sec.querySelector('h1,h2');
+        var links = [], seen = {};
+        el.querySelectorAll('a[href]').forEach(function (a) {
+          var h = shortUrl(a.href);
+          if (!/^https?:/i.test(h) || h.length > 300 || seen[h]) return;
+          seen[h] = 1; links.push(h);
+        });
+        var c = el.cloneNode(true);
+        c.querySelectorAll('script,style,svg,img,button,a').forEach(function (n) { n.remove(); });
+        var t = clean(c.textContent.replace(/<br>/g, ' ')).replace(/تاريخ الإضافة:\s*يوم\s*/g, 'أضيف ').slice(0, 300);
+        if (!t && !links.length) return;
+        cards.push('- ' + (sh ? '[' + clean(sh.textContent) + '] ' : '') + t + (links.length ? ' | روابط: ' + links.join(' , ') : ''));
       });
-      return 'الصفحة: ' + document.title + ' (' + location.pathname + ')\n' + txt.slice(0, 9000) + '\n\nالروابط:\n' + links.join('\n').slice(0, 4000);
+      var g = document.body.cloneNode(true);
+      g.querySelectorAll('script,style,svg,noscript,template,iframe,video,img,input,textarea,select,#login,#ai-chat-host,article,.post,.card').forEach(function (n) { n.remove(); });
+      g.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,tr,br,section,button').forEach(function (n) { n.appendChild(document.createTextNode('\n')); });
+      var gt = (g.textContent || '').replace(/[ \t\u00a0]+/g, ' ').replace(/\s*\n\s*/g, '\n').replace(/\n{2,}/g, '\n').trim().slice(0, 3000);
+      var gl = [], gs = {};
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        if (a.closest('article,.post,.card,#login,#ai-chat-host')) return;
+        var h = shortUrl(a.href);
+        if (!/^https?:/i.test(h) || h.length > 300 || gs[h]) return;
+        gs[h] = 1; var t = clean(a.textContent).slice(0, 60);
+        if (t) gl.push(t + ' : ' + h);
+      });
+      return 'الصفحة: ' + document.title + ' (' + location.pathname + ')\n' + gt + '\n\nروابط عامة:\n' + gl.join('\n').slice(0, 1500) +
+        '\n\nالبطاقات (ملخصات/امتحانات/منشورات...):\n' + cards.join('\n').slice(0, 11000);
     }
 
     // الرسائل
@@ -163,12 +197,74 @@
       if (html) d.innerHTML = html; else d.textContent = t;
       body.appendChild(d); body.scrollTop = body.scrollHeight; return d;
     }
+    // وضع الفحص: افتح الموقع بـ ?aidebug=1 لإظهار اسم الموديل تحت كل رد (و ?aidebug=0 لإيقافه)
+    var dbg = false;
+    try {
+      if (/[?&]aidebug=1/.test(location.search)) localStorage.setItem('aiDebug', '1');
+      if (/[?&]aidebug=0/.test(location.search)) localStorage.removeItem('aiDebug');
+      dbg = localStorage.getItem('aiDebug') === '1';
+    } catch (e) {}
+    // حصة يومية: 30 رسالة لكل مستخدم في اليوم (بتتحسب من الصفحة نفسها)
+    var LIMIT = 30, LIMIT_MSG = 'عاود غدًا، لقد استهلكت حصتك من الذكاء الاصطناعي.';
+    var uidP = null;
+    function getUid() {
+      if (uidP) return uidP;
+      uidP = new Promise(function (res) {
+        var done = function (v) { res(v || 'anon'); };
+        try {
+          var rq = indexedDB.open('firebaseLocalStorageDb');
+          rq.onerror = function () { done(); };
+          rq.onsuccess = function () {
+            try {
+              var db = rq.result, g = db.transaction('firebaseLocalStorage', 'readonly').objectStore('firebaseLocalStorage').getAll();
+              g.onsuccess = function () {
+                var u = (g.result || []).filter(function (r) { return /^firebase:authUser:/.test(r.fbase_key || ''); })[0];
+                done(u && u.value && u.value.uid);
+              };
+              g.onerror = function () { done(); };
+            } catch (e) { done(); }
+          };
+        } catch (e) { done(); }
+        setTimeout(function () { done(); }, 1500);
+      });
+      return uidP;
+    }
+    function qKey(uid) { return 'aiq:' + uid + ':' + new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
+    function qGet(uid) { try { return parseInt(localStorage.getItem(qKey(uid)), 10) || 0; } catch (e) { return 0; } }
+    function qSet(uid, n) {
+      try {
+        localStorage.setItem(qKey(uid), String(n));
+        for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (/^aiq:/.test(k) && k !== qKey(uid) && k.slice(-10) !== qKey(uid).slice(-10)) localStorage.removeItem(k); }
+      } catch (e) {}
+    }
+    var locked = false;
+    function lock() {
+      if (locked) return; locked = true;
+      inp.disabled = true; inp.value = ''; inp.placeholder = 'انتهت حصتك اليوم'; sendBtn.disabled = true;
+      var h = $('hero'); if (h) h.style.display = 'none';
+      add(LIMIT_MSG, 'b');
+    }
+    function showQuota() {
+      return getUid().then(function (uid) {
+        var used = qGet(uid), left = Math.max(0, LIMIT - used);
+        $('q').textContent = left ? 'باقي ' + left + ' من ' + LIMIT + ' رسالة اليوم' : 'انتهت حصتك اليوم';
+        if (!left) lock();
+        return uid;
+      });
+    }
     var hist = [], busy = false;
     function send(q) {
       q = (q || '').trim().slice(0, 500);
-      if (!q || busy) return;
+      if (!q || busy || locked) return;
+      busy = true; sendBtn.disabled = true;
+      getUid().then(function (uid) {
+        if (qGet(uid) >= LIMIT) { busy = false; showQuota(); return; }
+        go(q, uid);
+      });
+    }
+    function go(q, uid) {
       var h = $('hero'); if (h) h.style.display = 'none';
-      add(q, 'u'); busy = true; sendBtn.disabled = true;
+      add(q, 'u');
       var ty = add('', 't', '<i></i><i></i><i></i>');
       var payload = { message: q, history: hist.slice(-6), pageContent: collect(), page: location.pathname };
       var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 65000);
@@ -176,11 +272,12 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (o) {
           var rep = (o.d && o.d.reply) || BUSY;
-          ty.remove(); add('', 'b', fmt(rep));
-          if (o.ok) { hist.push({ role: 'user', content: q }, { role: 'assistant', content: rep }); }
+          ty.remove(); var bm = add('', 'b', fmt(rep));
+          if (dbg && o.d && o.d.model) { var sm = document.createElement('small'); sm.style.cssText = 'display:block;margin-top:6px;font-size:11px;opacity:.6;direction:ltr;text-align:left'; sm.textContent = '⚙ ' + o.d.model; bm.appendChild(sm); }
+          if (o.ok) { hist.push({ role: 'user', content: q }, { role: 'assistant', content: rep }); qSet(uid, qGet(uid) + 1); showQuota(); }
         })
         .catch(function () { ty.remove(); add(BUSY, 'b'); })
-        .then(function () { clearTimeout(to); busy = false; sendBtn.disabled = false; });
+        .then(function () { clearTimeout(to); busy = false; sendBtn.disabled = locked; });
     }
     root.querySelectorAll('.chips button').forEach(function (b) { b.addEventListener('click', function () { send(b.textContent); }); });
     $('f').addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; send(v); });
