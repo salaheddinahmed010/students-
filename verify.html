@@ -121,7 +121,7 @@ html[data-theme=dark] .t{background:#17201b}
 <script src="/theme.js"></script>
 </head>
 <body>
-<header class="vh"><b>✅ توثيق الحساب</b><button class="ib" id="mb" type="button" aria-label="القائمة">☰</button></header>
+<header class="vh"><b>توثيق الحساب الشخصي 🔥</b><button class="ib" id="mb" type="button" aria-label="القائمة">☰</button></header>
 <div id="sc"></div>
 <aside id="dr"><div class="dh"><b>القائمة</b><button type="button" id="dx" aria-label="إغلاق">✕</button></div><nav class="dn"><a href="/#home">الرئيسية</a><a href="/#forum">منتدى الطلاب</a><a href="/#about">عن الكلية</a><a href="/#posts">منشورات</a><a href="/#lectures">محاضرات</a><a href="/games.html">الألعاب التفاعلية</a><a href="/verify.html" class="cur">وثّق صفحتك</a></nav><div class="df"><div class="theme-box"><div class="theme-lbl">المظهر</div><div class="theme-seg" role="group" aria-label="المظهر"><button type="button" data-theme-opt="auto">تلقائي</button><button type="button" data-theme-opt="light">نهاري</button><button type="button" data-theme-opt="dark">ليلي</button></div></div><button id="lo" type="button" hidden>تسجيل الخروج</button></div></aside>
 <div class="wrap">
@@ -195,7 +195,8 @@ onAuthStateChanged(auth,async x=>{u=x;$("lo").hidden=!x;if(!x)return login();
 try{const r=doc(db,"quiz_users",x.uid);let s=await getDoc(r);
 if(!s.exists()){await setDoc(r,{name:(x.displayName||"طالب").slice(0,60),photo:pu(x.photoURL),total:0,...Object.fromEntries(["fiqh","hadith","quran","logic","tarikh","osol","nahw","nuzum","qurankarim","tawhid"].map(k=>[k,0])),updatedAt:serverTimestamp()});s=await getDoc(r)}
 me=s.data();step=Math.min(QS.length,+ld().s||0);view()}
-catch(e){console.error(e);V.innerHTML=`<div class="card"><p class="q">تعذّر الاتصال بقاعدة البيانات.</p><p class="sub" dir="ltr" style="margin:6px 0 0">${esc(e&&(e.code||e.message)||"unknown")}</p><a class="lk" href="/">العودة للرئيسية</a></div>`}});
+catch(e){V.innerHTML=`<div class="card"><p class="q">تعذّر الاتصال بقاعدة البيانات.</p><a class="lk" href="/">العودة للرئيسية</a></div>`}});
 </script>
+<script src="/chat-widget.js" defer></script>
 </body>
 </html>
