@@ -502,62 +502,13 @@ html[data-theme=dark] #radio .radio-card{border-color:#3fcf85;box-shadow:0 0 0 4
 #v-exams .post:has(a.dl)::before{content:"";float:right;width:76px;height:98px;margin:-2px 0 0 14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 108'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffa35c'/%3E%3Cstop offset='1' stop-color='%23e8590c'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='150%25'%3E%3CfeDropShadow dx='0' dy='5' stdDeviation='3.5' flood-color='%23b24508' flood-opacity='.35'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M16 4h34l24 24v54a10 10 0 0 1-10 10H16A10 10 0 0 1 6 82V14A10 10 0 0 1 16 4z' fill='url(%23a)'/%3E%3Cpath d='M50 4l24 24H60a10 10 0 0 1-10-10z' fill='%23ffd2ad'/%3E%3Crect x='2' y='46' width='66' height='26' rx='8' fill='%23c94a08'/%3E%3Ctext x='35' y='65' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='17' fill='%23fff' text-anchor='middle'%3EPPTX%3C/text%3E%3C/svg%3E") center/contain no-repeat}
 #v-exams .post>div[style*="margin-top"]{clear:both}
 .seg a{display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1.4}
-
-/* ===== ريكابتشا + زر جوجل الباهت ===== */
-.rc-box{display:flex;justify-content:center;margin:22px auto 0;min-height:78px;max-width:100%;overflow:hidden}
-.rc-hint{margin:8px auto 0;font:600 12.5px/1.8 var(--ui);color:var(--ink2)}
-.rc-box+.rc-hint+.gbtn{margin-top:14px}
-.gbtn{transition:transform .15s,box-shadow .35s,opacity .35s,filter .35s}
-.gbtn:disabled{opacity:.4;filter:grayscale(.85);cursor:not-allowed;box-shadow:none;pointer-events:none}
-.gbtn:disabled:active{transform:none}
-.gbtn:not(:disabled){opacity:1;filter:none}
 </style><script src="/theme.js"></script></head>
 <body data-mode="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="t1O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#046b45"/><stop offset="1" stop-color="#1fbf7a"/></linearGradient><linearGradient id="t1I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t2O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b0a24"/><stop offset="1" stop-color="#c2183f"/></linearGradient><linearGradient id="t2I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t3O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15120c"/><stop offset="1" stop-color="#3a3020"/></linearGradient><linearGradient id="t3I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#ffb800"/></linearGradient><linearGradient id="t4O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b12"/><stop offset="1" stop-color="#d9904a"/></linearGradient><linearGradient id="t4I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2c4"/><stop offset="1" stop-color="#f0b57a"/></linearGradient><linearGradient id="t5O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient><linearGradient id="t5I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fff0b3"/></linearGradient><linearGradient id="t6O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b1b9e"/><stop offset="1" stop-color="#9a5cff"/></linearGradient><linearGradient id="t6I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient></defs></svg>
 
 <!-- ============ صفحة تسجيل الدخول ============ -->
 <main class="login" id="login"><div class="lg-wrap"><div class="lg-stage"><span class="lg-ring r1"></span><span class="lg-ring r2"></span><img class="lg-logo" src="/logo.png" alt="شعار الفرقة الأولى" width="200" height="200"></div><h1 class="lg-title">طلاب الفرقة الأولى</h1><p class="lg-sub">كلية أصول الدين والدعوة بالزقازيق · مساحة طلابية وليست الموقع الرسمي للكلية</p>
-<div class="rc-box" id="rcBox" aria-label="التحقق من أنك لست روبوت"></div><p class="rc-hint" id="rcHint">أكّد أنك لست روبوت لتفعيل زر الدخول</p>
-<button id="google" class="gbtn" type="button" disabled aria-disabled="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>الدخول بحساب جوجل</span></button>
+<button id="google" class="gbtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>الدخول بحساب جوجل</span></button>
 <div id="msg" class="msg" role="alert"></div></div></main>
-
-<script>
-/* ===== reCAPTCHA: زر جوجل يفضل باهت لحد ما التحقق يتم ===== */
-(function(){
-  var KEY="6LcaoUYuAAAAABaCI7G7SUFYn2BNokTaqeBfHBAG";
-  var btn=document.getElementById("google"),box=document.getElementById("rcBox"),
-      hint=document.getElementById("rcHint"),msg=document.getElementById("msg");
-  var loaded=false;
-  window.__rcOk=false;window.__rcToken="";
-  function set(ok,tok){
-    window.__rcOk=ok;window.__rcToken=tok||"";
-    btn.disabled=!ok;btn.setAttribute("aria-disabled",ok?"false":"true");
-    if(hint)hint.hidden=ok;
-    if(ok&&msg)msg.textContent="";
-  }
-  function mount(){
-    if(!window.grecaptcha||!grecaptcha.render)return;
-    set(false);box.innerHTML="";
-    grecaptcha.render(box,{
-      sitekey:KEY,
-      theme:document.documentElement.dataset.theme==="dark"?"dark":"light",
-      size:innerWidth<360?"compact":"normal",
-      callback:function(t){set(true,t)},
-      "expired-callback":function(){set(false)},
-      "error-callback":function(){set(false)}
-    });
-  }
-  window.rcReady=function(){loaded=true;mount()};
-  var sc=document.createElement("script");
-  sc.src="https://www.google.com/recaptcha/api.js?onload=rcReady&render=explicit&hl=ar";
-  sc.async=true;sc.defer=true;document.head.appendChild(sc);
-  setTimeout(function(){if(!loaded&&msg)msg.textContent="تعذّر تحميل التحقق، تأكد من الاتصال وحدّث الصفحة."},12000);
-  /* بعد تسجيل الخروج: يرجع التحقق من الأول */
-  document.addEventListener("click",function(e){
-    if(e.target.closest&&e.target.closest("[data-logout]"))setTimeout(mount,400);
-  });
-})();
-</script>
-
 
 <!-- ============ التطبيق (بعد تسجيل الدخول) ============ -->
 <div id="app">
@@ -707,7 +658,6 @@ document.addEventListener("click",e=>{
 const msg=$("msg"),say=t=>msg.textContent=t||"";
 const ERR={"auth/operation-not-allowed":"طريقة الدخول هذه غير مفعّلة بعد.","auth/unauthorized-domain":"نطاق الموقع غير مصرّح به في إعدادات الدخول.","auth/popup-closed-by-user":"أُغلقت نافذة الدخول.","auth/too-many-requests":"محاولات كثيرة، حاول لاحقًا."};
 $("google").onclick=async()=>{
-  if(!window.__rcOk){say("أكّد التحقق أولًا.");return}
   say("");const p=new GoogleAuthProvider();
   try{await signInWithPopup(auth,p)}
   catch(e){if(e.code==="auth/popup-blocked")return signInWithRedirect(auth,p);say(ERR[e.code]||"تعذّر تسجيل الدخول، حاول مرة أخرى.")}
