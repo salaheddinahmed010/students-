@@ -94,7 +94,11 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 
 .av{width:1.3em;height:1.3em;border-radius:50%;object-fit:cover;flex:none;vertical-align:middle;background:var(--divider,#ddd);display:inline-flex;align-items:center;justify-content:center;font:700 .6em var(--body,sans-serif);color:var(--muted,#555)}
 .hc-p .av{width:44px;height:44px;font-size:18px;display:flex;margin:0 auto 4px;border:2px solid var(--c)}.hc-p1 .av{width:54px;height:54px}
-.hc-nm{display:flex;align-items:center;gap:8px}.hc-nm .av{width:30px;height:30px;font-size:14px}
+.hc-nm{display:flex;align-items:center;gap:8px}
+.hc-nt{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.hc-n1{overflow-wrap:break-word;word-break:normal;min-width:0}
+.hc-bd{display:flex;align-items:center;gap:6px}
+.hc-row .gem{width:22px;height:22px}.hc-nm .av{width:30px;height:30px;font-size:14px}
 /* بطاقة الترحيب وصورة حساب Google */
 .profile-welcome{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;min-height:66px;font-size:16px;line-height:1.5}
 .profile-welcome .av{display:block;flex:0 0 54px;width:54px;height:54px;min-width:54px;border-radius:50%;object-fit:cover;object-position:center;border:2px solid var(--gold);background:var(--divider);box-shadow:0 2px 9px #0002;font-size:20px;vertical-align:middle}
@@ -262,7 +266,7 @@ const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشر�
 if(!R.length)return`<div class="hc">${head}<p class="hc-empty">لا توجد نتائج بعد — كن أول المتصدرين!</p></div>`;
 const you=x=>x.id===uid?" (أنت)":"";
 const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}<span class="hc-dec">${WR(k)}${avh(x.photo,x.name,E)}</span><div class="hc-pn">${E(x.name)}${you(x)} ${x.v?VB(15):""}${BADGE(x)}</div><div class="hc-pp">${QGEM(k)}<span>${x.total} نقطة</span></div><div class="hc-ped">${k}</div></div>`}).join("");
-const rows=R.slice(3,7).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span>${E(x.name)}${you(x)}</span>${x.v?VB(15):""}${BADGE({st:x.st})}</span><span class="hc-pt">${QGEM(j)}<span>${x.total} <small>نقطة</small></span></span></div>`).join("");
+const rows=R.slice(3,7).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span class="hc-nt"><span class="hc-n1">${E(x.name)}${you(x)}</span><span class="hc-bd">${x.v?VB(15):""}${BADGE({st:x.st})}</span></span></span><span class="hc-pt">${QGEM(j)}<span>${x.total} <small>نقطة</small></span></span></div>`).join("");
 const k=R.findIndex(x=>x.id===uid);let me="";
 if(k===0)me=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].total}</b> نقطة — حافظ على مركزك!</div>`;
 else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;
