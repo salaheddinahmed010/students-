@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تعديل شكل الموقع · طلاب الفرقة الأولى</title>
+<meta name="theme-color" content="#f6f9f7">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--fg:#14201a;--mut:#5d6b64;--line:#e6ece8;--soft:#f1f5f3;--g1:#1f8f55;--g2:#0e5f37;--shadow:0 8px 24px rgba(20,60,40,.09),0 1px 3px rgba(20,60,40,.05)}
+html[data-theme=dark]{color-scheme:dark;--fg:#eaf1ed;--mut:#9db0a5;--line:#2a3631;--soft:#1d2823;--shadow:0 8px 24px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:#f6f9f7;color:var(--fg);line-height:1.8;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px))}
+html[data-theme=dark] body{background:#0c110e}
+.wrap{max-width:680px;margin:0 auto}
+header.th{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(20,60,40,.05);border-radius:22px;box-shadow:var(--shadow);padding:10px 14px;margin-bottom:18px}
+html[data-theme=dark] header.th,html[data-theme=dark] .opt,html[data-theme=dark] .box{background:#141c18;border-color:rgba(255,255,255,.07)}
+header.th b{font:800 18px Cairo;flex:1}
+.back{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:999px;background:var(--soft);color:var(--fg);font:700 14px Cairo;text-decoration:none}
+h1{font:800 25px/1.45 Cairo;margin-bottom:4px}
+.sub{color:var(--mut);font:500 14px/1.8 Cairo;margin-bottom:18px}
+.opt{background:#fff;border:1px solid rgba(20,60,40,.05);border-radius:24px;box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.opt.on{border-color:var(--g1);box-shadow:0 0 0 2px var(--g1),var(--shadow)}
+.opt h3{font:800 19px/1.6 Cairo;display:flex;align-items:center;gap:8px}
+.tag{font:700 12px Cairo;background:var(--soft);color:var(--mut);border-radius:999px;padding:2px 10px}
+.opt p{color:var(--mut);font:500 14px/1.8 Cairo;margin:2px 0 12px}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:0;border-radius:999px;font:700 15px Cairo;cursor:pointer;color:#fff;background:linear-gradient(180deg,var(--g1),var(--g2));box-shadow:0 8px 16px rgba(14,95,55,.26),inset 0 1px 0 rgba(255,255,255,.3)}
+.go:disabled{background:var(--soft);color:var(--mut);box-shadow:none;cursor:default}
+/* معاينات مصغّرة */
+.pv{height:150px;border-radius:18px;margin-bottom:12px;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;position:relative}
+.pv .h{height:26px;border-radius:12px}
+.pv .c{flex:1;border-radius:14px}
+.pv .pod{display:flex;gap:6px;align-items:flex-end;justify-content:center;height:38px}
+.pv .pod i{width:30px;border-radius:6px 6px 0 0;display:block}
+.pv .pod i:nth-child(1){height:24px}.pv .pod i:nth-child(2){height:38px}.pv .pod i:nth-child(3){height:18px}
+.pv-def{background:#f6f9f7;border:1px solid var(--line)}
+.pv-def .h,.pv-def .c{background:#fff;border:1px solid var(--line)}
+.pv-def .pod i{background:#149343}
+.pv-emerald{background:linear-gradient(180deg,#0b3324,#06201a)}
+.pv-emerald .h{background:linear-gradient(#0f4a33,#0a3626);border:1px solid rgba(217,180,74,.6)}
+.pv-emerald .c{background:linear-gradient(#133b29,#0d2e21);border:1px solid rgba(217,180,74,.35)}
+.pv-emerald .pod i{background:#e3c05a}
+.pv-glass{background:linear-gradient(140deg,#1b1352,#16525f 45%,#2b3a8a 70%,#8a3d74)}
+.pv-glass .h,.pv-glass .c{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.pv-glass .pod i{background:rgba(255,255,255,.55)}
+.pv-violet{background:linear-gradient(180deg,#1a0b3d,#12062a)}
+.pv-violet .h{background:#22104d;border:1px solid rgba(236,61,138,.5)}
+.pv-violet .c{background:#2a1356;border:1px solid rgba(236,61,138,.4)}
+.pv-violet .pod i{background:#ff4fa0}
+/* النافذة المنبثقة بنفس تصميم الموقع */
+.scrim{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(17,17,17,.38)}
+.scrim[hidden]{display:none}
+.box{position:relative;width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 26px 26px;text-align:center;box-shadow:0 12px 40px rgba(17,17,17,.18)}
+.box h2{font:800 24px/1.6 Cairo;margin-bottom:6px}
+.box p{font:500 15px/1.9 Cairo;color:var(--mut);margin-bottom:18px}
+.box .x{position:absolute;top:10px;inset-inline-start:12px;width:36px;height:36px;border:0;border-radius:12px;background:var(--soft);color:var(--fg);font-size:16px;cursor:pointer}
+.box a.go{text-decoration:none}
+.toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;background:#111;color:#fff;border-radius:16px;padding:12px 16px;font:700 14px Cairo;text-align:center;z-index:90;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+</style>
+<script src="/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="th"><b>تعديل شكل الموقع 🎨</b><a class="back" href="/">الرئيسية</a></header>
+  <h1>اختر شكل الموقع</h1>
+  <p class="sub">المنظر فقط هو اللي بيتغير، أما الأقسام والأوامر فتفضل زي ما هي. تفعيل السمات للطالب الموثّق فقط.</p>
+  <div id="list"></div>
+</div>
+
+<div class="scrim" id="pop" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="pt">
+    <button class="x" type="button" id="px" aria-label="إغلاق">✕</button>
+    <h2 id="pt">وثّق الآن صفحتك</h2>
+    <p>تفعيل سمات الموقع متاح للطلاب الموثّقين فقط.</p>
+    <a class="go" href="/verify.html">اذهب إلى التوثيق</a>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app=initializeApp({apiKey:"AIzaSyAbQMsUQNz3CKY7NLI_HaHoR6EgaePRQe8",authDomain:"students-e21f2.firebaseapp.com",databaseURL:"https://students-e21f2-default-rtdb.firebaseio.com",projectId:"students-e21f2",storageBucket:"students-e21f2.firebasestorage.app",messagingSenderId:"713037100201",appId:"1:713037100201:web:51a395f3ef400a9ff2a5b8"});
+const auth=getAuth(app),db=getFirestore(app);
+const KEY="azhar_skin";
+const $=id=>document.getElementById(id);
+
+const OPTS=[
+  {id:"",name:"الافتراضي",desc:"الشكل الحالي للموقع كما هو.",pv:"def"},
+  {id:"emerald",name:"الأخضر الملكي",desc:"أخضر داكن مع لمسات ذهبية ولوحة شرف بمنصة التتويج.",pv:"emerald"},
+  {id:"glass",name:"الزجاجي",desc:"بطاقات شفافة بتأثير الزجاج فوق خلفية متدرجة هادئة.",pv:"glass"},
+  {id:"violet",name:"البنفسجي الوردي",desc:"بنفسجي داكن مع أزرار وردية حيوية.",pv:"violet"}
+];
+
+const cur=()=>{try{return localStorage.getItem(KEY)||""}catch(e){return""}};
+let verified=null; /* null = لسه بنتحقق */
+const ready=new Promise(res=>{
+  onAuthStateChanged(auth,async u=>{
+    if(!u){verified=false;return res()}
+    try{const s=await getDoc(doc(db,"quiz_users",u.uid));verified=!!(s.exists()&&s.data().verified)}
+    catch(e){verified=null}
+    res();
+  });
+});
+
+function render(){
+  const c=cur();
+  $("list").innerHTML=OPTS.map(o=>{
+    const on=o.id===c;
+    return `<article class="opt${on?" on":""}">
+      <div class="pv pv-${o.pv}"><div class="h"></div><div class="c"></div><div class="pod"><i></i><i></i><i></i></div></div>
+      <h3>${o.name}${on?' <span class="tag">مفعّلة الآن</span>':""}</h3>
+      <p>${o.desc}</p>
+      <button class="go" type="button" data-id="${o.id}" ${on?"disabled":""}>${on?"مفعّلة":"تفعيل الآن"}</button>
+    </article>`}).join("");
+}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)}
+const popOpen=o=>{$("pop").hidden=!o};
+$("px").onclick=()=>popOpen(false);
+$("pop").onclick=e=>{if(e.target===$("pop"))popOpen(false)};
+addEventListener("keydown",e=>{if(e.key==="Escape")popOpen(false)});
+
+$("list").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-id]");if(!b||b.disabled)return;
+  const id=b.dataset.id;
+  if(id){ /* أي سمة غير الافتراضي تحتاج توثيق */
+    await ready;
+    if(verified===null){toast("تعذّر التحقق من التوثيق الآن، حاول مرة أخرى");return}
+    if(!verified){popOpen(true);return}
+  }
+  try{if(id)localStorage.setItem(KEY,id);else localStorage.removeItem(KEY)}catch(err){toast("المتصفح منع حفظ الاختيار");return}
+  render();
+  toast(id?"تم تفعيل السمة ✓ ارجع للرئيسية لتشوفها":"رجع الموقع للشكل الافتراضي ✓");
+});
+render();
+</script>
+</body>
+</html>
