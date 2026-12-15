@@ -47,6 +47,16 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 .hc-p{min-width:0;text-align:center;direction:rtl;--c:#9aa3ad;animation:hcUp .6s both}
 .hc-p1{--c:#d4a017;animation-delay:.12s}.hc-p2{--c:#9aa3ad}.hc-p3{--c:#b4693a;animation-delay:.24s}
 .hc-cr{display:block;font-size:26px;line-height:1.1}
+.hc-p .hc-dec{display:table;position:relative;margin:0 auto 4px}
+.hc-p .hc-dec .av{position:relative;margin:0}
+.hc-p1 .hc-dec{margin-bottom:9px}
+.hc-p2 .hc-dec,.hc-p3 .hc-dec{margin-bottom:14px}
+.hc-wr{position:absolute;left:50%;top:50%;width:175%;height:175%;transform:translate(-50%,-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1px #0003)}
+.hc-lf{fill:color-mix(in srgb,var(--c) 78%,#fff)}.hc-lf.in{fill:var(--c)}
+.hc-st{fill:none;stroke:color-mix(in srgb,var(--c) 70%,#000);stroke-width:1.6;stroke-linecap:round}
+.hc-rb{fill:none;stroke:color-mix(in srgb,var(--c) 52%,#000);stroke-width:4.2;stroke-linecap:round}
+.hc-md{fill:var(--c);stroke:color-mix(in srgb,var(--c) 55%,#fff);stroke-width:1.6}
+.hc-sr{fill:#fff;opacity:.92}
 .hc-pn{font-weight:700;font-size:13.5px;line-height:1.5;color:var(--fg);overflow-wrap:anywhere;word-break:break-word}
 .hc-pp{font-size:12px;color:var(--muted);margin-bottom:2px}
 .hc-ped{margin-top:6px;border-radius:12px 12px 0 0;color:#fff;font:700 24px var(--display);line-height:1;padding-top:8px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));box-shadow:inset 0 2px 0 #ffffff55}
@@ -62,6 +72,26 @@ ol.lb{list-style:none}.lb li{display:flex;align-items:center;gap:10px;padding:10
 .hc-empty{padding:26px 16px 12px;text-align:center;color:var(--muted)}
 @keyframes hcUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hc-p{animation:none}}
+.gem{width:26px;height:26px;flex:none;display:block}
+.hc-pp{display:flex;align-items:center;justify-content:center;gap:4px}
+.hc-pp .gem{width:20px;height:20px}
+.hc-pt{display:inline-flex;align-items:center;gap:5px}
+.qw{animation:qw 2.2s linear infinite}
+@keyframes qw{to{transform:translateX(20px)}}
+.qs{animation:qs 3.2s ease-in-out infinite}
+@keyframes qs{0%,35%{transform:translateX(-22px)}80%,100%{transform:translateX(52px)}}
+@media (prefers-reduced-motion:reduce){.qw,.qs{animation:none}}
+.bigw{display:flex;align-items:center;justify-content:center;gap:6px}
+.gemb{width:96px;height:96px;overflow:visible;flex:none}
+.qsb{animation:qsb 3.2s ease-in-out infinite}
+@keyframes qsb{0%,35%{transform:translateX(-40px)}80%,100%{transform:translateX(110px)}}
+.qb{transform-box:fill-box;transform-origin:center;animation:qb 2.8s ease-in-out infinite}
+@keyframes qb{0%,100%{transform:translate(0,0) scale(.3);opacity:.2}50%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:1}}
+.qp{transform-box:fill-box;transform-origin:center;animation:qp 2.6s ease-in-out infinite}
+@keyframes qp{0%,100%{transform:scale(.92);opacity:.25}50%{transform:scale(1.08);opacity:.7}}
+#fx{transition:opacity .9s}#fx.off{opacity:0}#fx.off *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.qsb,.qb,.qp{animation:none}}
+
 .av{width:1.3em;height:1.3em;border-radius:50%;object-fit:cover;flex:none;vertical-align:middle;background:var(--divider,#ddd);display:inline-flex;align-items:center;justify-content:center;font:700 .6em var(--body,sans-serif);color:var(--muted,#555)}
 .hc-p .av{width:44px;height:44px;font-size:18px;display:flex;margin:0 auto 4px;border:2px solid var(--c)}.hc-p1 .av{width:54px;height:54px}
 .hc-nm{display:flex;align-items:center;gap:8px}.hc-nm .av{width:30px;height:30px;font-size:14px}
@@ -211,12 +241,28 @@ const FLAME=(z=15,n=0)=>{const t=TIER(n),s=t?z+5:z;return `<svg class="fl${t?" b
 const VB=(z=15)=>`<svg class="vb" viewBox="0 0 24 24" width="${z}" height="${z}" role="img" aria-label="حساب موثّق"><title>حساب موثّق</title><path d="M23.4 12.0 L23.2 12.7 L22.8 13.4 L22.2 14.0 L21.6 14.6 L21.1 15.1 L20.7 15.6 L20.6 16.2 L20.6 17.0 L20.6 17.8 L20.6 18.6 L20.4 19.4 L20.0 20.0 L19.4 20.4 L18.6 20.6 L17.8 20.6 L17.0 20.6 L16.2 20.6 L15.6 20.7 L15.1 21.1 L14.6 21.6 L14.0 22.2 L13.4 22.8 L12.7 23.2 L12.0 23.4 L11.3 23.2 L10.6 22.8 L10.0 22.2 L9.4 21.6 L8.9 21.1 L8.4 20.7 L7.8 20.6 L7.0 20.6 L6.2 20.6 L5.4 20.6 L4.6 20.4 L4.0 20.0 L3.6 19.4 L3.4 18.6 L3.4 17.8 L3.4 17.0 L3.4 16.2 L3.3 15.6 L2.9 15.1 L2.4 14.6 L1.8 14.0 L1.2 13.4 L0.8 12.7 L0.7 12.0 L0.8 11.3 L1.2 10.6 L1.8 10.0 L2.4 9.4 L2.9 8.9 L3.3 8.4 L3.4 7.8 L3.4 7.0 L3.4 6.2 L3.4 5.4 L3.6 4.6 L4.0 4.0 L4.6 3.6 L5.4 3.4 L6.2 3.4 L7.0 3.4 L7.8 3.4 L8.4 3.3 L8.9 2.9 L9.4 2.4 L10.0 1.8 L10.6 1.2 L11.3 0.8 L12.0 0.7 L12.7 0.8 L13.4 1.2 L14.0 1.8 L14.6 2.4 L15.1 2.9 L15.6 3.3 L16.2 3.4 L17.0 3.4 L17.8 3.4 L18.6 3.4 L19.4 3.6 L20.0 4.0 L20.4 4.6 L20.6 5.4 L20.6 6.2 L20.6 7.0 L20.6 7.8 L20.7 8.4 L21.1 8.9 L21.6 9.4 L22.2 10.0 L22.8 10.6 L23.2 11.3Z" fill="#1d9bf0"/><path d="M7.4 12.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const BADGE=x=>`<span class="stk-b">${FLAME(15,x.st)}${x.st}</span>`;
 const effStreak=(x,mine)=>{if(mine)return streakState().n;const T=day(),d=+x.streakDay||0;return d===T||d===shift(T,-1)?(+x.streak||0):0};
+/* زينة المراكز الثلاثة: إكليل قمح حوالين الصورة، والمركز الأول تاج، والثاني والثالث قلادة بميدالية */
+document.getElementById("qgG")||(document.body||document.documentElement).insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="qgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#85B7EB"/><stop offset=".5" stop-color="#378ADD"/><stop offset="1" stop-color="#185FA5"/></linearGradient><clipPath id="qgC"><polygon points="20,3 35,12 35,28 20,37 5,28 5,12"/></clipPath><clipPath id="qgB"><polygon points="80,32 118,54 118,106 80,128 42,106 42,54"/></clipPath><path id="qgS" d="M0,-10Q1.6,-1.6 10,0Q1.6,1.6 0,10Q-1.6,1.6 -10,0Q-1.6,-1.6 0,-10Z"/></defs></svg>');
+const QWV=(y,n,b)=>`M-20,${y}q5,-5 10,0${"t10,0".repeat(n-1)}V${b}H-20Z`;
+const QGEM=(i=0)=>`<svg class="gem" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 35,12 35,28 20,37 5,28 5,12" fill="url(#qgG)" stroke="#B5D4F4" stroke-width="1.2"/><g clip-path="url(#qgC)"><polygon points="20,3 35,12 20,20 5,12" fill="#fff" opacity=".25"/><polygon points="20,20 35,12 35,28 20,37" fill="#042C53" opacity=".16"/><path class="qw" style="animation-delay:${-(i%4)*.8}s" d="${QWV(24,8,50)}" fill="#fff" opacity=".2"/><g transform="skewX(-20)"><rect class="qs" style="animation-delay:${(i%4)*.5}s" x="-2" y="-4" width="9" height="48" fill="#fff" opacity=".5"/></g></g></svg>`;
+let FX0=0;
+const QSTAR=[["-58","-52","#85B7EB",0],["58","-52","#378ADD",.5],["-62","46","#378ADD",1],["62","50","#85B7EB",1.5],["0","-68","#B5D4F4",.25],["0","68","#B5D4F4",1.25]].map(s=>`<use href="#qgS" class="qb" x="80" y="80" fill="${s[2]}" style="--dx:${s[0]}px;--dy:${s[1]}px;animation-delay:${s[3]}s"/>`).join("");
+const QGEMB=on=>`<svg class="gemb" viewBox="0 0 160 160" aria-hidden="true"><g id="fx"${on?"":' class="off"'}><polygon class="qp" points="80,24 126,50 126,110 80,136 34,110 34,50" fill="#85B7EB"/>${QSTAR}</g><polygon points="80,32 118,54 118,106 80,128 42,106 42,54" fill="url(#qgG)" stroke="#B5D4F4" stroke-width="1.5"/><g clip-path="url(#qgB)"><polygon points="80,32 118,54 80,80 42,54" fill="#fff" opacity=".25"/><polygon points="80,80 118,54 118,106 80,128" fill="#042C53" opacity=".16"/><path class="qw" d="${QWV(88,20,140)}" fill="#fff" opacity=".2"/><g transform="skewX(-20)"><rect class="qsb" x="30" y="20" width="22" height="120" fill="#fff" opacity=".5"/></g></g></svg>`;
+const WR=(()=>{const C={},rd=Math.PI/180,R=37,f=v=>v.toFixed(1),pt=t=>[50+R*Math.sin(t*rd),50+R*Math.cos(t*rd)];
+const LF=(t,d,c)=>{const[x,y]=pt(t);return`<path class="hc-lf${c}" transform="translate(${f(x)} ${f(y)}) rotate(${f(-t+d)})" d="M0 0Q5 -3.4 11 0Q5 3.4 0 0Z"/>`};
+const star=(()=>{let p="";for(let i=0;i<10;i++){const r=i%2?1.8:4.3,a=(i*36-90)*rd;p+=f(50+r*Math.cos(a))+","+f(90+r*Math.sin(a))+" "}return`<polygon class="hc-sr" points="${p.trim()}"/>`})();
+return k=>{if(C[k])return C[k];const t0=k===1?24:40,n=k===1?7:7,e=t0+(n-1)*15;
+const a=pt(t0-5),b=pt(e+5);let g=`<path class="hc-st" d="M${f(a[0])} ${f(a[1])}A${R} ${R} 0 0 0 ${f(b[0])} ${f(b[1])}"/>`;
+for(let i=0;i<n;i++){const t=t0+i*15;g+=LF(t,40,"")+LF(t,-40," in")}
+g+=LF(e+11,0," in");
+const m=k>1?`<path class="hc-rb" d="M31.6 72L46 86M68.4 72L54 86"/><circle class="hc-md" cx="50" cy="90" r="7.5"/>${star}`:"";
+return C[k]=`<svg class="hc-wr" viewBox="0 0 100 100" aria-hidden="true">${m}<g>${g}</g><g transform="translate(100 0) scale(-1 1)">${g}</g></svg>`}})();
 const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),photo:x.photo||(d.id===uid?(u&&u.photoURL):""),total:+x.total||0,st:effStreak(x,d.id===uid),v:!!x.verified}});
-const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى 10 طلاب في مجموع النقاط</p></div>`;
+const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى 7 طلاب في مجموع النقاط</p></div>`;
 if(!R.length)return`<div class="hc">${head}<p class="hc-empty">لا توجد نتائج بعد — كن أول المتصدرين!</p></div>`;
 const you=x=>x.id===uid?" (أنت)":"";
-const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}${avh(x.photo,x.name,E)}<div class="hc-pn">${E(x.name)}${you(x)} ${x.v?VB(15):""}${BADGE(x)}</div><div class="hc-pp">${x.total} نقطة</div><div class="hc-ped">${k}</div></div>`}).join("");
-const rows=R.slice(3,10).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span>${E(x.name)}${you(x)}</span>${x.v?VB(15):""}${BADGE({st:x.st})}</span><span class="hc-pt">${x.total} <small>نقطة</small></span></div>`).join("");
+const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}<span class="hc-dec">${WR(k)}${avh(x.photo,x.name,E)}</span><div class="hc-pn">${E(x.name)}${you(x)} ${x.v?VB(15):""}${BADGE(x)}</div><div class="hc-pp">${QGEM(k)}<span>${x.total} نقطة</span></div><div class="hc-ped">${k}</div></div>`}).join("");
+const rows=R.slice(3,7).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span>${E(x.name)}${you(x)}</span>${x.v?VB(15):""}${BADGE({st:x.st})}</span><span class="hc-pt">${QGEM(j)}<span>${x.total} <small>نقطة</small></span></span></div>`).join("");
 const k=R.findIndex(x=>x.id===uid);let me="";
 if(k===0)me=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].total}</b> نقطة — حافظ على مركزك!</div>`;
 else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;
@@ -278,12 +324,13 @@ $("mb").onclick=()=>tgl(!dr.classList.contains("on"));sc.onclick=()=>tgl(false);
 $("lo").onclick=()=>signOut(auth);
 function login(){V.innerHTML=`<div class="card" style="text-align:center;margin-top:30px"><h2>سجّل دخولك للعب</h2><p class="muted">الدخول بحساب Google، واسمك في لوحة الشرف يؤخذ منه.</p><button class="btn" id="gb">الدخول بحساب Google</button></div>`;
 $("gb").onclick=async()=>{const p=new GoogleAuthProvider();try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked")signInWithRedirect(auth,p);else toast("تعذّر تسجيل الدخول",1)}}}
-async function board(el){try{const s=await getDocs(query(collection(db,"quiz_users"),orderBy("total","desc")));el.innerHTML=hcard(s.docs,u.uid,esc)}catch(e){el.innerHTML=`<div class="hc"><p class="hc-empty">تعذّر تحميل لوحة الشرف.</p></div>`}}
+async function board(el){try{const s=await getDocs(query(collection(db,"quiz_users"),orderBy("total","desc"),limit(7)));el.innerHTML=hcard(s.docs,u.uid,esc)}catch(e){el.innerHTML=`<div class="hc"><p class="hc-empty">تعذّر تحميل لوحة الشرف.</p></div>`}}
 async function home(){clearInterval(tick);clearInterval(cd);
 if(!warnT0)warnT0=Date.now();const wl=60000-(Date.now()-warnT0);
 const ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))));
 let rank="";try{const c=await getCountFromServer(query(collection(db,"quiz_users"),where("total",">",me.total)));const r=c.data().count+1;rank=r===1&&me.total>0?"🏆 أنت في المركز الأول!":"ترتيبك: "+r}catch(e){}
-V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted profile-welcome">${avh(u.photoURL,me.name,esc)}<span>أهلاً ${esc(me.name)}${me.verified?VB(18):""}</span></p><div class="big">${me.total}</div><p class="muted">مجموع نقاطك · ${rank}</p></div>
+FX0=FX0||Date.now();const fxl=Math.max(0,6e4-(Date.now()-FX0));setTimeout(()=>{const e=document.getElementById("fx");e&&e.classList.add("off")},fxl);
+V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted profile-welcome">${avh(u.photoURL,me.name,esc)}<span>أهلاً ${esc(me.name)}${me.verified?VB(18):""}</span></p><div class="bigw">${QGEMB(fxl>0)}<div class="big">${me.total}</div></div><p class="muted">مجموع نقاطك · ${rank}</p></div>
 ${streakCard()}
 ${wl>0?'<p class="warn" id="wn">⚠️ الأسئلة بتفتح مرة واحدة كل 24 ساعة</p>':""}
 <div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
