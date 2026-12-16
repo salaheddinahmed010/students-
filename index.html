@@ -531,7 +531,7 @@ html[data-theme=dark] #radio .radio-card{border-color:#3fcf85;box-shadow:0 0 0 4
 .composer{flex-wrap:wrap}
 .vmic{flex:0 0 auto;min-width:52px;height:52px;padding:0 14px;font-size:20px;line-height:1;background:var(--canvas);color:var(--fg);border:1px solid var(--divider);border-radius:14px}
 .vmic:hover{background:var(--surface)}
-.vmic:disabled,.vb:disabled{opacity:.5;cursor:not-allowed}
+.vmic:disabled,.vbtn:disabled{opacity:.5;cursor:not-allowed}
 .vmic.rec{background:#e5484d;color:#fff;border-color:#e5484d;animation:vpulse 1.2s ease-in-out infinite}
 @keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.45)}50%{box-shadow:0 0 0 8px rgba(229,72,77,0)}}
 .vbar{flex:0 0 100%;order:9;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--divider);border-radius:14px;background:var(--surface);color:var(--fg)}
@@ -540,15 +540,15 @@ html[data-theme=dark] #radio .radio-card{border-color:#3fcf85;box-shadow:0 0 0 4
 .vdot{width:11px;height:11px;border-radius:50%;background:#e5484d;animation:vblink 1s steps(2,start) infinite}
 @keyframes vblink{to{opacity:.25}}
 .vtime{font-family:var(--body);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
-.vb{background:var(--canvas);color:var(--fg);border:1px solid var(--divider)}
-.vb.vb-x{color:#d6336c}
+.vbtn{background:var(--canvas);color:var(--fg);border:1px solid var(--divider)}
+.vbtn.vbtn-x{color:#d6336c}
 .vplay{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .vplay audio{flex:1 1 220px;min-width:0;max-width:100%;height:42px}
 .vplay .vtime{color:var(--muted);font-size:12.5px}
 .vplay .verr{font-size:12.5px;color:#d6336c}
 @media(prefers-reduced-motion:reduce){.vmic.rec,.vdot{animation:none}}
 html[data-theme=dark] .vbar{background:#141c18;border-color:#2a3631;color:#eaf1ed}
-html[data-theme=dark] .vmic,html[data-theme=dark] .vb{background:#1b2520;border-color:#2a3631;color:#eaf1ed}
+html[data-theme=dark] .vmic,html[data-theme=dark] .vbtn{background:#1b2520;border-color:#2a3631;color:#eaf1ed}
 html[data-theme=dark] .vmic.rec{background:#e5484d;border-color:#e5484d;color:#fff}
 </style><script src="/theme.js"></script></head>
 <body data-mode="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="t1O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#046b45"/><stop offset="1" stop-color="#1fbf7a"/></linearGradient><linearGradient id="t1I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t2O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b0a24"/><stop offset="1" stop-color="#c2183f"/></linearGradient><linearGradient id="t2I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t3O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15120c"/><stop offset="1" stop-color="#3a3020"/></linearGradient><linearGradient id="t3I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#ffb800"/></linearGradient><linearGradient id="t4O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b12"/><stop offset="1" stop-color="#d9904a"/></linearGradient><linearGradient id="t4I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2c4"/><stop offset="1" stop-color="#f0b57a"/></linearGradient><linearGradient id="t5O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient><linearGradient id="t5I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fff0b3"/></linearGradient><linearGradient id="t6O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b1b9e"/><stop offset="1" stop-color="#9a5cff"/></linearGradient><linearGradient id="t6I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient></defs></svg>
@@ -738,7 +738,7 @@ function voiceUI(host,before){
   function micIdle(){mic.classList.remove("rec");mic.textContent="🎤";mic.title="تسجيل تعليق صوتي"}
   function recUI(){
     mic.classList.add("rec");mic.textContent="⏹";mic.title="إيقاف التسجيل";
-    const dot=el("span","vdot"),sb=el("button","btn btn-sm vb","إيقاف وحفظ"),cb=el("button","btn btn-sm vb vb-x","إلغاء");
+    const dot=el("span","vdot"),sb=el("button","btn btn-sm vbtn","إيقاف وحفظ"),cb=el("button","btn btn-sm vbtn vbtn-x","إلغاء");
     timer=el("span","vtime","0:00 / "+mmss(VMAX));
     sb.type=cb.type="button";sb.onclick=stop;cb.onclick=reset;
     bar.replaceChildren(dot,timer,sb,cb);bar.hidden=false;
@@ -746,7 +746,7 @@ function voiceUI(host,before){
   function readyUI(){
     micIdle();url=URL.createObjectURL(api.blob);
     const a=document.createElement("audio");a.controls=true;a.preload="metadata";a.src=url;
-    const d=el("span","vtime","🎤 "+mmss(api.duration)),x=el("button","btn btn-sm vb vb-x","حذف");
+    const d=el("span","vtime","🎤 "+mmss(api.duration)),x=el("button","btn btn-sm vbtn vbtn-x","حذف");
     x.type="button";x.onclick=reset;
     bar.replaceChildren(d,a,x);bar.hidden=false;
   }
