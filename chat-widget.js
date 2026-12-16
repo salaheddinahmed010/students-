@@ -6,15 +6,6 @@
 :host{--g1:#1f8f55;--g2:#0e5f37;--bg:#f6f9f7;--card:#fff;--ink:#14201a;--line:#e6ece8;--muted:#5d7066;--sh:0 8px 24px rgba(20,60,40,.09),0 1px 3px rgba(20,60,40,.05);all:initial;font-family:"Cairo","Geist",system-ui,sans-serif}
 :host(.dark){--bg:#0c110e;--card:#17201b;--ink:#eaf1ed;--line:#2a3631;--muted:#9db0a5;--sh:0 8px 24px rgba(0,0,0,.45)}
 *{box-sizing:border-box;margin:0;font-family:inherit}
-#dock{position:fixed;z-index:2147483000;width:66px;height:66px;touch-action:none;user-select:none;-webkit-user-select:none;direction:rtl}
-.fab{width:66px;height:66px;border-radius:50%;border:0;cursor:grab;display:flex;align-items:center;justify-content:center;color:#fff;touch-action:none;background:radial-gradient(circle at 32% 25%,#5fd596,var(--g1) 45%,var(--g2));box-shadow:0 12px 22px rgba(14,95,55,.4),inset 0 2px 3px rgba(255,255,255,.5),inset 0 -6px 10px rgba(0,0,0,.2);animation:fl 3s ease-in-out infinite}
-.fab:active{cursor:grabbing}
-.ai{font:800 23px/1 "Cairo",sans-serif;letter-spacing:.5px;text-shadow:0 2px 5px rgba(0,0,0,.3)}
-@keyframes fl{50%{transform:translateY(-5px)}}
-.tip{position:absolute;white-space:nowrap;pointer-events:none;background:#fff;color:#0e5f37;font:800 13px "Cairo",sans-serif;padding:8px 14px;border-radius:16px;border:1px solid #cfe5d8;box-shadow:var(--sh);animation:tp 3s ease-in-out infinite}
-.tip::after{content:"";position:absolute;bottom:-7px;left:26px;width:12px;height:12px;background:#fff;border:solid #cfe5d8;border-width:0 1px 1px 0;transform:rotate(45deg)}
-.tip.r::after{left:auto;right:26px}.tip.dn::after{bottom:auto;top:-7px;transform:rotate(225deg)}
-@keyframes tp{50%{transform:translateY(-4px)}}
 .chat{position:fixed;left:0;top:var(--vt,0px);width:100%;height:var(--vh,100dvh);z-index:2147483001;display:flex;flex-direction:column;direction:rtl;color:var(--ink);background:radial-gradient(120% 60% at 50% 22%,rgba(31,143,85,.14),transparent 70%),var(--bg);clip-path:circle(0 at var(--ox,8%) var(--oy,92%));visibility:hidden;transition:clip-path .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);overflow:hidden}
 .chat.on{clip-path:circle(150% at var(--ox,8%) var(--oy,92%));visibility:visible;transition:clip-path .55s cubic-bezier(.2,.8,.2,1)}
 .top{display:flex;align-items:center;gap:10px;padding:10px 14px;flex:none}
@@ -42,9 +33,9 @@
 .bar input{flex:1;min-width:0;height:50px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font:500 16px "Cairo",sans-serif;outline:none}
 .send{width:50px;height:50px;border-radius:50%;border:0;background:linear-gradient(180deg,var(--g1),var(--g2));color:#fff;font-size:18px;cursor:pointer;box-shadow:0 8px 16px rgba(14,95,55,.28);flex:none}
 .send:disabled{opacity:.5}
-.fab:focus-visible,.x:focus-visible,.send:focus-visible,.bar input:focus-visible,.chips button:focus-visible{outline:3px solid #5fd596;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.fab,.tip,.lg img,.lg svg{animation:none}.chat,.chat.on{transition:none}}
-@media print{#dock,.chat{display:none}}`;
+.x:focus-visible,.send:focus-visible,.bar input:focus-visible,.chips button:focus-visible{outline:3px solid #5fd596;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.lg img,.lg svg{animation:none}.chat,.chat.on{transition:none}}
+@media print{.chat{display:none}}`;
   var FALLBACK = '<svg viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd596"/><stop offset="1" stop-color="#0e5f37"/></linearGradient></defs><path d="M60 6 106 24v34c0 28-20 48-46 56C34 106 14 86 14 58V24z" fill="url(#g)"/><path d="M60 38c-10-6-22-6-30-3v40c8-3 20-3 30 3 10-6 22-6 30-3V35c-8-3-20-3-30 3z" fill="#fff"/></svg>';
   var LOGO = '<img src="/logo.png" alt="">';
 
@@ -53,8 +44,7 @@
     host.id = 'ai-chat-host';
     var root = host.attachShadow({ mode: 'open' });
     root.innerHTML = '<style>' + CSS + '</style>' +
-      '<div id="dock"><span class="tip" id="tip">اسأل مساعد الفرقة الأولى</span><button class="fab" id="fab" aria-label="فتح مساعد الفرقة الأولى"><span class="ai">AI</span></button></div>' +
-      '<section class="chat" id="chat" role="dialog" aria-label="مساعد الفرقة الأولى">' +
+            '<section class="chat" id="chat" role="dialog" aria-label="مساعد الفرقة الأولى">' +
       '<div class="top"><div class="lg" style="width:36px;height:36px">' + LOGO + '</div><b>مساعد الفرقة الأولى<small id="q"></small></b><button class="x" id="x" aria-label="إغلاق">×</button></div>' +
       '<div class="body" id="body"><div class="hero" id="hero"><div class="lg">' + LOGO + '</div><h2>أهلاً بيك يا بطل</h2><p>اسألني عن الملخصات والجداول وآخر المنشورات في الموقع.</p>' +
       '<div class="chips"><button>فين ملخص الفقه؟</button><button>امتى الامتحانات؟</button><button>في ايه جديد؟</button></div></div></div>' +
@@ -64,7 +54,7 @@
       im.addEventListener('error', function () { var d = document.createElement('div'); d.innerHTML = FALLBACK; im.replaceWith(d.firstChild); });
     });
     var $ = function (id) { return root.getElementById(id); };
-    var dock = $('dock'), tip = $('tip'), fab = $('fab'), chat = $('chat'), body = $('body'), inp = $('in'), sendBtn = $('s');
+    var chat = $('chat'), body = $('body'), inp = $('in'), sendBtn = $('s');
 
     // يظهر بعد تسجيل الدخول بس
     function loggedIn() {
@@ -73,13 +63,7 @@
       var lo = document.getElementById('lo');
       return lo ? !lo.hidden : true;
     }
-    var shown = null;
-    function vis() {
-      var ok = loggedIn();
-      if (ok === shown) return; shown = ok;
-      dock.style.display = ok ? '' : 'none';
-      if (!ok && chat.classList.contains('on')) close();
-    }
+    function vis() { if (!loggedIn() && chat.classList.contains('on')) close(); }
     // الثيم
     var mq = matchMedia('(prefers-color-scheme: dark)');
     function theme() {
@@ -91,38 +75,6 @@
     new MutationObserver(theme).observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     if (mq.addEventListener) mq.addEventListener('change', theme);
 
-    // الكرة: سحب وتحريك
-    var S = 66, M = 8;
-    function put(x, y) {
-      x = Math.min(Math.max(x, M), innerWidth - S - M);
-      y = Math.min(Math.max(y, M + 44), innerHeight - S - M);
-      dock.style.left = x + 'px'; dock.style.top = y + 'px';
-      var r = x >= innerWidth / 2, dn = y < 74;
-      tip.style.left = r ? 'auto' : '0'; tip.style.right = r ? '0' : 'auto';
-      tip.style.bottom = dn ? 'auto' : 'calc(100% + 12px)'; tip.style.top = dn ? 'calc(100% + 12px)' : 'auto';
-      tip.classList.toggle('r', r); tip.classList.toggle('dn', dn);
-    }
-    var sv = null; try { sv = JSON.parse(localStorage.getItem('aiPos')); } catch (e) {}
-    put(sv ? sv.x : 16, sv ? sv.y : innerHeight - S - 24);
-    addEventListener('resize', function () { var b = dock.getBoundingClientRect(); put(b.left, b.top); });
-    var sx, sy, ox, oy, down = false, moved = false;
-    fab.addEventListener('pointerdown', function (e) {
-      down = true; moved = false; sx = e.clientX; sy = e.clientY;
-      var b = dock.getBoundingClientRect(); ox = b.left; oy = b.top;
-      try { fab.setPointerCapture(e.pointerId); } catch (_) {}
-    });
-    fab.addEventListener('pointermove', function (e) {
-      if (!down) return;
-      var dx = e.clientX - sx, dy = e.clientY - sy;
-      if (!moved && Math.hypot(dx, dy) < 6) return;
-      moved = true; put(ox + dx, oy + dy);
-    });
-    fab.addEventListener('pointerup', function () {
-      down = false;
-      if (moved) { var b = dock.getBoundingClientRect(); try { localStorage.setItem('aiPos', JSON.stringify({ x: b.left, y: b.top })); } catch (e) {} }
-    });
-    fab.addEventListener('pointercancel', function () { down = false; });
-
     // فتح وإغلاق (بحجم الشاشة الفعلي حتى مع الكيبورد)
     var prevOv = '';
     function fit() {
@@ -132,21 +84,27 @@
     }
     if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
     function open() {
-      var b = dock.getBoundingClientRect();
-      chat.style.setProperty('--ox', (b.left + S / 2) / innerWidth * 100 + '%');
-      chat.style.setProperty('--oy', (b.top + S / 2) / innerHeight * 100 + '%');
-      fit(); tip.style.display = 'none'; dock.style.visibility = 'hidden';
+      var el = document.getElementById('bnAI'), ref = el && (el.querySelector('.bn-ball') || el), r = ref && ref.getBoundingClientRect();
+      var cx = r ? r.left + r.width / 2 : innerWidth / 2, cy = r ? r.top + r.height / 2 : innerHeight - 40;
+      chat.style.setProperty('--ox', cx / innerWidth * 100 + '%');
+      chat.style.setProperty('--oy', cy / innerHeight * 100 + '%');
+      fit();
       prevOv = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
       chat.classList.add('on'); showQuota();
       setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 600);
     }
     function close() {
-      chat.classList.remove('on'); dock.style.visibility = '';
+      chat.classList.remove('on');
       document.documentElement.style.overflow = prevOv;
     }
-    fab.addEventListener('click', function () { if (moved) { moved = false; return; } open(); });
+    // يُستدعى من دايرة المساعد في الشريط السفلي
+    window.openAIChat = function () {
+      if (!loggedIn()) return false;
+      if (!chat.classList.contains('on')) open();
+      return true;
+    };
     $('x').addEventListener('click', close);
-    dock.style.display = 'none'; vis(); setInterval(vis, 400);
+    setInterval(vis, 400);
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && chat.classList.contains('on')) close(); });
 
     // محتوى الصفحة (يتسحب تلقائياً من الكروت)

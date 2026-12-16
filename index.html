@@ -1380,6 +1380,12 @@ addEventListener("scroll",vis,{passive:true});vis();
 </script>
 
 
+
+
+
+
+
+
 <style id="bn-css">
 :root{--bn-h:66px;--bn-z:50}
 body{padding-bottom:calc(var(--bn-h) + 28px + env(safe-area-inset-bottom,0px))!important}
@@ -1408,11 +1414,10 @@ background:linear-gradient(160deg,#2bb06b 0%,#1f8f55 45%,#0e5f37 100%);box-shado
 #bn .bn-cl{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-weight:800;font-size:clamp(10px,3.05vw,12px);line-height:1.25;white-space:nowrap}
 @keyframes bnPulse{0%{transform:scale(.95);opacity:.65}100%{transform:scale(1.45);opacity:0}}
 @keyframes bnTw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(8deg)}}
-[data-bn-x]{opacity:0!important;pointer-events:none!important}
 #bn-t{position:fixed;left:50%;bottom:calc(var(--bn-h) + 46px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:calc(var(--bn-z,50) + 1);background:#0e5f37;color:#fff;font:700 13px/1.5 var(--ui,"Cairo",sans-serif);padding:8px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
 #bn-t.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){#bn .bn-ball::after,#bn .bn-ball svg{animation:none}#bn{transition:none}}
-.radio{bottom:calc(var(--bn-h) + env(safe-area-inset-bottom,0px) + 6px);padding-bottom:10px}
+.radio{bottom:calc(var(--bn-h) + env(safe-area-inset-bottom,0px) + 54px);padding-bottom:0}
 </style>
 
 <nav id="bn" aria-label="التنقل السفلي"><div class="bn-row">
@@ -1454,50 +1459,33 @@ background:linear-gradient(160deg,#2bb06b 0%,#1f8f55 45%,#0e5f37 100%);box-shado
     var a=document.activeElement;
     if(!(a&&a.closest&&a.closest("input,textarea,select,[contenteditable=true]")))bn.classList.remove("off");
   },150)});
-  /* ----- ربط زر المساعد الذكي بـ chat-widget.js ----- */
-  var before=new Set();[].forEach.call(document.body.children,function(n){before.add(n)});
-  var L=null,tt;
+  /* ----- زر المساعد الذكي: يفتح الشات من chat-widget.js ----- */
+  var tt;
   function toast(t){var b=document.getElementById("bn-t");b.textContent=t;b.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){b.classList.remove("on")},2200)}
-  function find(){
-    if(L&&document.contains(L))return L;
-    var vh=innerHeight,best=null,bs=1e9;
-    [].forEach.call(document.body.children,function(r){
-      if(before.has(r)||r===bn||r.id==="bn-t"||/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(r.tagName))return;
-      var list=[r].concat([].slice.call(r.querySelectorAll("*"),0,80));
-      list.forEach(function(el){
-        var rc=el.getBoundingClientRect();
-        if(rc.width<36||rc.width>110||rc.height<36||rc.height>110||rc.bottom<vh-300)return;
-        var cs=getComputedStyle(el);
-        if(!(el.tagName==="BUTTON"||el.tagName==="A"||el.getAttribute("role")==="button"||cs.cursor==="pointer"||el.onclick))return;
-        var s=Math.abs(rc.width-56)+Math.abs(rc.height-56);
-        if(s<bs){bs=s;best=el}
-      });
-    });
-    if(best){
-      L=best;
-      var big=[].some.call(L.querySelectorAll("*"),function(d){return d.getBoundingClientRect().height>130});
-      if(!big)L.setAttribute("data-bn-x","");
+  /* توافق مع النسخة القديمة من chat-widget.js: إخفاء الكرة العائمة القديمة وتشغيل الشات من زر الشريط */
+  function legacy(){
+    var h=document.getElementById("ai-chat-host"),r=h&&h.shadowRoot,d=r&&r.getElementById("dock"),f=r&&r.getElementById("fab");
+    return d&&f?{d:d,f:f}:null;
+  }
+  function hideOld(){
+    if(typeof window.openAIChat==="function")return;
+    var l=legacy();
+    if(l){l.d.style.setProperty("opacity","0","important");l.d.style.setProperty("pointer-events","none","important")}
+  }
+  var n=0,iv=setInterval(function(){hideOld();if(++n>60)clearInterval(iv)},250);
+  addEventListener("load",hideOld);
+  ai.addEventListener("click",function(){
+    if(typeof window.openAIChat==="function"){
+      if(window.openAIChat()===false)toast("سجّل دخولك الأول لاستخدام المساعد");
+      return;
     }
-    return L;
-  }
-  new MutationObserver(function(){find()}).observe(document.body,{childList:true});
-  addEventListener("load",function(){setTimeout(find,400);setTimeout(find,2000)});
-  function press(el){
-    ["pointerdown","mousedown","pointerup","mouseup","click"].forEach(function(t){
-      var C=t.indexOf("pointer")===0&&window.PointerEvent?PointerEvent:MouseEvent;
-      el.dispatchEvent(new C(t,{bubbles:true,cancelable:true,view:window}));
-    });
-  }
-  function openAI(){
-    var w=window,fn=null,i,o,n=["openChat","openChatWidget","toggleChat"];
-    for(i=0;i<n.length;i++)if(typeof w[n[i]]==="function"){fn=w[n[i]];break}
-    if(!fn){o=w.ChatWidget||w.chatWidget||w.chat;if(o)fn=o.toggle||o.open;if(fn){fn.call(o);return true}}
-    else{fn();return true}
-    var l=find();
-    if(l){press(l);return true}
-    return false;
-  }
-  ai.addEventListener("click",function(){if(!openAI())toast("المساعد الذكي يُحمَّل… حاول بعد لحظة")});
+    var l=legacy();
+    if(!l){toast("المساعد الذكي يُحمَّل… حاول بعد لحظة");return}
+    if(document.documentElement.dataset.auth==="out"){toast("سجّل دخولك الأول لاستخدام المساعد");return}
+    var ball=ai.querySelector(".bn-ball"),r=ball.getBoundingClientRect();
+    l.d.style.left=(r.left+r.width/2-33)+"px";l.d.style.top=(r.top+r.height/2-33)+"px";
+    l.f.click();hideOld();
+  });
 })();
 </script>
 
