@@ -526,6 +526,30 @@ html[data-theme=dark] #radio .radio-card{border-color:#3fcf85;box-shadow:0 0 0 4
 #v-exams .post:has(a.dl)::before{content:"";float:right;width:76px;height:98px;margin:-2px 0 0 14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 108'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffa35c'/%3E%3Cstop offset='1' stop-color='%23e8590c'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='150%25'%3E%3CfeDropShadow dx='0' dy='5' stdDeviation='3.5' flood-color='%23b24508' flood-opacity='.35'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M16 4h34l24 24v54a10 10 0 0 1-10 10H16A10 10 0 0 1 6 82V14A10 10 0 0 1 16 4z' fill='url(%23a)'/%3E%3Cpath d='M50 4l24 24H60a10 10 0 0 1-10-10z' fill='%23ffd2ad'/%3E%3Crect x='2' y='46' width='66' height='26' rx='8' fill='%23c94a08'/%3E%3Ctext x='35' y='65' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='17' fill='%23fff' text-anchor='middle'%3EPPTX%3C/text%3E%3C/svg%3E") center/contain no-repeat}
 #v-exams .post>div[style*="margin-top"]{clear:both}
 .seg a{display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1.4}
+
+/* ===== التعليقات الصوتية ===== */
+.composer{flex-wrap:wrap}
+.vmic{flex:0 0 auto;min-width:52px;height:52px;padding:0 14px;font-size:20px;line-height:1;background:var(--canvas);color:var(--fg);border:1px solid var(--divider);border-radius:14px}
+.vmic:hover{background:var(--surface)}
+.vmic:disabled,.vb:disabled{opacity:.5;cursor:not-allowed}
+.vmic.rec{background:#e5484d;color:#fff;border-color:#e5484d;animation:vpulse 1.2s ease-in-out infinite}
+@keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.45)}50%{box-shadow:0 0 0 8px rgba(229,72,77,0)}}
+.vbar{flex:0 0 100%;order:9;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--divider);border-radius:14px;background:var(--surface);color:var(--fg)}
+.vbar[hidden]{display:none}
+.vbar audio{flex:1 1 200px;min-width:0;max-width:100%;height:40px}
+.vdot{width:11px;height:11px;border-radius:50%;background:#e5484d;animation:vblink 1s steps(2,start) infinite}
+@keyframes vblink{to{opacity:.25}}
+.vtime{font-family:var(--body);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.vb{background:var(--canvas);color:var(--fg);border:1px solid var(--divider)}
+.vb.vb-x{color:#d6336c}
+.vplay{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.vplay audio{flex:1 1 220px;min-width:0;max-width:100%;height:42px}
+.vplay .vtime{color:var(--muted);font-size:12.5px}
+.vplay .verr{font-size:12.5px;color:#d6336c}
+@media(prefers-reduced-motion:reduce){.vmic.rec,.vdot{animation:none}}
+html[data-theme=dark] .vbar{background:#141c18;border-color:#2a3631;color:#eaf1ed}
+html[data-theme=dark] .vmic,html[data-theme=dark] .vb{background:#1b2520;border-color:#2a3631;color:#eaf1ed}
+html[data-theme=dark] .vmic.rec{background:#e5484d;border-color:#e5484d;color:#fff}
 </style><script src="/theme.js"></script></head>
 <body data-mode="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="t1O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#046b45"/><stop offset="1" stop-color="#1fbf7a"/></linearGradient><linearGradient id="t1I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t2O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b0a24"/><stop offset="1" stop-color="#c2183f"/></linearGradient><linearGradient id="t2I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient><linearGradient id="t3O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15120c"/><stop offset="1" stop-color="#3a3020"/></linearGradient><linearGradient id="t3I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#ffb800"/></linearGradient><linearGradient id="t4O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b12"/><stop offset="1" stop-color="#d9904a"/></linearGradient><linearGradient id="t4I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2c4"/><stop offset="1" stop-color="#f0b57a"/></linearGradient><linearGradient id="t5O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient><linearGradient id="t5I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fff0b3"/></linearGradient><linearGradient id="t6O" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b1b9e"/><stop offset="1" stop-color="#9a5cff"/></linearGradient><linearGradient id="t6I" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd24d"/></linearGradient></defs></svg>
 
@@ -694,13 +718,118 @@ function avOf(photo,name){const p=pu(photo);if(p){const i=el("img","av");i.src=p
 const VBP="M23.4 12.0 L23.2 12.7 L22.8 13.4 L22.2 14.0 L21.6 14.6 L21.1 15.1 L20.7 15.6 L20.6 16.2 L20.6 17.0 L20.6 17.8 L20.6 18.6 L20.4 19.4 L20.0 20.0 L19.4 20.4 L18.6 20.6 L17.8 20.6 L17.0 20.6 L16.2 20.6 L15.6 20.7 L15.1 21.1 L14.6 21.6 L14.0 22.2 L13.4 22.8 L12.7 23.2 L12.0 23.4 L11.3 23.2 L10.6 22.8 L10.0 22.2 L9.4 21.6 L8.9 21.1 L8.4 20.7 L7.8 20.6 L7.0 20.6 L6.2 20.6 L5.4 20.6 L4.6 20.4 L4.0 20.0 L3.6 19.4 L3.4 18.6 L3.4 17.8 L3.4 17.0 L3.4 16.2 L3.3 15.6 L2.9 15.1 L2.4 14.6 L1.8 14.0 L1.2 13.4 L0.8 12.7 L0.7 12.0 L0.8 11.3 L1.2 10.6 L1.8 10.0 L2.4 9.4 L2.9 8.9 L3.3 8.4 L3.4 7.8 L3.4 7.0 L3.4 6.2 L3.4 5.4 L3.6 4.6 L4.0 4.0 L4.6 3.6 L5.4 3.4 L6.2 3.4 L7.0 3.4 L7.8 3.4 L8.4 3.3 L8.9 2.9 L9.4 2.4 L10.0 1.8 L10.6 1.2 L11.3 0.8 L12.0 0.7 L12.7 0.8 L13.4 1.2 L14.0 1.8 L14.6 2.4 L15.1 2.9 L15.6 3.3 L16.2 3.4 L17.0 3.4 L17.8 3.4 L18.6 3.4 L19.4 3.6 L20.0 4.0 L20.4 4.6 L20.6 5.4 L20.6 6.2 L20.6 7.0 L20.6 7.8 L20.7 8.4 L21.1 8.9 L21.6 9.4 L22.2 10.0 L22.8 10.6 L23.2 11.3Z";
 function vbEl(){const t=document.createElement("span");t.style.cssText="display:inline-flex;vertical-align:middle";t.innerHTML='<svg class="vb" viewBox="0 0 24 24" width="17" height="17" role="img" aria-label="حساب موثّق"><title>حساب موثّق</title><path d="'+VBP+'" fill="#1d9bf0"/><path d="M7.4 12.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';return t}
 const ago=t=>t?new Date(t).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}):"";
-function postComment(text,parentId){
-  text=text.trim();if(!text||!user)return;
+/* ============ التعليقات الصوتية (Cloudinary) ============ */
+const CLD={url:"https://api.cloudinary.com/v1_1/bv8mveax/video/upload",preset:"voice_comments"},VMAX=60;
+const VOICES=new Set();
+const mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+function vMime(){if(!window.MediaRecorder)return"";for(const m of["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus","audio/aac"]){try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}}return""}
+const vExt=m=>/mp4|aac/.test(m)?"m4a":/ogg/.test(m)?"ogg":"webm";
+function voiceUI(host,before){
+  const mic=el("button","btn vmic","🎤"),bar=el("div","vbar");
+  mic.type="button";mic.title="تسجيل تعليق صوتي";mic.setAttribute("aria-label","تسجيل تعليق صوتي");bar.hidden=true;
+  host.insertBefore(mic,before||null);host.append(bar);
+  let rec=null,stream=null,chunks=[],t0=0,tick=0,url="",timer=null;
+  const api={blob:null,duration:0,ext:"webm",host,
+    get has(){return !!this.blob},
+    get recording(){return !!rec&&rec.state==="recording"},
+    lock(on){mic.disabled=!!on;bar.querySelectorAll("button").forEach(x=>x.disabled=!!on)},
+    reset,start,stop};
+  function stopTracks(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+  function micIdle(){mic.classList.remove("rec");mic.textContent="🎤";mic.title="تسجيل تعليق صوتي"}
+  function recUI(){
+    mic.classList.add("rec");mic.textContent="⏹";mic.title="إيقاف التسجيل";
+    const dot=el("span","vdot"),sb=el("button","btn btn-sm vb","إيقاف وحفظ"),cb=el("button","btn btn-sm vb vb-x","إلغاء");
+    timer=el("span","vtime","0:00 / "+mmss(VMAX));
+    sb.type=cb.type="button";sb.onclick=stop;cb.onclick=reset;
+    bar.replaceChildren(dot,timer,sb,cb);bar.hidden=false;
+  }
+  function readyUI(){
+    micIdle();url=URL.createObjectURL(api.blob);
+    const a=document.createElement("audio");a.controls=true;a.preload="metadata";a.src=url;
+    const d=el("span","vtime","🎤 "+mmss(api.duration)),x=el("button","btn btn-sm vb vb-x","حذف");
+    x.type="button";x.onclick=reset;
+    bar.replaceChildren(d,a,x);bar.hidden=false;
+  }
+  function reset(){
+    clearInterval(tick);tick=0;
+    if(rec){rec.onstop=null;rec.ondataavailable=null;if(rec.state!=="inactive"){try{rec.stop()}catch(e){}}rec=null}
+    stopTracks();chunks=[];api.blob=null;api.duration=0;
+    if(url){URL.revokeObjectURL(url);url=""}
+    micIdle();bar.hidden=true;bar.replaceChildren();
+  }
+  function stop(){if(rec&&rec.state==="recording"){try{rec.stop()}catch(e){reset()}}}
+  async function start(){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){alert("متصفحك لا يدعم تسجيل الصوت.");return}
+    reset();
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+    catch(e){stream=null;alert("تعذّر الوصول إلى الميكروفون. اسمح للموقع باستخدامه من إعدادات المتصفح ثم حاول مرة أخرى.");return}
+    let mime=vMime();
+    try{rec=new MediaRecorder(stream,Object.assign({audioBitsPerSecond:32000},mime?{mimeType:mime}:{}))}
+    catch(e){stopTracks();rec=null;alert("تعذّر بدء التسجيل على هذا المتصفح.");return}
+    mime=(rec.mimeType||mime||"audio/webm").split(";")[0];
+    const r=rec;chunks=[];
+    r.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    r.onstop=()=>{
+      clearInterval(tick);tick=0;stopTracks();
+      const sec=Math.min(VMAX,Math.max(1,Math.round((Date.now()-t0)/1000)));
+      const b=new Blob(chunks,{type:mime});chunks=[];rec=null;
+      if(b.size<300){alert("لم يُسجَّل أي صوت، حاول مرة أخرى.");reset();return}
+      api.blob=b;api.duration=sec;api.ext=vExt(mime);readyUI();
+    };
+    r.start();t0=Date.now();recUI();
+    tick=setInterval(()=>{const t=(Date.now()-t0)/1000;if(timer)timer.textContent=mmss(Math.min(t,VMAX))+" / "+mmss(VMAX);if(t>=VMAX)stop()},250);
+  }
+  mic.onclick=()=>{api.recording?stop():start()};
+  VOICES.add(api);
+  return api;
+}
+async function uploadVoice(v){
+  const fd=new FormData();
+  fd.append("file",v.blob,"voice."+v.ext);
+  fd.append("upload_preset",CLD.preset);
+  const r=await fetch(CLD.url,{method:"POST",body:fd});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.secure_url)throw new Error((d.error&&d.error.message)||"upload failed");
+  return d.secure_url;
+}
+const CLDRE=/^https:\/\/res\.cloudinary\.com\/bv8mveax\/[\w\-./%~:@+,=]+$/;
+const ATYPES={webm:"audio/webm",ogg:"audio/ogg",m4a:"audio/mp4",mp3:"audio/mpeg"};
+function audioEl(c){
+  const u=c.audioUrl;
+  if(typeof u!=="string"||u.length>500||!CLDRE.test(u))return null;
+  const w=el("div","vplay"),a=document.createElement("audio");
+  a.controls=true;a.preload="none";
+  const ext=((u.match(/\.(\w+)$/)||[])[1]||"").toLowerCase();
+  const add=(src,type)=>{const o=document.createElement("source");o.src=src;if(type)o.type=type;a.append(o)};
+  add(u,ATYPES[ext]);
+  if(ext&&ext!=="mp3")add(u.replace(/\.\w+$/,".mp3"),"audio/mpeg"); /* بديل متوافق مع أي متصفح */
+  a.lastChild.addEventListener("error",()=>{if(!w.querySelector(".verr"))w.append(el("span","verr","تعذّر تشغيل المقطع"))});
+  const d=Number(c.duration);
+  if(isFinite(d)&&d>0&&d<=VMAX+5)w.append(el("span","vtime","🎤 "+mmss(d)));
+  w.append(a);
+  return w;
+}
+async function sendWith(btn,voice,fn){
+  if(voice.recording){alert("أنهِ التسجيل أولاً (اضغط إيقاف وحفظ).");return false}
+  const old=btn.textContent;btn.disabled=true;if(voice.has)btn.textContent="جارٍ الرفع…";voice.lock(true);
+  try{return await fn()}finally{btn.disabled=false;btn.textContent=old;voice.lock(false)}
+}
+async function postComment(text,parentId,voice){
+  text=(text||"").trim();const hasV=!!(voice&&voice.has);
+  if((!text&&!hasV)||!user)return false;
+  let audioUrl="";
+  if(hasV){try{audioUrl=await uploadVoice(voice)}catch(e){alert("تعذّر رفع التعليق الصوتي. تحقق من الاتصال وحاول مرة أخرى.");return false}}
   const d={uid:user.uid,name:me.slice(0,60),photo:pu(user.photoURL),text:text.slice(0,1000),createdAt:serverTimestamp()};
   if(parentId)d.parentId=parentId;
-  return push(ref(rtdb,base),d).then(()=>{if(window.__notifyComment)window.__notifyComment(text)}).catch(()=>alert("تعذّر الإرسال. تأكد من تفعيل القواعد والاتصال."));
+  if(audioUrl){d.audioUrl=audioUrl;d.duration=voice.duration}
+  try{await push(ref(rtdb,base),d)}catch(e){alert("تعذّر الإرسال. تأكد من تفعيل القواعد والاتصال.");return false}
+  try{if(window.__notifyComment)window.__notifyComment(text||"🎤 تعليق صوتي")}catch(e){}
+  return true;
 }
-$("send").onclick=async()=>{const t=$("txt");await postComment(t.value);t.value=""};
+list.addEventListener("play",e=>{list.querySelectorAll("audio").forEach(x=>{if(x!==e.target)x.pause()})},true);
+const mainVoice=voiceUI($("send").parentElement,$("send"));
+$("send").onclick=async()=>{const t=$("txt");if(await sendWith($("send"),mainVoice,()=>postComment(t.value,null,mainVoice))){t.value="";mainVoice.reset()}};
+addEventListener("pagehide",()=>VOICES.forEach(v=>v.reset()));
 const REACTS=[{k:"like",e:"👍",l:"إعجاب"},{k:"love",e:"❤️",l:"أحببته"},{k:"haha",e:"😂",l:"أضحكني"},{k:"wow",e:"😮",l:"واو"},{k:"sad",e:"😢",l:"أحزنني"},{k:"angry",e:"😡",l:"أغضبني"}];
 const RMAP=Object.fromEntries(REACTS.map(r=>[r.k,r]));
 const rk=v=>typeof v==="string"?v:(v&&v.k);
@@ -803,11 +932,11 @@ function node(c,replies){
   n.append(avOf(c.photo||(user&&c.uid===user.uid?user.photoURL:""),c.name),nsp);
   PROFILES.set(c.uid,{name:c.name,photo:c.photo||""});w.dataset.cid=c.id;cur.add(c.id);els.set(c.id,w);
   if(!REDUCED&&!shown.has(c.id)&&!(c.parentId&&!shown.has(c.parentId))){w.classList.add("c-drop");w.style.setProperty("--d",Math.min(dropN++*.1,1)+"s")}
-  n.append(el("span","tm",ago(c.createdAt)));b.append(n,linkify(c.text));w.append(b);
+  n.append(el("span","tm",ago(c.createdAt)));b.append(n);if(c.text||!audioEl(c))b.append(linkify(c.text||""));{const ap=audioEl(c);if(ap)b.append(ap)}w.append(b);
   const act=el("div","cact");reactBar(c,act);
   const box=el("div","composer hidden"),ta=el("textarea");ta.placeholder=c.parentId?"اكتب ردك على "+c.name+"…":"اكتب ردك…";
-  const ok=el("button","btn btn-dark btn-sm","إرسال");ok.onclick=async()=>{const v=ta.value.trim();if(!v)return;await postComment((c.parentId?"@"+c.name+" ":"")+v,c.parentId||c.id);ta.value="";box.classList.add("hidden")};
-  box.append(ta,ok);
+  const ok=el("button","btn btn-dark btn-sm","إرسال");ok.onclick=async()=>{const v=ta.value.trim();if(!v&&!rv.has&&!rv.recording)return;const t=v?(c.parentId?"@"+c.name+" ":"")+v:"";if(await sendWith(ok,rv,()=>postComment(t,c.parentId||c.id,rv))){ta.value="";rv.reset();box.classList.add("hidden")}};
+  box.append(ta,ok);const rv=voiceUI(box,ok);
   {const r=el("button","","رد");r.onclick=()=>{box.classList.toggle("hidden");ta.focus()};act.append(r)}
   if(c.uid===user.uid){const x=el("button","","حذف");x.onclick=()=>{if(confirm("حذف هذا التعليق؟"))remove(ref(rtdb,base+"/"+c.id)).catch(()=>alert("لا يمكنك حذف هذا التعليق."))};act.append(x)}
   w.append(act,box);
@@ -854,7 +983,7 @@ function renderForum(s){
     let n=e.nextElementSibling;while(n&&!(n.dataset.cid&&cur.has(n.dataset.cid)))n=n.nextElementSibling;
     gone.push({e,h:e.offsetHeight,pid:p&&p.dataset.cid,next:n&&n.dataset.cid});
   });
-  list.replaceChildren();
+  list.replaceChildren();VOICES.forEach(v=>{if(v!==mainVoice&&!v.host.isConnected){v.reset();VOICES.delete(v)}});
   if(!top.length)list.append(el("div","empty","لا توجد تعليقات بعد. كن أول من يكتب."));else list.append(frag);
   shown=cur;
   gone.forEach(breakAway);
@@ -877,7 +1006,7 @@ function startForum(){
 function stopForum(){if(unsubForum){unsubForum();unsubForum=null}pending=null}
 /* فتح الاتصال عند دخول المنتدى، وإغلاقه بعد 5 ثوانٍ من الخروج منه */
 function forumOn(){clearTimeout(netTimer);goOnline(rtdb);startForum()}
-function forumOff(){stopForum();clearTimeout(netTimer);netTimer=setTimeout(()=>goOffline(rtdb),5000)}
+function forumOff(){mainVoice.reset();stopForum();clearTimeout(netTimer);netTimer=setTimeout(()=>goOffline(rtdb),5000)}
 /* إيقاف الاتصال عند إخفاء التبويب وإعادته عند الرجوع (لو الطالب في المنتدى) */
 document.addEventListener("visibilitychange",()=>{
   if(!user)return;
@@ -932,7 +1061,7 @@ onAuthStateChanged(auth,u=>{
     route();
   }else{
     user=null;pending=null;shown=new Set();
-    stopForum();goOffline(rtdb);
+    mainVoice.reset();stopForum();goOffline(rtdb);
     list.replaceChildren();
     history.replaceState(null,"",location.pathname);
     root.dataset.auth="out";
