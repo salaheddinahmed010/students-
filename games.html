@@ -491,5 +491,39 @@ function key(){var h=new Date().getHours();return h>=4&&h<7?"dawn":h>=7&&h<16?"d
 function ap(){var k=key();if(k===cur||!bg)return;cur=k;bg.style.backgroundImage='url("'+H[k]+'")'}
 ap();setInterval(ap,60000);document.addEventListener("visibilitychange",ap);
 function sc(){document.body.classList.toggle("ph-scrolled",scrollY>110)}addEventListener("scroll",sc,{passive:true});sc()})();</script>
+<style id="time-css">
+html[data-time=sunset]::after,html[data-time=dawn]::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;mix-blend-mode:multiply}
+html[data-time=sunset]::after{background:rgba(255,190,90,.22)}
+html[data-time=dawn]::after{background:rgba(190,185,245,.16)}
+</style>
+<script id="time-theme">
+(function(){
+var HUE={dawn:228,sunset:33,night:218},orig=new WeakMap(),root=document.documentElement,last="";
+function key(){var h=new Date().getHours();return h>=4&&h<8?"dawn":h>=8&&h<15?"day":h>=15&&h<18?"sunset":"night"}
+function shift(r,g,b,t){
+ var M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/510;if(!d)return null;
+ var s=d/255/(1-Math.abs(2*l-1)),h=60*(M==r?((g-b)/d+6)%6:M==g?(b-r)/d+2:(r-g)/d+4);
+ if(h<85||h>175||s<.06)return null;
+ if(t=="night")s=Math.min(1,s*1.1);
+ var f=function(n){var k=(n+HUE[t]/30)%12;return Math.round(255*(l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1))))};
+ return [f(0),f(8),f(4)]}
+function conv(css,t){
+ return css.replace(/(#|%23)([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z_-])/g,function(x,p,v){
+  var w=v.length<5?v.replace(/./g,"$&$&"):v,c=shift(parseInt(w.slice(0,2),16),parseInt(w.slice(2,4),16),parseInt(w.slice(4,6),16),t);
+  return c?p+c.map(function(n){return(n<16?"0":"")+n.toString(16)}).join("")+w.slice(6):x
+ }).replace(/(rgba?\()\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g,function(x,p,r,g,b){var c=shift(+r,+g,+b,t);return c?p+c.join(","):x})}
+function walk(rules,t){for(var i=0;i<rules.length;i++){var r=rules[i];
+ if(r.style){if(!orig.has(r))orig.set(r,r.style.cssText);var o=orig.get(r),n=t=="day"?o:conv(o,t);if(n!==r.style.cssText)r.style.cssText=n}
+ if(r.cssRules)walk(r.cssRules,t)}}
+function apply(){
+ var t=key();root.dataset.time=t;
+ if(t=="night")root.dataset.theme="dark";else delete root.dataset.theme;
+ for(var i=0;i<document.styleSheets.length;i++){var s=document.styleSheets[i];if(s.ownerNode&&s.ownerNode.id=="time-css")continue;try{walk(s.cssRules,t)}catch(e){}}
+ var m=document.querySelector("meta[name=theme-color]");if(m)m.content={dawn:"#e8e6f6",day:"#f6f9f7",sunset:"#f6dfb8",night:"#0c1224"}[t]}
+apply();
+document.addEventListener("DOMContentLoaded",apply);addEventListener("load",function(){apply();setTimeout(apply,1500)});
+setInterval(apply,60000);document.addEventListener("visibilitychange",apply);
+})();
+</script>
 </body>
 </html>

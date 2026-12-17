@@ -73,6 +73,33 @@
     theme();
     new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     new MutationObserver(theme).observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+    // ألوان المساعد تتبع توقيت الموقع
+    var HUE = { dawn: 228, sunset: 33, night: 218 };
+    var sheet = root.querySelector('style'), baseCss = sheet.textContent;
+    function tint(css, h) {
+      return css.replace(/#([0-9a-f]{6})\b|rgba\((\d+),\s*(\d+),\s*(\d+)/gi, function (x, hex, r, g, b) {
+        var c = hex ? [0, 2, 4].map(function (i) { return parseInt(hex.substr(i, 2), 16); }) : [+r, +g, +b];
+        var M = Math.max.apply(0, c), m = Math.min.apply(0, c), d = M - m, l = (M + m) / 510;
+        if (!d) return x;
+        var s = d / 255 / (1 - Math.abs(2 * l - 1));
+        var old = 60 * (M === c[0] ? ((c[1] - c[2]) / d + 6) % 6 : M === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4);
+        if (old < 85 || old > 175 || s < 0.06) return x;
+        var out = [0, 8, 4].map(function (n) {
+          var k = (n + h / 30) % 12;
+          return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+        });
+        return hex ? '#' + out.map(function (v) { return (v < 16 ? '0' : '') + v.toString(16); }).join('') : 'rgba(' + out.join(',');
+      });
+    }
+    function byTime() {
+      var t = document.documentElement.getAttribute('data-time');
+      if (!t) return;
+      var css = HUE[t] ? tint(baseCss, HUE[t]) : baseCss;
+      if (sheet.textContent !== css) sheet.textContent = css;
+      host.classList.toggle('dark', t === 'night');
+    }
+    new MutationObserver(byTime).observe(document.documentElement, { attributes: true, attributeFilter: ['data-time', 'data-theme'] });
+    byTime();
     if (mq.addEventListener) mq.addEventListener('change', theme);
 
     // فتح وإغلاق (بحجم الشاشة الفعلي حتى مع الكيبورد)

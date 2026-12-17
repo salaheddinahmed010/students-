@@ -11,6 +11,7 @@
     "#isl-bg i{position:absolute;bottom:-40px;display:block;background:url(\"data:image/svg+xml,"+star+"\") center/contain no-repeat;opacity:0;will-change:transform,opacity;animation:islFly linear infinite}"+
     "@keyframes islFly{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:var(--o,.3)}85%{opacity:var(--o,.3)}100%{transform:translate3d(var(--dx,20px),-112vh,0) rotate(var(--r,90deg));opacity:0}}"+
     "@media (prefers-reduced-motion:reduce){#isl-bg i{display:none}}";
+  css+="html[data-time=night] #isl-bg{background-color:#0c1224;background-image:radial-gradient(ellipse at 50% 18%,rgba(90,125,200,.18),rgba(0,0,0,0) 62%),url(\"data:image/svg+xml,"+tile+"\");opacity:1}html[data-time=night] #isl-bg i{filter:brightness(.55)}html[data-time=sunset] #isl-bg{background-color:#fbefd9}html[data-time=dawn] #isl-bg{background-color:#f1effa}";
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
   function mk(){
     var d=document.createElement("div");d.id="isl-bg";d.setAttribute("aria-hidden","true");
