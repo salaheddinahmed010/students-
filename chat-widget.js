@@ -33,7 +33,13 @@
 .bar input{flex:1;min-width:0;height:50px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font:500 16px "Cairo",sans-serif;outline:none}
 .send{width:50px;height:50px;border-radius:50%;border:0;background:linear-gradient(180deg,var(--g1),var(--g2));color:#fff;font-size:18px;cursor:pointer;box-shadow:0 8px 16px rgba(14,95,55,.28);flex:none}
 .send:disabled{opacity:.5}
-.x:focus-visible,.send:focus-visible,.bar input:focus-visible,.chips button:focus-visible{outline:3px solid #5fd596;outline-offset:2px}
+.att{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;flex:none}
+.att:disabled{opacity:.5}
+.pv{display:flex;padding:0 14px;flex:none}.pv[hidden]{display:none}
+.pv div{position:relative}.pv img{height:72px;max-width:140px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+.pv button{position:absolute;top:-8px;inset-inline-start:-8px;width:24px;height:24px;border-radius:50%;border:0;background:#222;color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.m img{display:block;max-width:100%;max-height:220px;border-radius:12px;margin-bottom:6px}
+.x:focus-visible,.att:focus-visible,.pv button:focus-visible,.send:focus-visible,.bar input:focus-visible,.chips button:focus-visible{outline:3px solid #5fd596;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.lg img,.lg svg{animation:none}.chat,.chat.on{transition:none}}
 @media print{.chat{display:none}}`;
   var FALLBACK = '<svg viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd596"/><stop offset="1" stop-color="#0e5f37"/></linearGradient></defs><path d="M60 6 106 24v34c0 28-20 48-46 56C34 106 14 86 14 58V24z" fill="url(#g)"/><path d="M60 38c-10-6-22-6-30-3v40c8-3 20-3 30 3 10-6 22-6 30-3V35c-8-3-20-3-30 3z" fill="#fff"/></svg>';
@@ -48,7 +54,8 @@
       '<div class="top"><div class="lg" style="width:36px;height:36px">' + LOGO + '</div><b>مساعد الفرقة الأولى<small id="q"></small></b><button class="x" id="x" aria-label="إغلاق">×</button></div>' +
       '<div class="body" id="body"><div class="hero" id="hero"><div class="lg">' + LOGO + '</div><h2>أهلاً بيك يا بطل</h2><p>اسألني عن الملخصات والجداول وآخر المنشورات في الموقع.</p>' +
       '<div class="chips"><button>فين ملخص الفقه؟</button><button>امتى الامتحانات؟</button><button>في ايه جديد؟</button></div></div></div>' +
-      '<form class="bar" id="f"><input id="in" maxlength="500" placeholder="اكتب سؤالك هنا" autocomplete="off"><button class="send" id="s" aria-label="إرسال">➤</button></form></section>';
+      '<div class="pv" id="pv" hidden></div>' +
+      '<form class="bar" id="f"><button type="button" class="att" id="att" aria-label="إرفاق صورة">📎</button><input type="file" id="fi" accept="image/*" hidden><input id="in" maxlength="500" placeholder="اكتب سؤالك هنا" autocomplete="off"><button class="send" id="s" aria-label="إرسال">➤</button></form></section>';
     document.body.appendChild(host);
     root.querySelectorAll('.lg img').forEach(function (im) {
       im.addEventListener('error', function () { var d = document.createElement('div'); d.innerHTML = FALLBACK; im.replaceWith(d.firstChild); });
@@ -117,7 +124,7 @@
       chat.style.setProperty('--oy', cy / innerHeight * 100 + '%');
       fit();
       prevOv = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
-      chat.classList.add('on'); showQuota();
+      chat.classList.add('on'); showQuota(); warm();
       setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 600);
     }
     function close() {
@@ -169,6 +176,203 @@
       });
       return 'الصفحة: ' + document.title + ' (' + location.pathname + ')\n' + gt + '\n\nروابط عامة:\n' + gl.join('\n').slice(0, 1500) +
         '\n\nالبطاقات (ملخصات/امتحانات/منشورات...):\n' + cards.join('\n').slice(0, 11000);
+    }
+
+    // ===== جولة في الموقع: بيفهرس كل أقسام وصفحات الموقع ويختار الأقرب للسؤال (من غير ما يزوّد استهلاك الذكاء الاصطناعي) =====
+    var EXTRA_PAGES = ['/games.html'];   // صفحات تانية في الموقع تتفهرس (ضيف هنا أي صفحة جديدة)
+    var SKIP_PAGES = /verify|login|admin|__\/auth/i;
+    var SKIPSEL = 'script,style,svg,noscript,template,iframe,video,img,input,textarea,select,#login,#ai-chat-host';
+    var PICK_MAX = 8000, OUTLINE_MAX = 2200, PAGE_MAX = 3500;
+    function norm(s) {
+      return (s || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+        .replace(/[\u0660-\u0669]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/[^\u0621-\u064A0-9a-z\s]/g, ' ');
+    }
+    function stem(w) {
+      w = w.replace(/^(وال|بال|فال|كال|لل|ال)/, '');
+      if (w.length > 4) w = w.replace(/(ات|ون|ين|ها|ه|ي)$/, '');
+      return w;
+    }
+    var STOPS = {};
+    'في ما ماذا هو هي هل ايه اي امتي فين ازاي كام مين عايز عاوز اعرف علي من الي عن ده دي دا بتاع بتاعتي بتاعت بتاعه عند عندك لو ممكن يعني كده انا انت لي لك يا او ان كل بس مع الموقع موجود موجوده فيه فيها قولي قول اديني وريني ورني هات كان كانت'
+      .split(' ').forEach(function (w) { STOPS[norm(w)] = 1; });
+    // كلمات متقاربة: لو الطالب كتب واحدة، بندوّر بالباقي كمان
+    var SYNG = [
+      'امتحان اختبار نماذج اعوام سابقه ورقه امتحانات اختبارات',
+      'ملخص مذكره مراجعه شرح ملازم ملخصات',
+      'اذاعه راديو قران مواعظ صوت استماع تلاوه',
+      'نقاط نقطه نظام ترتيب شرف لعبه العاب تفاعلي مسابقه شهاده ستريك لوحه',
+      'جدول مواعيد موعد محاضره محاضرات فيديو',
+      'منتدي تعليق تعليقات نقاش',
+      'تحميل رابط لينك تنزيل'
+    ].map(function (g) { return g.split(' ').map(function (w) { return stem(norm(w)); }); });
+    function tokMap(t) {
+      var m = {};
+      norm(t).split(/\s+/).forEach(function (w) { if (!w || STOPS[w]) return; var s = stem(w); if (s.length < 2) return; m[s] = (m[s] || 0) + 1; });
+      return m;
+    }
+    function hit(m, s) {
+      var n = m[s] || 0;
+      if (s.length >= 4) for (var k in m) if (k !== s && k.length >= 3 && (k.indexOf(s) === 0 || s.indexOf(k) === 0)) n += m[k] * 0.5;
+      return n;
+    }
+    function qTerms(q) {
+      var seen = {}, base = [], extra = [];
+      norm(q).split(/\s+/).forEach(function (w) {
+        if (!w || STOPS[w]) return;
+        var s = stem(w); if (s.length < 2 || STOPS[s] || seen[s]) return;
+        seen[s] = 1; base.push(s);
+      });
+      base.forEach(function (s) {
+        SYNG.forEach(function (g) {
+          if (g.indexOf(s) < 0) return;
+          g.forEach(function (x) { if (!seen[x]) { seen[x] = 1; extra.push(x); } });
+        });
+      });
+      return base.map(function (s) { return { s: s, w: 1 }; }).concat(extra.map(function (s) { return { s: s, w: 0.4 }; }));
+    }
+    function scoreOf(c, terms) {
+      if (!c.m) { c.m = tokMap(c.text); c.tm = tokMap(c.sec + ' ' + c.lab); }
+      var sc = 0;
+      terms.forEach(function (t) {
+        var a = hit(c.m, t.s), b = hit(c.tm, t.s);
+        if (a) sc += t.w * (1 + Math.log(1 + a));
+        if (b) sc += t.w * 2;
+      });
+      return sc;
+    }
+    // استخراج الأقسام والكروت (نص + روابط التحميل) من أي صفحة
+    function textOf(el, own) {
+      var d = el.ownerDocument, g = own ? el : el.cloneNode(true);
+      g.querySelectorAll(SKIPSEL).forEach(function (n) { n.remove(); });
+      g.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,tr,br,section,button').forEach(function (n) { n.appendChild(d.createTextNode('\n')); });
+      return (g.textContent || '').replace(/[ \t\u00a0]+/g, ' ').replace(/\s*\n\s*/g, '\n').replace(/\n{2,}/g, '\n').trim();
+    }
+    function linksOf(el, base) {
+      var res = [], seen = {};
+      el.querySelectorAll('a[href],[data-href],[data-url],[data-link],[data-file],[data-pdf],[onclick]').forEach(function (n) {
+        var cand = ['href', 'data-href', 'data-url', 'data-link', 'data-file', 'data-pdf'].map(function (a) { return n.getAttribute(a); });
+        var oc = n.getAttribute('onclick'); if (oc) { var mm = oc.match(/https?:\/\/[^'"\s)]+/g); if (mm) cand = cand.concat(mm); }
+        cand.forEach(function (h) {
+          if (!h || /^(#|javascript:|mailto:|tel:)/i.test(h)) return;
+          try { h = new URL(h, base).href; } catch (e) { return; }
+          h = shortUrl(h);
+          if (!/^https?:/i.test(h) || h.length > 300 || seen[h]) return;
+          seen[h] = 1;
+          var t = clean(n.textContent || n.getAttribute('aria-label') || n.getAttribute('title')).slice(0, 60);
+          res.push((t || 'رابط') + ' : ' + h);
+        });
+      });
+      return res;
+    }
+    function navLabel(doc, sec) {
+      var id = sec.id; if (!id) return '';
+      var sh = id.replace(/^v-/, ''), best = '', re = new RegExp('[\'"]#?(' + id.replace(/[^\w-]/g, '') + '|' + sh.replace(/[^\w-]/g, '') + ')[\'"]');
+      [].slice.call(doc.querySelectorAll('a[href],button,[onclick],[data-v],[data-view],[data-go],[data-target],[data-page],[data-tab]')).some(function (n) {
+        if (sec.contains(n) || (n.closest && n.closest('#ai-chat-host'))) return false;
+        var vals = ['href', 'data-v', 'data-view', 'data-go', 'data-target', 'data-page', 'data-tab'].map(function (a) { return (n.getAttribute(a) || '').replace(/^#/, ''); });
+        if (vals.indexOf(id) > -1 || (sh && vals.indexOf(sh) > -1) || re.test(n.getAttribute('onclick') || '')) {
+          var t = clean(n.textContent).slice(0, 40);
+          if (t) { best = t; return true; }
+        }
+        return false;
+      });
+      return best;
+    }
+    function splitText(t, n) {
+      var out = [], cur = '';
+      t.split('\n').forEach(function (ln) { if (cur && (cur + ln).length > n) { out.push(cur); cur = ''; } cur += (cur ? '\n' : '') + ln; });
+      if (cur) out.push(cur);
+      return out;
+    }
+    function chunksOf(doc, url, pname) {
+      var out = [];
+      var secs = [].slice.call(doc.querySelectorAll('section[id^="v-"]'));
+      if (!secs.length) secs = [].slice.call(doc.querySelectorAll('section[id],main'));
+      if (!secs.length && doc.body) secs = [doc.body];
+      secs.forEach(function (sec) {
+        if (sec.closest && sec.closest('#login,#ai-chat-host')) return;
+        var h = sec.querySelector('h1,h2'), title = clean(h && h.textContent).slice(0, 60), nav = navLabel(doc, sec);
+        var sname = title || nav || sec.id || 'القسم', lab = sname + (nav && nav !== sname ? ' (من القائمة: ' + nav + ')' : '');
+        var add = function (text, links) { if (text || links.length) out.push({ pn: pname, url: url, sec: sname, lab: lab, text: text, links: links }); };
+        [].slice.call(sec.querySelectorAll('article,.post,.card')).filter(function (el, i, arr) {
+          return !arr.some(function (o) { return o !== el && o.contains(el); });
+        }).forEach(function (el) { add(textOf(el).slice(0, 500), linksOf(el, url).slice(0, 4)); });
+        var c = sec.cloneNode(true);
+        c.querySelectorAll('article,.post,.card').forEach(function (n) { n.remove(); });
+        var rl = linksOf(c, url).slice(0, 12);
+        splitText(textOf(c, true), 1400).slice(0, 6).forEach(function (p, i) { add(p.slice(0, 1600), i ? [] : rl); });
+      });
+      return out;
+    }
+    var curSig = '', curCh = [];
+    function curChunks() {
+      var sig = document.body.getElementsByTagName('*').length + '|' + document.body.textContent.length;
+      if (sig !== curSig) { curCh = chunksOf(document, location.href, clean(document.title) || 'الصفحة الحالية'); curSig = sig; }
+      return curCh;
+    }
+    // باقي صفحات الموقع (بتتحمّل مرة واحدة في الخلفية أول ما الشات يتفتح)
+    var pagesP = null;
+    function pageList() {
+      var seen = {}, list = [], here = location.pathname.replace(/\/index\.html?$/, '/');
+      function add(h) {
+        try {
+          var u = new URL(h, location.href);
+          if (u.origin !== location.origin || SKIP_PAGES.test(u.pathname)) return;
+          var p = u.pathname.replace(/\/index\.html?$/, '/');
+          if (p === here || seen[p] || list.length >= 4 || !/(\.html?|\/)$/.test(p)) return;
+          seen[p] = 1; list.push(u.origin + u.pathname);
+        } catch (e) {}
+      }
+      EXTRA_PAGES.forEach(add);
+      [].slice.call(document.querySelectorAll('a[href]')).forEach(function (a) { add(a.getAttribute('href')); });
+      return list;
+    }
+    function pages() {
+      if (pagesP) return pagesP;
+      pagesP = Promise.all(pageList().map(function (u) {
+        var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 4000);
+        return fetch(u, { credentials: 'same-origin', signal: ctl.signal })
+          .then(function (r) { if (!r.ok || !/html/i.test(r.headers.get('content-type') || '')) throw 0; return r.text(); })
+          .then(function (h) { var d = new DOMParser().parseFromString(h, 'text/html'); return chunksOf(d, u, clean(d.title) || u.split('/').pop()); })
+          .catch(function () { return []; })
+          .then(function (r) { clearTimeout(t); return r; });
+      })).then(function (a) {
+        var f = [].concat.apply([], a);
+        if (!f.length) setTimeout(function () { pagesP = null; }, 30000);
+        return f;
+      });
+      return pagesP;
+    }
+    function warm() { if (loggedIn()) pages(); }
+    function buildContent(q, others) {
+      var all = curChunks().concat(others), terms = qTerms(q);
+      var scored = all.map(function (c) { return { c: c, s: terms.length ? scoreOf(c, terms) : 0 }; })
+        .filter(function (x) { return x.s >= 1; }).sort(function (a, b) { return b.s - a.s; });
+      var picked = [], parts = [], used = 0;
+      scored.slice(0, 10).forEach(function (x) {
+        var c = x.c, t = '[صفحة: ' + c.pn + ' (' + c.url + ') | قسم: ' + c.lab + ']\n' + c.text + (c.links.length ? '\nروابط: ' + c.links.join(' , ') : '');
+        if (used + t.length > PICK_MAX) return;
+        used += t.length; parts.push(t);
+        var k = c.pn + ' › ' + c.sec; if (picked.indexOf(k) < 0) picked.push(k);
+      });
+      var seenS = {}, ol = [], ou = 0;
+      all.forEach(function (c) {
+        var k = c.pn + '|' + c.sec; if (seenS[k]) return; seenS[k] = 1;
+        var ln = '- ' + c.pn + ' › ' + c.lab + (c.url !== location.href ? ' [' + c.url + ']' : '') + ' : ' + c.text.replace(/\s+/g, ' ').slice(0, 70);
+        if (ou + ln.length > OUTLINE_MAX) return; ou += ln.length; ol.push(ln);
+      });
+      var cur = collect().slice(0, picked.length ? PAGE_MAX : 11000);
+      return {
+        text: (parts.length ? '## أقرب أقسام للسؤال (ابدأ منها)\n' + parts.join('\n\n') + '\n\n' : '') + '## خريطة الموقع (كل الصفحات والأقسام)\n' + ol.join('\n') + '\n\n## الصفحة الحالية\n' + cur,
+        picked: picked
+      };
+    }
+    function siteContent(q) {
+      return Promise.race([pages(), new Promise(function (r) { setTimeout(function () { r([]); }, 2500); })])
+        .catch(function () { return []; })
+        .then(function (others) {
+          try { return buildContent(q, others); } catch (e) { return { text: collect(), picked: [] }; }
+        });
     }
 
     // الرسائل
@@ -225,7 +429,7 @@
     var locked = false;
     function lock() {
       if (locked) return; locked = true;
-      inp.disabled = true; inp.value = ''; inp.placeholder = 'انتهت حصتك اليوم'; sendBtn.disabled = true;
+      inp.disabled = true; $('att').disabled = true; inp.value = ''; inp.placeholder = 'انتهت حصتك اليوم'; sendBtn.disabled = true;
       var h = $('hero'); if (h) h.style.display = 'none';
       add(LIMIT_MSG, 'b');
     }
@@ -237,10 +441,43 @@
         return uid;
       });
     }
+    // إرفاق صورة (بتتصغّر قبل الإرسال)
+    var img = null, pv = $('pv'), fi = $('fi');
+    function clearImg() { img = null; pv.hidden = true; pv.textContent = ''; }
+    function setImg(o) {
+      img = o; pv.textContent = '';
+      var w = document.createElement('div'), i = document.createElement('img'), x = document.createElement('button');
+      i.src = o.url; i.alt = ''; x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'حذف الصورة');
+      x.addEventListener('click', clearImg);
+      w.appendChild(i); w.appendChild(x); pv.appendChild(w); pv.hidden = false;
+    }
+    function prep(file) {
+      return new Promise(function (res, rej) {
+        if (!/^image\//.test(file.type) || file.size > 25e6) return rej();
+        var u = URL.createObjectURL(file), im = new Image();
+        im.onload = function () {
+          var s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(im.width * s)); c.height = Math.max(1, Math.round(im.height * s));
+          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(u);
+          var url = c.toDataURL('image/jpeg', 0.82);
+          res({ url: url, mime: 'image/jpeg', data: url.split(',')[1] });
+        };
+        im.onerror = function () { URL.revokeObjectURL(u); rej(); };
+        im.src = u;
+      });
+    }
+    $('att').addEventListener('click', function () { if (!locked && !busy) fi.click(); });
+    fi.addEventListener('change', function () {
+      var f = fi.files && fi.files[0]; fi.value = '';
+      if (!f) return;
+      prep(f).then(setImg).catch(function () { add('مقدرتش أقرأ الصورة دي، جرّب صورة تانية (JPG أو PNG).', 'b'); });
+    });
+
     var hist = [], busy = false;
     function send(q) {
       q = (q || '').trim().slice(0, 500);
-      if (!q || busy || locked) return;
+      if ((!q && !img) || busy || locked) return;
       busy = true; sendBtn.disabled = true;
       getUid().then(function (uid) {
         if (qGet(uid) >= LIMIT) { busy = false; showQuota(); return; }
@@ -249,17 +486,23 @@
     }
     function go(q, uid) {
       var h = $('hero'); if (h) h.style.display = 'none';
-      add(q, 'u');
+      var im = img; clearImg();
+      var um = add(q, 'u');
+      if (im) { var pi = document.createElement('img'); pi.src = im.url; pi.alt = ''; um.insertBefore(pi, um.firstChild); }
       var ty = add('', 't', '<i></i><i></i><i></i>');
-      var payload = { message: q, history: hist.slice(-6), pageContent: collect(), page: location.pathname };
-      var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 65000);
-      fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctl.signal })
+      var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 65000), picked = [];
+      siteContent(q).then(function (t) {
+        picked = t.picked;
+        var payload = { message: q, history: hist.slice(-6), pageContent: t.text, page: location.pathname };
+        if (im) payload.image = { mime: im.mime, data: im.data };
+        return fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctl.signal });
+      })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (o) {
           var rep = (o.d && o.d.reply) || BUSY;
           ty.remove(); var bm = add('', 'b', fmt(rep));
-          if (dbg && o.d && o.d.model) { var sm = document.createElement('small'); sm.style.cssText = 'display:block;margin-top:6px;font-size:11px;opacity:.6;direction:ltr;text-align:left'; sm.textContent = '⚙ ' + o.d.model; bm.appendChild(sm); }
-          if (o.ok) { hist.push({ role: 'user', content: q }, { role: 'assistant', content: rep }); qSet(uid, qGet(uid) + 1); showQuota(); }
+          if (dbg && o.d && o.d.model) { var sm = document.createElement('small'); sm.style.cssText = 'display:block;margin-top:6px;font-size:11px;opacity:.6;direction:ltr;text-align:left'; sm.textContent = '⚙ ' + o.d.model + (picked.length ? ' | 📄 ' + picked.join(' • ') : ''); bm.appendChild(sm); }
+          if (o.ok) { hist.push({ role: 'user', content: (q || '') + (im ? ' [مع صورة]' : '') }, { role: 'assistant', content: rep }); qSet(uid, qGet(uid) + 1); showQuota(); }
         })
         .catch(function () { ty.remove(); add(BUSY, 'b'); })
         .then(function () { clearTimeout(to); busy = false; sendBtn.disabled = locked; });
