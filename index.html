@@ -1709,6 +1709,62 @@ background:linear-gradient(160deg,#2bb06b 0%,#1f8f55 45%,#0e5f37 100%);box-shado
 :is(#v-home,#v-forum,#v-posts,#v-lectures,#v-exams,#v-about) .hero-in{z-index:1}
 }
 </style>
+<style id="lock-css">
+.ex-pts{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 16px;padding:14px 18px;border-radius:20px;background:linear-gradient(160deg,#2bb06b,#0e5f37);color:#fff;font-weight:800;font-size:18px;box-shadow:0 10px 22px rgba(14,95,55,.25)}
+.ex-pts b{font-size:26px;letter-spacing:.5px}.ex-pts small{flex-basis:100%;text-align:center;font-weight:600;font-size:13px;opacity:.92}
+.ex-pts svg{width:26px;height:26px}
+#v-exams a.dl.locked{background:linear-gradient(160deg,#6b7280,#374151)!important;box-shadow:0 6px 14px rgba(0,0,0,.22)!important;cursor:pointer}
+#lk{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.55)}
+#lk[hidden]{display:none}
+#lk .lk-c{width:min(92vw,380px);background:#fff;color:#14231b;border-radius:24px;padding:24px 20px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+#lk h3{margin:0 0 8px;font-size:22px}#lk p{margin:0 0 18px;line-height:1.9;font-size:16px}
+#lk .lk-b{display:flex;flex-direction:column;gap:10px}
+#lk button,#lk a{display:block;border:0;border-radius:999px;padding:14px;font:800 16px/1 inherit;cursor:pointer;text-decoration:none;text-align:center}
+#lk .y{background:linear-gradient(160deg,#2bb06b,#0e5f37);color:#fff}#lk .n{background:#e8eeea;color:#14231b}
+html[data-theme=dark] #lk .lk-c{background:#16221c;color:#e9f3ee}html[data-theme=dark] #lk .n{background:#243229;color:#e9f3ee}
+</style>
+<div id="lk" hidden><div class="lk-c"><h3 id="lkH">فتح الملف</h3><p id="lkT"></p><div class="lk-b" id="lkB"></div></div></div>
+<script type="module" id="lock-js">
+import {getApps} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const COST=50,root=document.getElementById("v-exams"),box=document.getElementById("lk");
+if(root&&getApps().length){
+const app=getApps()[0],auth=getAuth(app),db=getFirestore(app),st={u:null,total:0,un:new Set()};
+const IDS=["quran","nuzum_1","nuzum_2","nuzum_3","ulum_1","ulum_2","osol","fiqh_1","fiqh_2","fiqh_3","tarikh_1","tarikh_2","logic","tafsir","milal","nahw","english"];
+const hs=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return"e"+(h>>>0).toString(36)};
+const links=[...root.querySelectorAll("a.dl")];
+links.forEach((a,i)=>{const h=a.getAttribute("href");a._h=h;a._k=IDS[i]||hs(h);a._l=a.textContent.trim();a.removeAttribute("href");a.setAttribute("role","button");a.tabIndex=0});
+const sub=root.querySelector(".sec-head"),bar=document.createElement("div");bar.className="ex-pts";bar.id="exPts";
+sub&&sub.insertAdjacentElement("afterend",bar);
+const GEM='<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="10,6 30,6 37,15 20,37 3,15" fill="#9fd0ff" stroke="#fff" stroke-width="1.5"/><polygon points="10,6 30,6 37,15 3,15" fill="#fff" opacity=".4"/></svg>';
+function paint(){
+ bar.innerHTML=st.u?GEM+'نقاطك: <b>'+st.total+'</b><small>كل ملف يُفتح بـ '+COST+' نقطة من نقاط الألعاب التفاعلية</small>':GEM+'سجّل الدخول لعرض نقاطك';
+ links.forEach(a=>{const ok=st.un.has(a._k);a.classList.toggle("locked",!ok);a.textContent=ok?a._l:"🔒 "+a._l+" · "+COST+" نقطة"})}
+async function load(){if(!st.u)return;try{const s=await getDoc(doc(db,"quiz_users",st.u.uid)),d=s.exists()?s.data():{};const U=d.unlocked&&typeof d.unlocked=="object"&&!Array.isArray(d.unlocked)?d.unlocked:{};st.total=Math.max(0,(+d.total||0)-(+d.spent||0));st.un=new Set(Object.keys(U).filter(k=>U[k]===true))}catch(e){}paint()}
+onAuthStateChanged(auth,u=>{st.u=u;st.total=0;st.un=new Set();paint();load()});
+addEventListener("hashchange",()=>{if(location.hash=="#exams")load()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+const H=document.getElementById("lkH"),T=document.getElementById("lkT"),B=document.getElementById("lkB");
+const close=()=>{box.hidden=true};box.addEventListener("click",e=>{if(e.target===box)close()});
+function show(h,t,btns){H.textContent=h;T.textContent=t;B.innerHTML="";btns.forEach(b=>{const e=document.createElement(b.href?"a":"button");e.className=b.c;e.textContent=b.t;if(b.href)e.href=b.href;e.onclick=b.f||close;B.appendChild(e)});box.hidden=false}
+async function buy(a){
+ const w=window.open("","_blank");if(w)w.opener=null;
+ try{const r=doc(db,"quiz_users",st.u.uid);
+  const left=await runTransaction(db,async tx=>{const s=await tx.get(r),d=s.exists()?s.data():{},tot=+d.total||0,sp=+d.spent||0,U=d.unlocked&&typeof d.unlocked=="object"?d.unlocked:{};
+   if(U[a._k]===true)return Math.max(0,tot-sp);
+   if(tot-sp<COST)throw new Error("low");
+   tx.update(r,{spent:sp+COST,["unlocked."+a._k]:true,updatedAt:serverTimestamp()});return tot-sp-COST});
+  st.total=left;st.un.add(a._k);paint();close();if(w)w.location.href=a._h;else location.href=a._h
+ }catch(e){if(w)w.close();show("تعذّر الفتح",e.message=="low"?"نقاطك لا تكفي. العب في الألعاب التفاعلية لتكسب نقاطاً.":"حدث خطأ، حاول مرة أخرى بعد قليل.",[{c:"n",t:"حسناً"}]);load()}}
+function tap(a){
+ if(!st.u)return show("سجّل الدخول","سجّل الدخول أولاً لتتمكن من فتح الملفات.",[{c:"n",t:"حسناً"}]);
+ if(st.un.has(a._k)){const w=window.open(a._h,"_blank");if(w)w.opener=null;return}
+ if(st.total<COST)return show("نقاطك لا تكفي","نقاطك الآن "+st.total+" ونحتاج "+COST+" نقطة لفتح هذا الملف. العب في الألعاب التفاعلية لتكسب نقاطاً.",[{c:"y",t:"اذهب إلى الألعاب",href:"/games.html"},{c:"n",t:"إلغاء"}]);
+ show("فتح الملف","سيتم خصم "+COST+" نقطة من رصيدك ("+st.total+" نقطة). يبقى لك "+(st.total-COST)+" نقطة، ولن تُخصم مرة أخرى لهذا الملف.",[{c:"y",t:"فتح بـ "+COST+" نقطة",f:()=>buy(a)},{c:"n",t:"إلغاء"}])}
+root.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.dl");if(a&&links.includes(a)){e.preventDefault();tap(a)}});
+root.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches&&e.target.matches("a.dl")){e.preventDefault();tap(e.target)}});
+paint()}
+</script>
 <style id="time-css">
 html[data-time=sunset]::after,html[data-time=dawn]::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;mix-blend-mode:multiply}
 html[data-time=sunset]::after{background:rgba(255,190,90,.22)}
