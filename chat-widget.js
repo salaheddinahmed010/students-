@@ -53,7 +53,7 @@
             '<section class="chat" id="chat" role="dialog" aria-label="مساعد الفرقة الأولى">' +
       '<div class="top"><div class="lg" style="width:36px;height:36px">' + LOGO + '</div><b>مساعد الفرقة الأولى<small id="q"></small></b><button class="x" id="x" aria-label="إغلاق">×</button></div>' +
       '<div class="body" id="body"><div class="hero" id="hero"><div class="lg">' + LOGO + '</div><h2>أهلاً بيك يا بطل</h2><p>اسألني عن الملخصات والجداول وآخر المنشورات في الموقع.</p>' +
-      '<div class="chips"><button>فين ملخص الفقه؟</button><button>امتى الامتحانات؟</button><button>في ايه جديد؟</button><button>اشرح لي مادة الفقه</button><button>اشرح لي مادة المنطق</button><button>ازاي أكسب نقاط كتير في الألعاب؟</button><button>ايه الأوراق المطلوبة للكلية؟</button></div></div></div>' +
+      '<div class="chips"><button>فين ملخص الفقه؟</button><button>امتى الامتحانات؟</button><button>في ايه جديد؟</button><button>اشرح لي مادة الفقه</button><button>اشرح لي مادة المنطق</button><button>ازاي أكسب نقاط كتير في الألعاب؟</button><button>يعني إيه تجميد الاستريك؟</button><button>ايه الأوراق المطلوبة للكلية؟</button></div></div></div>' +
       '<form class="bar" id="f"><input id="in" maxlength="500" placeholder="اكتب سؤالك هنا" autocomplete="off"><button class="send" id="s" aria-label="إرسال">➤</button></form></section>';
     document.body.appendChild(host);
     root.querySelectorAll('.lg img').forEach(function (im) {
@@ -131,9 +131,10 @@
       document.documentElement.style.overflow = prevOv;
     }
     // يُستدعى من دايرة المساعد في الشريط السفلي
-    window.openAIChat = function () {
+    window.openAIChat = function (q) {
       if (!loggedIn()) return false;
       if (!chat.classList.contains('on')) open();
+      if (q) setTimeout(function () { send(String(q)); }, 750);   // سؤال جاهز يتبعت أوتوماتيك (من الرسائل المنبثقة)
       return true;
     };
     $('x').addEventListener('click', close);
@@ -200,7 +201,8 @@
       'امتحان اختبار نماذج اعوام سابقه ورقه امتحانات اختبارات',
       'ملخص مذكره مراجعه شرح ملازم ملخصات',
       'اذاعه راديو قران مواعظ صوت استماع تلاوه',
-      'نقاط نقطه نظام ترتيب شرف لعبه العاب تفاعلي مسابقه شهاده ستريك لوحه',
+      'نقاط نقطه نظام ترتيب شرف لعبه العاب تفاعلي مسابقه شهاده ستريك استريك لوحه',
+      'تجميد تجميده جمد مجمد فريز ستريك استريك سلسله ايقاف حمايه',
       'جدول مواعيد موعد محاضره محاضرات فيديو',
       'منتدي تعليق تعليقات نقاش',
       'تحميل رابط لينك تنزيل'

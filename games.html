@@ -216,6 +216,38 @@ html[data-theme=dark] .bar{background:#26322c}
 html[data-theme=dark] .grid .g{border:1px solid rgba(255,255,255,.1)}
 html[data-theme=dark] .o{box-shadow:none}
 html[data-theme=dark] .md-b{box-shadow:0 24px 60px #000a}
+/* ===== تجميد الاستريك ===== */
+.fz-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin-top:14px;border-radius:999px;border:2px solid #b5d4f4;background:var(--canvas);color:#185fa5;font:700 15px var(--ui,var(--body));cursor:pointer;transition:.15s}
+.fz-btn:hover{background:#eaf3fc;box-shadow:0 6px 16px rgba(24,95,165,.18)}
+.fz-btn:active{transform:translateY(1px)}
+.fz-btn svg{flex:none}
+.fz-st{display:flex;align-items:flex-start;gap:8px;margin-top:14px;padding:10px 12px;border-radius:16px;background:#eaf3fc;color:#185fa5;font:700 13px/1.8 var(--ui,var(--body))}
+.fz-st svg{flex:none;margin-top:3px}
+.sd.fz i{background:#378add;border-color:#378add;box-shadow:0 0 12px #378add88}
+.md-b.fz-b{max-width:420px;max-height:92vh;overflow-y:auto;border-top-color:#378add}
+.fz-lb{display:block;text-align:start;font:700 13.5px var(--ui,var(--body));color:var(--fg);margin:16px 0 8px}
+.fz-row{display:flex;gap:8px;align-items:center}
+.fz-row>*{flex:1;min-width:0}
+.fz-in{width:100%;height:46px;padding:0 8px;border-radius:14px;border:2px solid var(--divider);background:var(--canvas);color:var(--fg);font:600 15px var(--ui,var(--body));text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;cursor:pointer;box-sizing:border-box}
+.fz-in:focus{outline:none;border-color:#378add;box-shadow:0 0 0 3px rgba(55,138,221,.18)}
+.fz-wd{color:var(--muted);font:700 14px var(--ui,var(--body));text-align:center}
+.fz-ps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fz-p{padding:12px 6px;border-radius:14px;border:2px solid var(--divider);background:var(--canvas);color:var(--fg);font:700 14.5px/1.5 var(--ui,var(--body));cursor:pointer;transition:.15s}
+.fz-p.on{border-color:#378add;background:#eaf3fc;color:#185fa5;box-shadow:0 0 0 3px rgba(55,138,221,.18)}
+.fz-end{margin-top:14px;padding:10px 12px;border-radius:14px;background:#eaf3fc;color:#185fa5;font:700 14px/1.9 var(--ui,var(--body))}
+.fz-end:empty{display:none}
+.fz-end.e{background:#fdecec;color:var(--red)}
+.md-a .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+html[data-theme=dark] .fz-btn{background:#141c18;border-color:#2f5d8f;color:#8fc2f5}
+html[data-theme=dark] .fz-btn:hover{background:#1b2a38}
+html[data-theme=dark] .fz-st,html[data-theme=dark] .fz-end{background:#16283a;color:#8fc2f5}
+html[data-theme=dark] .fz-end.e{background:#3a1b1d;color:#ff8a8e}
+html[data-theme=dark] .fz-p.on{background:#16283a;color:#8fc2f5}
+.fz-m{display:inline-flex;align-items:center;vertical-align:middle;color:#378add;margin-inline-start:4px;filter:drop-shadow(0 0 3px rgba(55,138,221,.55))}
+.fz-ring{display:inline-block;padding:2px 12px;border-radius:999px;border:2px solid #9ccbf5;background:radial-gradient(circle at 30% 25%,#fff,#e3f1fd 60%,#cfe6fb);color:#185fa5;box-shadow:0 0 0 3px rgba(156,203,245,.35),0 0 12px rgba(55,138,221,.55),inset 0 0 8px rgba(255,255,255,.9)}
+html[data-theme=dark] .fz-ring{background:radial-gradient(circle at 30% 25%,#24425e,#16283a 70%);border-color:#4b86bd;color:#bfe0ff;box-shadow:0 0 0 3px rgba(75,134,189,.3),0 0 12px rgba(55,138,221,.5),inset 0 0 8px rgba(143,194,245,.25)}
+.fz-btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;background:var(--canvas)}
+.fz-nx{margin-top:8px;text-align:center;color:var(--muted);font:600 12.5px/1.7 var(--ui,var(--body))}
 </style>
 <script src="/theme.js"></script>
 <style id="ph-css">
@@ -256,7 +288,7 @@ const TIER=n=>n>=15?6:n>=13?5:n>=10?4:n>=8?3:n>=5?2:n>=3?1:0;
 const FLAME=(z=15,n=0)=>{const t=TIER(n),s=t?z+5:z;return `<svg class="fl${t?" blue t"+t:""}" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path class="fo" d="M12 2c.6 3-1.2 4.6-2.8 6.4C7.6 10.2 6 12 6 14.8 6 18.2 8.6 21 12 21s6-2.8 6-6.2c0-2.2-1-3.8-2-5-.2 1.4-.9 2.4-1.9 3 .5-3.4-.6-7.4-2.1-10.8z" fill="${t?"url(#t"+t+"O)":"#e5252a"}"/><path class="fi" d="M12 21c-1.8 0-3.1-1.4-3.1-3.2 0-1.7 1.3-2.6 2.2-3.8.5 1 1.2 1.5 1.9 1.9.7.5 1.2 1.3 1.2 1.9C14.2 19.7 13.4 21 12 21z" fill="${t?"url(#t"+t+"I)":"#ff8a3d"}"/></svg>`};
 const VB=(z=15)=>`<svg class="vb" viewBox="0 0 24 24" width="${z}" height="${z}" role="img" aria-label="حساب موثّق"><title>حساب موثّق</title><path d="M23.4 12.0 L23.2 12.7 L22.8 13.4 L22.2 14.0 L21.6 14.6 L21.1 15.1 L20.7 15.6 L20.6 16.2 L20.6 17.0 L20.6 17.8 L20.6 18.6 L20.4 19.4 L20.0 20.0 L19.4 20.4 L18.6 20.6 L17.8 20.6 L17.0 20.6 L16.2 20.6 L15.6 20.7 L15.1 21.1 L14.6 21.6 L14.0 22.2 L13.4 22.8 L12.7 23.2 L12.0 23.4 L11.3 23.2 L10.6 22.8 L10.0 22.2 L9.4 21.6 L8.9 21.1 L8.4 20.7 L7.8 20.6 L7.0 20.6 L6.2 20.6 L5.4 20.6 L4.6 20.4 L4.0 20.0 L3.6 19.4 L3.4 18.6 L3.4 17.8 L3.4 17.0 L3.4 16.2 L3.3 15.6 L2.9 15.1 L2.4 14.6 L1.8 14.0 L1.2 13.4 L0.8 12.7 L0.7 12.0 L0.8 11.3 L1.2 10.6 L1.8 10.0 L2.4 9.4 L2.9 8.9 L3.3 8.4 L3.4 7.8 L3.4 7.0 L3.4 6.2 L3.4 5.4 L3.6 4.6 L4.0 4.0 L4.6 3.6 L5.4 3.4 L6.2 3.4 L7.0 3.4 L7.8 3.4 L8.4 3.3 L8.9 2.9 L9.4 2.4 L10.0 1.8 L10.6 1.2 L11.3 0.8 L12.0 0.7 L12.7 0.8 L13.4 1.2 L14.0 1.8 L14.6 2.4 L15.1 2.9 L15.6 3.3 L16.2 3.4 L17.0 3.4 L17.8 3.4 L18.6 3.4 L19.4 3.6 L20.0 4.0 L20.4 4.6 L20.6 5.4 L20.6 6.2 L20.6 7.0 L20.6 7.8 L20.7 8.4 L21.1 8.9 L21.6 9.4 L22.2 10.0 L22.8 10.6 L23.2 11.3Z" fill="#1d9bf0"/><path d="M7.4 12.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const BADGE=x=>`<span class="stk-b">${FLAME(15,x.st)}${x.st}</span>`;
-const effStreak=(x,mine)=>{if(mine)return streakState().n;const T=day(),d=+x.streakDay||0;return d===T||d===shift(T,-1)?(+x.streak||0):0};
+const effStreak=(x,mine)=>{if(mine)return streakState().n;const T=day(),d=+x.streakDay||0;return d===T||d===shift(T,-1)||gapOk(x,d,T)?(+x.streak||0):0};
 /* زينة المراكز الثلاثة: إكليل قمح حوالين الصورة، والمركز الأول تاج، والثاني والثالث قلادة بميدالية */
 document.getElementById("qgG")||(document.body||document.documentElement).insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="qgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#85B7EB"/><stop offset=".5" stop-color="#378ADD"/><stop offset="1" stop-color="#185FA5"/></linearGradient><clipPath id="qgC"><polygon points="10,6 30,6 37,15 20,37 3,15"/></clipPath><clipPath id="qgB"><polygon points="56,38 104,38 126,66 80,128 34,66"/></clipPath><path id="qgS" d="M0,-10Q1.6,-1.6 10,0Q1.6,1.6 0,10Q-1.6,1.6 -10,0Q-1.6,-1.6 0,-10Z"/></defs></svg>');
 const QWV=(y,n,b)=>`M-20,${y}q5,-5 10,0${"t10,0".repeat(n-1)}V${b}H-20Z`;
@@ -273,12 +305,12 @@ for(let i=0;i<n;i++){const t=t0+i*15;g+=LF(t,40,"")+LF(t,-40," in")}
 g+=LF(e+11,0," in");
 const m=k>1?`<path class="hc-rb" d="M31.6 72L46 86M68.4 72L54 86"/><circle class="hc-md" cx="50" cy="90" r="7.5"/>${star}`:"";
 return C[k]=`<svg class="hc-wr" viewBox="0 0 100 100" aria-hidden="true">${m}<g>${g}</g><g transform="translate(100 0) scale(-1 1)">${g}</g></svg>`}})();
-const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),photo:x.photo||(d.id===uid?(u&&u.photoURL):""),total:+x.total||0,st:effStreak(x,d.id===uid),v:!!x.verified}});
+const hcard=(docs,uid,E)=>{const R=docs.map(d=>{const x=d.data();return{id:d.id,name:String(x.name||"طالب"),photo:x.photo||(d.id===uid?(u&&u.photoURL):""),total:+x.total||0,st:effStreak(x,d.id===uid),v:!!x.verified,fz:fzNow(x)}});
 const head=`<div class="hc-h"><div class="hc-t">🏆</div><h3>لوحة الشرف</h3><p>أعلى 7 طلاب في مجموع النقاط</p></div>`;
 if(!R.length)return`<div class="hc">${head}<p class="hc-empty">لا توجد نتائج بعد — كن أول المتصدرين!</p></div>`;
 const you=x=>x.id===uid?" (أنت)":"";
-const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}<span class="hc-dec">${WR(k)}${avh(x.photo,x.name,E)}</span><div class="hc-pn">${E(x.name)}${you(x)} ${x.v?VB(15):""}${BADGE(x)}</div><div class="hc-pp">${QGEM(k)}<span>${x.total} نقطة</span></div><div class="hc-ped">${k}</div></div>`}).join("");
-const rows=R.slice(3,7).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span class="hc-nt"><span class="hc-n1">${E(x.name)}${you(x)}</span><span class="hc-bd">${x.v?VB(15):""}${BADGE({st:x.st})}</span></span></span><span class="hc-pt">${QGEM(j)}<span>${x.total} <small>نقطة</small></span></span></div>`).join("");
+const pod=[1,0,2].filter(i=>R[i]).map(i=>{const x=R[i],k=i+1;return`<div class="hc-p hc-p${k}">${k===1?'<span class="hc-cr">👑</span>':""}<span class="hc-dec">${WR(k)}${avh(x.photo,x.name,E)}</span><div class="hc-pn">${E(x.name)}${you(x)} ${x.v?VB(15):""}${BADGE(x)}${FZM(x)}</div><div class="hc-pp">${QGEM(k)}<span${x.fz?' class="fz-ring"':""}>${x.total} نقطة</span></div><div class="hc-ped">${k}</div></div>`}).join("");
+const rows=R.slice(3,7).map((x,j)=>`<div class="hc-row${x.id===uid?" me":""}"><span class="hc-rk">${j+4}</span><span class="hc-nm">${avh(x.photo,x.name,E)}<span class="hc-nt"><span class="hc-n1">${E(x.name)}${you(x)}</span><span class="hc-bd">${x.v?VB(15):""}${BADGE({st:x.st})}${FZM(x)}</span></span></span><span class="hc-pt">${QGEM(j)}<span${x.fz?' class="fz-ring"':""}>${x.total} <small>نقطة</small></span></span></div>`).join("");
 const k=R.findIndex(x=>x.id===uid);let me="";
 if(k===0)me=`<div class="hc-me">👑 أنت في الصدارة بـ <b>${R[0].total}</b> نقطة — حافظ على مركزك!</div>`;
 else if(k>0)me=`<div class="hc-me">ترتيبك <b>${k+1}</b> · تفصلك <b>${R[k-1].total-R[k].total}</b> نقطة عن المركز ${k}</div>`;
@@ -307,21 +339,88 @@ let u=null,me=null,tick=null,cd=null;
 const dn=d=>{const s=String(d);return Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8))};
 const shift=(d,k)=>{const t=new Date(dn(d)+k*864e5);return t.getUTCFullYear()*10000+(t.getUTCMonth()+1)*100+t.getUTCDate()};
 const DN=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+// ===== تجميد الاستريك: دوال مساعدة (توقيت القاهرة) =====
+const SNOW=(z=20)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.2 7l15.6 10M19.8 7 4.2 17M12 5.5 9.8 3.3M12 5.5l2.2-2.2M12 18.5l-2.2 2.2M12 18.5l2.2 2.2"/></svg>`;
+const fzCT=ms=>Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(ms)).filter(x=>x.type!=="literal").map(x=>[x.type,+x.value]));
+const fzMs=(y,m,d,h,i)=>{const t=Date.UTC(y,m-1,d,h,i);let g=t;for(let k=0;k<2;k++){const p=fzCT(g);g+=t-Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)}return g};
+const fzDay=ms=>{const p=fzCT(ms);return p.year*10000+p.month*100+p.day};
+const fzFmt=ms=>{const p=Object.fromEntries(new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true}).formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return`يوم ${p.weekday} ${p.day} ${p.month} ${p.year} الساعة ${p.hour}:${p.minute} ${p.dayPeriod}`};
+const fzOf=x=>{const a=+x.freezeStart||0,b=+x.freezeEnd||0;return a&&b>a?[fzDay(a),fzDay(b)]:null};
+const fzCov=(x,d)=>{const f=fzOf(x);return!!f&&d>=f[0]&&d<=f[1]};
+// هل كل الأيام بين آخر يوم لعب فيه الطالب واليوم (بدون الطرفين) داخل فترة تجميد؟ لو أيوه الاستريك مكمّل ومبيتصفّرش
+const fzNow=x=>{const a=+x.freezeStart||0,b=+x.freezeEnd||0,t=Date.now();return a>0&&b>a&&a<=t&&t<b};
+const FZM=x=>x.fz?`<span class="fz-m" title="مجمّد" aria-label="مجمّد">${SNOW(15)}</span>`:"";
+const fzNext=x=>{const a=+x.freezeStart||0;return a?a+30*864e5:0};
+const gapOk=(x,last,T)=>{if(!last||!fzOf(x))return false;let n=0;for(let d=shift(last,1);d<T;d=shift(d,1)){if(!fzCov(x,d)||++n>60)return false}return true};
 const SK=()=>"streak_"+u.uid;
 function streakState(){const T=day();let n=+me.streak||0,d=+me.streakDay||0;
 try{const l=JSON.parse(localStorage.getItem(SK())||"null");if(l&&l.d>d){n=l.s;d=l.d}}catch(e){}
 if(d===T)return{n,last:d,done:true};
-if(d===shift(T,-1))return{n,last:d,done:false};
+if(d===shift(T,-1)||gapOk(me,d,T))return{n,last:d,done:false};
 return{n:0,last:0,done:false}}
 async function streakBump(){const T=day(),st=streakState();if(st.done)return;const n=st.n+1;me.streak=n;me.streakDay=T;
 try{localStorage.setItem(SK(),JSON.stringify({s:n,d:T}))}catch(e){}
 toast("ستريك "+n+(n===1?" يوم":" أيام"));
 try{await updateDoc(uref(),{streak:n,streakDay:T,updatedAt:serverTimestamp()})}catch(e){}}
-function streakCard(){const T=day(),st=streakState();let row="";
-for(let k=6;k>=0;k--){const d=shift(T,-k),on=st.n>0&&d<=st.last&&d>shift(st.last,-st.n),today=k===0;
-row+=`<div class="sd${on?" ok":""}${today?" td":""}${today&&!on?" no":""}"><i>${on?"✓":today?"!":""}</i>${today?"اليوم":DN[new Date(dn(d)).getUTCDay()]}</div>`}
-const msg=st.done?"تم تفعيل ستريك اليوم ✓":st.n?"ادخل أي مادة النهارده عشان الستريك ما يضيعش":"ابدأ أي مادة النهارده لتفعيل الستريك";
-return`<div class="card stk"><div class="stk-top"><span class="stk-n">${FLAME(26,st.n)} ${st.n} <small style="font:600 14px var(--body)">${st.n===1?"يوم":"أيام"} متتالية</small></span><span class="stk-m">${msg}</span></div><div class="stk-row">${row}</div></div>`}
+function streakCard(){const T=day(),st=streakState(),now=Date.now(),fs=+me.freezeStart||0,fe=+me.freezeEnd||0,fAct=fe>now&&fe>fs,fNow=fAct&&fs<=now;let row="";
+const okS=new Set();if(st.n>0&&st.last){let d=st.last,c=0,j=0;while(c<st.n&&j<900){if(d===st.last||!fzCov(me,d)){okS.add(d);c++}d=shift(d,-1);j++}}
+for(let k=6;k>=0;k--){const d=shift(T,-k),on=okS.has(d),fz=!on&&fzCov(me,d),today=k===0;
+row+=`<div class="sd${on?" ok":fz?" fz":""}${today?" td":""}${today&&!on&&!fz?" no":""}"><i>${on?"✓":fz?"❄":today?"!":""}</i>${today?"اليوم":DN[new Date(dn(d)).getUTCDay()]}</div>`}
+const msg=fNow?"الستريك مجمّد ❄ ولن يضيع حتى ينتهي التجميد":st.done?"تم تفعيل ستريك اليوم ✓":st.n?"ادخل أي مادة النهارده عشان الستريك ما يضيعش":"ابدأ أي مادة النهارده لتفعيل الستريك";
+const fa=+me.freezeAt||0,gEnd=fa?fa+864e5:0,canC=fAct&&gEnd>now;
+const fzx=fAct?`<div class="fz-st">${SNOW(18)}<span>${fNow?"التجميد مفعّل · ينتهي "+fzFmt(fe):"تجميد مجدول · يبدأ "+fzFmt(fs)+" وينتهي "+fzFmt(fe)}${canC?`<br>يمكنك التراجع حتى ${fzFmt(gEnd)} ولن يُحسب هذا التجميد`:`<br>تم اعتماد التجميد ولا يمكن التراجع عنه`}</span></div>${canC?`<button class="fz-btn fz-cn" id="fzc" type="button">إلغاء التجميد</button>`:""}`:`<button class="fz-btn" id="fzb" type="button"${fzNext(me)>now?" disabled":""}>${SNOW(20)} تجميد الاستريك</button>${fzNext(me)>now?`<div class="fz-nx">التجميد متاح مرة كل 30 يوم · القادم بعد ${fzFmt(fzNext(me))}</div>`:""}`;
+return`<div class="card stk"><div class="stk-top"><span class="stk-n">${FLAME(26,st.n)} ${st.n} <small style="font:600 14px var(--body)">${st.n===1?"يوم":"أيام"} متتالية</small></span><span class="stk-m">${msg}</span></div><div class="stk-row">${row}</div>${fzx}</div>`}
+// ===== نافذة تجميد الاستريك =====
+async function freezeSave(a,b){try{const at=Date.now();await updateDoc(uref(),{freezeStart:a,freezeEnd:b,freezeAt:at,updatedAt:serverTimestamp()});me.freezeStart=a;me.freezeEnd=b;me.freezeAt=at;return true}catch(e){toast("تعذّر حفظ التجميد: "+(e.code||e.message||"خطأ"),1);return false}}
+async function freezeCancel(){
+const fa=+me.freezeAt||0;if(!(fa&&fa+864e5>Date.now())){toast("انتهت فترة التراجع، التجميد معتمد ولا يمكن إلغاؤه",1);return home()}
+const o=document.createElement("div");o.className="md-o";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+o.innerHTML=`<div class="md-b fz-b"><div class="md-i" style="color:#378add">${SNOW(46)}</div><h3>إلغاء التجميد؟</h3><p>لو أكدت الإلغاء مش هيتحسب هذا التجميد وتفضل لك فرصتك (مرة كل 30 يوم). التراجع متاح لحد ${esc(fzFmt(fa+864e5))} فقط.</p><div class="md-a"><button class="btn" id="fc-ok">تأكيد الإلغاء</button><button class="btn" id="md-no" style="background:var(--divider);color:var(--fg);box-shadow:none">رجوع</button></div></div>`;
+document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("on"));
+const end=()=>{o.classList.remove("on");setTimeout(()=>o.remove(),220)},ok=o.querySelector("#fc-ok");
+ok.onclick=async()=>{ok.disabled=true;
+try{await updateDoc(uref(),{freezeStart:0,freezeEnd:0,freezeAt:0,updatedAt:serverTimestamp()});me.freezeStart=0;me.freezeEnd=0;me.freezeAt=0;end();toast("تم إلغاء التجميد");home()}
+catch(e){toast("تعذّر إلغاء التجميد: "+(e.code||e.message||"خطأ"),1);ok.disabled=false}};
+o.querySelector("#md-no").onclick=end;o.onclick=e=>{if(e.target===o)end()}}
+function freezeOpen(){
+const nx=fzNext(me);if(nx>Date.now()){toast("التجميد متاح مرة كل 30 يوم، القادم بعد "+fzFmt(nx),1);return}
+const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],N=fzCT(Date.now()),p2=n=>String(n).padStart(2,"0");
+const dl=n=>n===1?"يوم واحد":n===2?"يومان":n<=10?n+" أيام":n+" يومًا";
+const o=document.createElement("div");o.className="md-o";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+o.innerHTML=`<div class="md-b fz-b"><div class="md-i" style="color:#378add">${SNOW(46)}</div><h3>تجميد الاستريك</h3><p>اختر موعد بداية التجميد ومدّته، وخلاله لن يضيع استريكك. التجميد متاح مرة كل 30 يوم، ولن تستطيع دخول أي لعبة أثناءه. بعد التأكيد لديك 24 ساعة للتراجع (ولن يُحسب التجميد)، وبعدها يُعتمد نهائيًا ولا يمكن الرجوع عنه.</p>
+<label class="fz-lb">بداية التجميد</label>
+<div class="fz-row"><select class="fz-in" id="fz-d" aria-label="اليوم"></select><select class="fz-in" id="fz-m" aria-label="الشهر">${MON.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select><select class="fz-in" id="fz-y" aria-label="السنة">${[N.year,N.year+1].map(y=>`<option value="${y}">${y}</option>`).join("")}</select></div>
+<div class="fz-row" style="margin-top:8px"><input class="fz-in" id="fz-t" type="time" aria-label="الوقت"><span class="fz-wd" id="fz-wd"></span></div>
+<label class="fz-lb">فترة الصلاحية</label>
+<div class="fz-ps"><button type="button" class="fz-p" data-d="1">فترة صلاحية يوم</button><button type="button" class="fz-p" data-d="7">فترة صلاحية 7 أيام</button><button type="button" class="fz-p" data-d="15">فترة صلاحية 15 يوم</button><button type="button" class="fz-p" data-d="c">فترة صلاحية من يوم لحد 15 يوم</button></div>
+<div id="fz-cw" hidden style="margin-top:8px"><select class="fz-in" id="fz-c" aria-label="عدد الأيام"><option value="">اختر عدد الأيام</option>${Array.from({length:15},(_,i)=>`<option value="${i+1}">${dl(i+1)}</option>`).join("")}</select></div>
+<div class="fz-end" id="fz-end" aria-live="polite"></div>
+<div class="md-a"><button class="btn" id="fz-ok" disabled>تأكيد التجميد</button><button class="btn" id="md-no" style="background:var(--divider);color:var(--fg);box-shadow:none">إلغاء</button></div></div>`;
+document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("on"));
+const q=id=>o.querySelector("#"+id),D=q("fz-d"),M=q("fz-m"),Y=q("fz-y"),TI=q("fz-t"),E=q("fz-end"),OK=q("fz-ok");
+let dur=0,cur=null,busy=false;
+const end=()=>{o.classList.remove("on");setTimeout(()=>o.remove(),220)};
+const fillD=keep=>{const n=new Date(+Y.value,+M.value,0).getDate();D.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");D.value=Math.min(keep,n)};
+M.value=N.month;Y.value=N.year;fillD(N.day);TI.value=p2(N.hour)+":"+p2(N.minute);
+const err=t=>{E.className="fz-end e";E.textContent=t};
+const calc=()=>{cur=null;OK.disabled=true;E.className="fz-end";E.textContent="";
+const y=+Y.value,m=+M.value,d=+D.value,hm=(TI.value||"").split(":"),h=+hm[0],i=+hm[1];
+q("fz-wd").textContent=WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()];
+if(hm.length<2||isNaN(h)||isNaN(i))return err("اختر وقت بداية التجميد");
+const st=fzMs(y,m,d,h,i);
+if(st<Date.now()-3e5)return err("لا يمكن أن يبدأ التجميد في وقت سابق");
+if(st>Date.now()+30*864e5)return err("أبعد موعد لبداية التجميد هو بعد 30 يومًا من اليوم");
+if(!dur)return;
+const e=new Date(Date.UTC(y,m-1,d+dur)),en=fzMs(e.getUTCFullYear(),e.getUTCMonth()+1,e.getUTCDate(),h,i);
+cur={st,en};E.textContent="سينتهي التجميد "+fzFmt(en);OK.disabled=busy};
+M.onchange=Y.onchange=()=>{fillD(+D.value);calc()};D.onchange=TI.onchange=TI.oninput=calc;
+const cs=q("fz-c"),cw=q("fz-cw");
+o.querySelectorAll(".fz-p").forEach(b=>b.onclick=()=>{o.querySelectorAll(".fz-p").forEach(x=>x.classList.toggle("on",x===b));
+if(b.dataset.d==="c"){cw.hidden=false;dur=+cs.value||0}else{cw.hidden=true;dur=+b.dataset.d}calc()});
+cs.onchange=()=>{dur=+cs.value||0;calc()};
+OK.onclick=async()=>{if(!cur||busy)return;busy=true;OK.disabled=true;
+if(await freezeSave(cur.st,cur.en)){end();toast("تم تفعيل التجميد ❄ ولديك 24 ساعة للتراجع");home()}else{busy=false;calc()}};
+q("md-no").onclick=end;o.onclick=e=>{if(e.target===o)end()};calc()}
 const notice=(icon,title,text,ok)=>new Promise(res=>{const o=document.createElement("div");o.className="md-o";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
 o.innerHTML=`<div class="md-b"><div class="md-i">${icon}</div><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="md-a"><button class="btn" id="md-ok">${esc(ok)}</button></div></div>`;
 document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("on"));
@@ -329,7 +428,7 @@ const end=()=>{o.classList.remove("on");setTimeout(()=>o.remove(),220);res()};
 o.querySelector("#md-ok").onclick=end;o.onclick=e=>{if(e.target===o)end()};o.querySelector("#md-ok").focus()});
 function missCheck(){try{const T=day();let n=+me.streak||0,d=+me.streakDay||0;
 const l=JSON.parse(localStorage.getItem(SK())||"null");if(l&&l.d>d){n=l.s;d=l.d}
-if(n<1||!d||d>=shift(T,-1))return;
+if(n<1||!d||d>=shift(T,-1)||gapOk(me,d,T))return;
 const k="miss_"+u.uid+"_"+d;try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(e){}
 setTimeout(()=>notice(FLAME(44,0),"انتبه","عند عدم الحضور يوميًا يلغي تقدمك، حافظ على تقدمك في لوحة الشرف، دمت موفقًا","حسنًا"),500)}catch(e){}}
 let warnT0=0;
@@ -343,17 +442,20 @@ $("gb").onclick=async()=>{const p=new GoogleAuthProvider();try{await signInWithP
 async function board(el){try{const s=await getDocs(query(collection(db,"quiz_users"),orderBy("total","desc"),limit(7)));el.innerHTML=hcard(s.docs,u.uid,esc)}catch(e){el.innerHTML=`<div class="hc"><p class="hc-empty">تعذّر تحميل لوحة الشرف.</p></div>`}}
 async function home(){clearInterval(tick);clearInterval(cd);
 if(!warnT0)warnT0=Date.now();const wl=60000-(Date.now()-warnT0);
-const ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))));
+const fr=fzNow(me),ids=Object.keys(SUBJ),locks=await Promise.all(ids.map(s=>getDoc(lref(s))));
 let rank="";try{const c=await getCountFromServer(query(collection(db,"quiz_users"),where("total",">",me.total)));const r=c.data().count+1;rank=r===1&&me.total>0?"🏆 أنت في المركز الأول!":"ترتيبك: "+r}catch(e){}
 FX0=FX0||Date.now();const fxl=Math.max(0,6e4-(Date.now()-FX0));setTimeout(()=>{const e=document.getElementById("fx");e&&e.classList.add("off")},fxl);
 V.innerHTML=`<div class="card ${rank.startsWith("🏆")?"crown":""}"><p class="muted profile-welcome">${avh(u.photoURL,me.name,esc)}<span>أهلاً ${esc(me.name)}${me.verified?VB(18):""}</span></p><div class="bigw">${QGEMB(fxl>0)}<div class="big">${Math.max(0,(me.total||0)-(me.spent||0))}</div></div><p class="muted">نقاطك المتاحة · ${rank}</p></div>
 ${streakCard()}
 ${wl>0?'<p class="warn" id="wn">⚠️ الأسئلة بتفتح مرة واحدة كل 24 ساعة</p>':""}
-<div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
+${fr?`<div class="fz-st" style="margin:0 0 14px">${SNOW(18)}<span>أنت في حالة تجميد حتى ${fzFmt(+me.freezeEnd)} — لا يمكنك دخول أي لعبة الآن</span></div>`:""}
+<div class="grid">${ids.map((s,i)=>`<button class="g ${locks[i].exists()||fr?"lk":""}" data-s="${s}"><b>${SUBJ[s]}</b><small>نقاطك: ${me[s]||0}</small>${fr?`<br><small>❄ مجمّد — اللعب غير متاح</small>`:locks[i].exists()?`<br><small>عاود غداً بإذن الله<br><span class="cd">${left()}</span></small>`:`<br><small>ابدأ التحدي</small>`}</button>`).join("")}</div>
 <div id="lb" style="margin-top:22px"></div>`;
+const fzb=$("fzb");if(fzb)fzb.onclick=freezeOpen;const fzc=$("fzc");if(fzc)fzc.onclick=freezeCancel;
 V.querySelectorAll(".g:not(.lk)").forEach(b=>b.onclick=async()=>{const m=await modePick();if(m)start(b.dataset.s,m)});
-cd=setInterval(()=>{V.querySelectorAll(".cd").forEach(e=>e.textContent=left());if(left()==="00:00:00")home()},1000);board($("lb"));if(wl>0)setTimeout(()=>{const w=$("wn");if(w)w.remove()},wl)}
+cd=setInterval(()=>{V.querySelectorAll(".cd").forEach(e=>e.textContent=left());if(left()==="00:00:00"||fzNow(me)!==fr)home()},1000);board($("lb"));if(wl>0)setTimeout(()=>{const w=$("wn");if(w)w.remove()},wl)}
 async function start(s,mode){
+if(fzNow(me)){toast("أنت في حالة تجميد، لا يمكنك اللعب الآن",1);return home()}
 if((await getDoc(lref(s))).exists())return home();
 if(!build(s,mode).length){toast("لا توجد أسئلة من هذا النوع حالياً",1);return home()}
 const D=day();
