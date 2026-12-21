@@ -1804,15 +1804,28 @@ background:linear-gradient(160deg,#2bb06b 0%,#1f8f55 45%,#0e5f37 100%);box-shado
     });
   }
   mark();addEventListener("hashchange",mark);
-  /* ----- إخفاء الشريط أثناء الكتابة (لوحة المفاتيح) ----- */
+  /* ----- إخفاء الشريط أثناء الكتابة فقط (حقول النص الحقيقية) + ضمانات الرجوع ----- */
+  var TXT={text:1,search:1,email:1,url:1,tel:1,password:1,number:1};
+  function isTyping(el){
+    if(!el||el===document.body||!document.contains(el))return false;
+    var t=el.tagName;
+    if(t==="TEXTAREA")return !el.readOnly&&!el.disabled;
+    if(t==="SELECT")return false;
+    if(t==="INPUT")return !!TXT[(el.getAttribute("type")||"text").toLowerCase()]&&!el.readOnly&&!el.disabled;
+    return !!el.isContentEditable;
+  }
+  function sync(){bn.classList.toggle("off",isTyping(document.activeElement))}
   var ft;
-  document.addEventListener("focusin",function(e){
-    if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable=true]")){clearTimeout(ft);bn.classList.add("off")}
+  document.addEventListener("focusin",function(){clearTimeout(ft);sync()});
+  document.addEventListener("focusout",function(){clearTimeout(ft);ft=setTimeout(sync,150)});
+  /* ضمانات: أي حدث تاني يعيد المزامنة، فمفيش حالة "عالقة" */
+  ["touchstart","click","scroll","hashchange","pageshow","resize","orientationchange"].forEach(function(ev){
+    addEventListener(ev,function(){clearTimeout(ft);ft=setTimeout(sync,120)},{passive:true});
   });
-  document.addEventListener("focusout",function(){clearTimeout(ft);ft=setTimeout(function(){
-    var a=document.activeElement;
-    if(!(a&&a.closest&&a.closest("input,textarea,select,[contenteditable=true]")))bn.classList.remove("off");
-  },150)});
+  document.addEventListener("visibilitychange",sync);
+  if(window.visualViewport)visualViewport.addEventListener("resize",function(){clearTimeout(ft);ft=setTimeout(sync,120)});
+  setInterval(sync,1000);
+  sync();
   /* ----- زر المساعد الذكي: يفتح الشات من chat-widget.js ----- */
   var tt;
   function toast(t){var b=document.getElementById("bn-t");b.textContent=t;b.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){b.classList.remove("on")},2200)}
