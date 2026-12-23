@@ -1663,6 +1663,144 @@ html[data-theme=dark] .fz-ring{background:radial-gradient(circle at 30% 25%,#244
 })();
 </script>
 
+<!-- ============ رسالة منبثقة 3D: تطبيقات موقع أثر (مرة واحدة، بعد رسالة تجميد الاستريك) ============ -->
+<style>
+#xa[hidden]{display:none!important}
+#xa{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 40%,rgba(14,95,55,.38),rgba(4,14,9,.78));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);perspective:1100px;opacity:0;transition:opacity .35s ease;font-family:var(--ui,"Cairo","Geist",system-ui,sans-serif)}
+#xa.on{opacity:1}
+#xa.out{opacity:0}
+#xa .xa-tilt{width:min(92vw,400px);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+#xa .xa-card{position:relative;transform-style:preserve-3d;animation:xaIn .95s cubic-bezier(.2,.9,.25,1.08) both}
+@keyframes xaIn{from{opacity:0;transform:translateY(70px) rotateX(42deg) scale(.78)}to{opacity:1;transform:none}}
+#xa .xa-inner{position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(160deg,#2bb06b 0%,#1f8f55 38%,#0e5f37 100%);color:#fff;text-align:center;box-shadow:0 34px 60px rgba(0,0,0,.45),0 12px 0 #09432a,inset 0 2px 0 rgba(255,255,255,.38),inset 0 0 0 1.5px rgba(255,255,255,.14)}
+#xa .xa-inner::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);transform:translateX(-60%);animation:xaShine 4.2s ease-in-out 1s infinite;pointer-events:none;z-index:3}
+@keyframes xaShine{0%{transform:translateX(-60%)}55%,100%{transform:translateX(60%)}}
+#xa .xa-body{position:relative;z-index:2;padding:34px 24px 40px}
+#xa .xa-ico{position:relative;width:104px;height:104px;margin:4px auto 18px;display:flex;align-items:center;justify-content:center;transform:translateZ(50px);animation:xaFloat 3.4s ease-in-out infinite}
+#xa .xa-ico::before,#xa .xa-ico::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:xaRing 2.8s ease-out infinite}
+#xa .xa-ico::after{animation-delay:1.4s}
+@keyframes xaRing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes xaFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+#xa .xa-ico svg{position:relative;width:84px;height:84px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.3))}
+#xa h2{font:800 25px/1.5 var(--ui,"Cairo",sans-serif);margin:0 0 6px;text-shadow:0 3px 0 rgba(0,0,0,.18);transform:translateZ(30px)}
+#xa p{font:600 16px/1.9 var(--ui,"Cairo",sans-serif);color:rgba(255,255,255,.92);margin:0 0 22px;transform:translateZ(20px)}
+#xa .xa-go{text-decoration:none;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 30px;border:0;border-radius:999px;cursor:pointer;font:800 17px/1 var(--ui,"Cairo",sans-serif);color:#0e5f37;background:linear-gradient(180deg,#fff,#d9f1e4);box-shadow:0 6px 0 #a9d3bd,0 16px 22px rgba(0,0,0,.28),inset 0 1px 0 #fff;transition:transform .12s,box-shadow .12s;animation:xaPulse 2.2s ease-in-out infinite;transform:translateZ(40px)}
+#xa .xa-go:hover{filter:brightness(1.04)}
+#xa .xa-go:active{transform:translateZ(40px) translateY(5px);box-shadow:0 1px 0 #a9d3bd,0 4px 8px rgba(0,0,0,.25),inset 0 1px 0 #fff}
+#xa .xa-go:focus-visible{outline:3px solid #ffe082;outline-offset:3px}
+@keyframes xaPulse{0%,100%{box-shadow:0 6px 0 #a9d3bd,0 16px 22px rgba(0,0,0,.28),0 0 0 0 rgba(255,255,255,.55),inset 0 1px 0 #fff}60%{box-shadow:0 6px 0 #a9d3bd,0 16px 22px rgba(0,0,0,.28),0 0 0 14px rgba(255,255,255,0),inset 0 1px 0 #fff}}
+#xa .xa-sub{cursor:pointer;display:block;width:max-content;max-width:100%;margin:16px auto 0;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font:700 14.5px/1.4 var(--ui,"Cairo",sans-serif);background:rgba(255,255,255,.1);transform:translateZ(30px);transition:background .15s}
+#xa .xa-sub:hover{background:rgba(255,255,255,.22)}
+#xa .xa-sub:focus-visible{outline:3px solid #ffe082;outline-offset:3px}
+#xa .xa-x{position:absolute;top:14px;left:14px;z-index:5;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.18);color:#fff;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .15s}
+#xa .xa-x:hover{background:rgba(255,255,255,.32)}
+#xa .xa-waves{position:absolute;left:0;right:0;bottom:0;height:130px;z-index:1;direction:ltr;pointer-events:none;overflow:hidden}
+#xa .xa-waves svg{position:absolute;left:0;bottom:0;width:200%;height:100%}
+#xa .xa-waves .w1{animation:xaWave 7s linear infinite;opacity:.16}
+#xa .xa-waves .w2{animation:xaWave 11s linear infinite reverse;opacity:.2}
+#xa .xa-waves .w3{animation:xaWave 15s linear infinite;opacity:.28}
+@keyframes xaWave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#xa .xa-stars{position:absolute;inset:0;pointer-events:none;transform:translateZ(60px)}
+#xa .xa-star{position:absolute;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffe9a8' d='M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 5px rgba(255,224,130,.95));opacity:0;animation:xaTw 2.4s ease-in-out infinite}
+@keyframes xaTw{0%,100%{transform:translate(-50%,-50%) scale(.15) rotate(0);opacity:0}50%{transform:translate(-50%,-50%) scale(1) rotate(60deg);opacity:1}}
+@media (max-width:380px){#xa h2{font-size:22px}#xa .xa-body{padding:30px 18px 36px}}
+@media (prefers-reduced-motion:reduce){#xa *,#xa .xa-card,#xa .xa-inner::after{animation:none!important}#xa .xa-star{opacity:.9;transform:translate(-50%,-50%) scale(.8)}#xa .xa-tilt{transition:none}}
+</style>
+
+<div id="xa" role="dialog" aria-modal="true" aria-labelledby="xaT" hidden>
+  <div class="xa-tilt" id="xaTilt">
+    <div class="xa-card">
+      <div class="xa-inner">
+        <button class="xa-x" id="xaX" type="button" aria-label="إغلاق">✕</button>
+        <div class="xa-waves" aria-hidden="true">
+          <svg class="w1" viewBox="0 0 1200 130" preserveAspectRatio="none"><path fill="#fff" d="M0 55C100 15 200 15 300 55S500 95 600 55C700 15 800 15 900 55S1100 95 1200 55V130H0Z"/></svg>
+          <svg class="w2" viewBox="0 0 1200 130" preserveAspectRatio="none"><path fill="#fff" d="M0 75C100 35 200 35 300 75S500 115 600 75C700 35 800 35 900 75S1100 115 1200 75V130H0Z"/></svg>
+          <svg class="w3" viewBox="0 0 1200 130" preserveAspectRatio="none"><path fill="#073d25" d="M0 95C100 60 200 60 300 95S500 130 600 95C700 60 800 60 900 95S1100 130 1200 95V130H0Z"/></svg>
+        </div>
+        <div class="xa-body">
+          <div class="xa-ico" aria-hidden="true">
+            <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="#fff"/><circle cx="48" cy="48" r="42" fill="none" stroke="#cfe9da" stroke-width="3"/><rect x="30" y="18" width="36" height="60" rx="8" fill="none" stroke="#1f8f55" stroke-width="5"/><path d="M42 26h12" stroke="#1f8f55" stroke-width="4" stroke-linecap="round"/><path d="M41 49v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#1f8f55" stroke-width="4"/><rect x="37" y="48" width="22" height="17" rx="4" fill="#ffd45e"/><circle cx="48" cy="56" r="3" fill="#0e5f37"/></svg>
+          </div>
+          <h2 id="xaT">اقفل موبايلك لحد ما تتم وِردك 🔒</h2>
+          <p>كل ما تفتح المصحف الإشعارات تشدّك؟ جهّزنا لك تطبيقات إسلامية مفيدة، اختار اللي يناسبك وخلّي وِردك الأول.</p>
+          <a class="xa-go" id="xaGo" href="https://aathar.vercel.app/" target="_blank" rel="noopener">اذهب الآن وحمّل التطبيق <span aria-hidden="true">←</span></a>
+          <button class="xa-sub" id="xaSub" type="button">مش دلوقتي</button>
+        </div>
+      </div>
+      <div class="xa-stars" id="xaStars" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+<script>
+/* تظهر كل ما المستخدم يرجع للرئيسية، وزر الإخفاء الدائم يظهر بعد 5 مرات ظهور */
+(function(){
+  var K="xa_aathar_apps_v2",root=document.documentElement,box=document.getElementById("xa");
+  if(!box)return;
+  var OFF=K+"_off",N=K+"_n",timer,hideT,ov="",count=0,off=false;
+  try{off=localStorage.getItem(OFF)==="1";count=+localStorage.getItem(N)||0}catch(e){}
+  try{if(document.cookie.indexOf(OFF+"=1")>-1)off=true}catch(e){}
+  if(off){box.remove();return}
+  var never=document.createElement("button");
+  never.type="button";never.textContent="عدم الإظهار مرة أخرى";never.hidden=true;
+  never.style.cssText="display:none;margin:14px auto 0;background:none;border:0;cursor:pointer;color:#fff;text-decoration:underline;font:700 14px/1.6 var(--ui,Cairo,sans-serif);position:relative";
+  document.getElementById("xaSub").after(never);
+  function buildStars(){
+    var h="",pts=[[0,0],[100,0],[0,100],[100,100],[20,0],[50,0],[80,0],[20,100],[50,100],[80,100],[0,35],[0,68],[100,35],[100,68]];
+    pts.forEach(function(p,i){var z=9+(i%4)*3;h+='<span class="xa-star" style="left:'+p[0]+'%;top:'+p[1]+'%;width:'+z+'px;height:'+z+'px;animation-delay:'+(i%6*.4)+'s"></span>'});
+    document.getElementById("xaStars").innerHTML=h;
+  }
+  function onHome(){return !/^#(forum|about|posts|lectures|exams)$/.test(location.hash)}
+  function isOpen(){return !box.hidden&&!box.classList.contains("out")}
+  function busy(){var np=document.getElementById("now-pop");return !!(document.getElementById("xp")||document.getElementById("xf")||(np&&!np.hidden))}
+  function close(){
+    if(!isOpen())return;
+    box.classList.remove("on");box.classList.add("out");
+    document.body.style.overflow=ov;
+    document.removeEventListener("keydown",onKey);
+    hideT=setTimeout(function(){box.hidden=true},380);
+  }
+  function onKey(e){if(e.key==="Escape")close()}
+  function show(){
+    if(off||isOpen())return;
+    clearTimeout(hideT);
+    count++;try{localStorage.setItem(N,count)}catch(e){}
+    never.style.display=count>5?"block":"none";never.hidden=count<=5;
+    buildStars();
+    ov=document.body.style.overflow||"";
+    document.body.style.overflow="hidden";
+    box.classList.remove("out");box.hidden=false;
+    requestAnimationFrame(function(){box.classList.add("on")});
+    document.addEventListener("keydown",onKey);
+  }
+  /* تنتظر تسجيل الدخول وإغلاق الرسائل التانية */
+  function schedule(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      if(off||root.dataset.auth!=="in"||!onHome())return;
+      if(busy())schedule();else show();
+    },600);
+  }
+  document.getElementById("xaGo").onclick=close;
+  document.getElementById("xaX").onclick=close;
+  document.getElementById("xaSub").onclick=close;
+  never.onclick=function(){
+    off=true;
+    try{localStorage.setItem(OFF,"1")}catch(e){}
+    try{document.cookie=OFF+"=1;max-age=315360000;path=/;SameSite=Lax"}catch(e){}
+    close();
+  };
+  box.addEventListener("click",function(e){if(e.target===box)close()});
+  var tl=document.getElementById("xaTilt");
+  box.addEventListener("pointermove",function(e){
+    var r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    tl.style.setProperty("--ry",(x*16).toFixed(1)+"deg");tl.style.setProperty("--rx",(-y*14).toFixed(1)+"deg");
+  });
+  addEventListener("hashchange",function(){if(onHome())schedule();else{clearTimeout(timer);close()}});
+  new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:["data-auth"]});
+  schedule();
+})();
+</script>
+
 
 
 
