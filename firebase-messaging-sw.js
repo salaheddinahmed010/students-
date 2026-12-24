@@ -48,3 +48,13 @@ self.addEventListener("notificationclick", (e) => {
     })
   );
 });
+
+// صفحة انقطاع الإنترنت
+const OFFLINE_CACHE="offline-v1",OFFLINE_URL="/offline.html";
+self.addEventListener("install",e=>{
+  e.waitUntil(caches.open(OFFLINE_CACHE).then(c=>c.add(new Request(OFFLINE_URL,{cache:"reload"}))));
+});
+self.addEventListener("fetch",e=>{
+  if(e.request.mode!=="navigate")return;
+  e.respondWith(fetch(e.request).catch(async()=>(await caches.match(OFFLINE_URL))||Response.error()));
+});
